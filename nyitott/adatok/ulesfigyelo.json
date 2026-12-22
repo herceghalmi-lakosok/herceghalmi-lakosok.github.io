@@ -1,12 +1,17 @@
 {
-  "frissitve": "2026-11-22",
+  "frissitve": "2026-12-22",
   "megjegyzes": "Az Ülésfigyelő szerkesztett tartalma. Ülésenként: 'elozetes' (közérthető összefoglaló a napirendről, az ülés előtt), 'dontesek' (legfeljebb öt pont: mit döntöttek), 'videok' (időbélyegek napirendi pontonként). A napirendet, az előterjesztéseket, a határozatokat és a videólinkeket az oldal a dokumentumok.json-ból és a hatarozat-reszletek.json-ból veszi. Útmutató: SZERKESZTOKNEK.md.",
-  "kovetkezo": null,
+  "kovetkezo": {
+    "d": "2027-01-25",
+    "ido": "18:00",
+    "elozetes": "A 2027. évi munkaterv szerint közmeghallgatással egybekötött falugyűlés. Itt bárki kérdezhet a helyi közügyekről; a kérdésekre az ülésen vagy legkésőbb 15 napon belül válaszolni kell. A meghívó még nem jelent meg."
+  },
   "ulesek": {
     "2026-11-09": {
       "elozetes": "Rendkívüli ülés egyetlen fő témával: a Panattoni-beruházás telepítési tanulmányterve (TTT). Napirenden volt a főépítész előterjesztése, maga a TTT, valamint a lakossági kérdések és az azokra adott válaszok összesítése.",
-      "dontesek": [],
-      "dontesek_megjegyzes": "Az ülés határozatai még nem jelentek meg a hivatalos honlapon. Amint közzéteszik őket, itt összefoglaljuk.",
+      "dontesek": [
+        "A 440/5 hrsz.-ú ingatlanra (Panattoni-terület) benyújtott Telepítési Tanulmányterv véleményezését felfüggesztették, amíg a kormányhivatal környezetvédelmi határozata elleni per (107.K.700.573/2025.) jogerősen le nem zárul (172/2026.)."
+      ],
       "videok": {
         "https://budakornyekitv.hu/herceghalom-kepviselo-testuleti-ules-2026-november-9/": {
           "youtube": "cGidKUY9g_s",
@@ -157,6 +162,27 @@
       "dontesek": [
         "Visszavonták a 165/2025. számú határozatot, és új döntést hoztak az M1-es autópálya pihenőhelyeinek vízellátásáról (1/2026., 4 igen)."
       ],
+      "videok": {}
+    },
+    "2026-12-01": {
+      "elozetes": "Rendkívüli ülés két ponttal: hozzájárulás a fogorvosi ellátás tartós helyettesítéséhez, és a Polgármesteri Hivatal, valamint a Csicsergő Óvoda gázkazánjainak cseréje.",
+      "dontesek": [
+        "Dr. Huszta Brigitta távolléte idejére, 2027. január 4-től Dr. Hantos Kinga Ilona tartós helyettesítéssel látja el a fogorvosi alapellátást.",
+        "Kicserélik a Polgármesteri Hivatal és a Csicsergő Óvoda gázkazánjait (Remeha Quinta Ace 45 kW kondenzációs kazánok). Mindkét munkát a Kelemen és Társa Épületgépészeti Kft. végzi: a hivatalét bruttó 5,25 millió, az óvodáét bruttó 9,32 millió forintért, a 2026. évi tartalékkeret terhére."
+      ],
+      "dontesek_megjegyzes": "A határozatok még nem jelentek meg a hivatalos honlapon. Az összefoglaló az előterjesztéseken és a Herceghalmi Hírmondó decemberi számának testületi összefoglalóján alapul; a határozatok számát a közzétételük után pótoljuk.",
+      "videok": {}
+    },
+    "2026-12-08": {
+      "elozetes": "Év végi munkaterv szerinti ülés 21 napirendi ponttal: költségvetés-módosítás és háromnegyedéves beszámoló, 2027-es díjak, támogatások és munkaterv, valamint több beruházás (Egészségház kivitelezője, Liget utcai park tervezése, sportpálya, térfigyelő kamerák) és a Panattoni-beruházás előtti levegőminőségi alapállapot-mérés.",
+      "dontesek": [
+        "Kiválasztották az Egészségház átépítésének kivitelezőjét: a Fehérép Kft. nettó 206,6 millió (bruttó 262,3 millió) forintért végzi a munkát, 5%-os tartalékkal együtt bruttó 275,5 millió forint a keret (TOP Plusz).",
+        "Levegőminőségi alapállapot-mérést rendelnek meg a Panattoni-beruházás előtt: négy évszakban, 4×14 napos ciklusban, egy mérőponton, a Green Lab Magyarország Mérnöki Iroda Kft.-től bruttó 18,03 millió forintért. A Hírmondó szerint független zaj- és rezgésvédelmi szakértői vizsgálatot is rendelnek, 2,5 millió forintos keretből.",
+        "Módosult a 2026. évi költségvetés: a fő összeg 32,2 millió forinttal 2938,2 millió forintra nőtt (többek között temető, járdák, tornacsarnok, játszóterek, óvodatető, iskolai klíma).",
+        "A Liget utcai közpark és játszótér tervezője Herr Hajnalka egyéni vállalkozó lett; a térfigyelő rendszert 2027 és 2029 között három ütemben, 84 kamerára bővítik; a füves sportpálya felújítására és új öntözőkútra bruttó 8 millió forint jut.",
+        "Elfogadták a 2027. évi munkatervet: a közmeghallgatással egybekötött falugyűlés 2027. január 25-én 18 órakor lesz. Kertészeti fenntartásra Aszódi Gábor egyéni vállalkozót bízták meg; a Községfejlesztési Kft. két tagi kölcsönének visszafizetési határidejét 2028 végéig meghosszabbították."
+      ],
+      "dontesek_megjegyzes": "A határozatok még nem jelentek meg a hivatalos honlapon. Az összefoglaló az előterjesztéseken és a Herceghalmi Hírmondó decemberi számának testületi összefoglalóján alapul; a határozatok számát a közzétételük után pótoljuk.",
       "videok": {}
     }
   }

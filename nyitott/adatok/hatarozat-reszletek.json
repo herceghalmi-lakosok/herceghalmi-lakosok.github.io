@@ -1,5 +1,5 @@
 {
-  "frissitve": "2026-11-22",
+  "frissitve": "2026-12-22",
   "megjegyzes": "A 2026-os határozatok részletei a hivatalos kivonatokból (gépi szövegfelismeréssel) és az ülések jegyzőkönyveiből. Kulcs: a határozat száma a dokumentumkereső szerint. Lásd: SZERKESZTOKNEK.md, Döntéskövető.",
   "hatarozatok": {
     "1/2026": {
@@ -1921,6 +1921,20 @@
       "vegrehajtas": "",
       "vegrehajtas_megjegyzes": "",
       "forras": "határozati kivonat, gépi szövegfelismeréssel ; szavazás: ülés jegyzőkönyve"
+    },
+    "172/2026": {
+      "szoveg": "A Képviselő-testület a Herceghalom 440/5. hrsz.-ú – kereskedelmi, szolgáltató gazdasági (Gksz-1 jelű) építési övezetbe tartozó – ingatlan területére tervezett logisztikai fejlesztéssel kapcsolatos településrendezési eszközök módosítására készített Telepítési Tanulmányterv véleményezési eljárását – az általános közigazgatási rendtartásról szóló 2016. évi CL. törvény 48. § (1) bekezdés a) pontja alapján – felfüggeszti a Pest Vármegyei Kormányhivatal környezetvédelmi ügyben hozott határozatának (PE/KTHF/14808-123/2024.) bírósági felülvizsgálata iránt indított, 107.K.700.573/2025. számú per jogerős lezárásáig.",
+      "felelos": "Csizmadia Zsuzsanna polgármester",
+      "hatarido": "azonnal",
+      "hatarido_datum": "2026-11-09",
+      "szavazas": {
+        "igen": 6,
+        "nem": 0,
+        "tartozkodas": 0
+      },
+      "vegrehajtas": "",
+      "vegrehajtas_megjegyzes": "",
+      "forras": "határozati kivonat, gépi szövegfelismeréssel; szavazás: az ülés videófelvétele (egy jelen lévő képviselő nem szavazott)"
     }
   },
   "url_kulcs": {

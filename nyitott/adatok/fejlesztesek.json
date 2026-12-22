@@ -1,5 +1,5 @@
 {
-  "frissitve": "2026-11-22",
+  "frissitve": "2026-12-22",
   "megjegyzes": "Fejlesztéskövető: az önkormányzat beruházásai és felújításai. Költség: bruttó forint, ha a forrás bruttóként adja meg; különben a 'koltseg_megjegyzes' mondja meg. Állapot: tervezes, palyazat, dontes, szerzodes, kivitelezes, kesz, elakadt. A 'lat'/'lng' üres, ha a pontos helyet még nem rögzítettük. Útmutató: SZERKESZTOKNEK.md. A koordináták az OpenStreetMap kereséséből származnak; 'kozelito': true, ha a pont csak az utcát vagy a telket jelöli.",
   "allapotok": {
     "tervezes": "Tervezés, előkészítés",
@@ -18,9 +18,9 @@
       "helyszin": "Egészségház",
       "lat": null,
       "lng": null,
-      "allapot": "tervezes",
+      "allapot": "dontes",
       "koltseg": 365300000,
-      "koltseg_megjegyzes": "A 2026. évi költségvetés tervezett összege (351,6 M Ft építés + 13,7 M Ft). Ezen felül: ideiglenes rendelők bruttó 25 M Ft (158/2026.), projektmenedzser bruttó 7 M Ft (159/2026.), közbeszerzési lebonyolító bruttó 4,45 M Ft (12/2026.), kiviteli tervek bruttó 6,67 M Ft (28/2026.).",
+      "koltseg_megjegyzes": "A 2026. évi költségvetés tervezett összege (351,6 M Ft építés + 13,7 M Ft). Ezen felül: ideiglenes rendelők bruttó 25 M Ft (158/2026.), projektmenedzser bruttó 7 M Ft (159/2026.), közbeszerzési lebonyolító bruttó 4,45 M Ft (12/2026.), kiviteli tervek bruttó 6,67 M Ft (28/2026.). Kivitelező (2026. december 8.): Fehérép Építőipari és Kereskedelmi Fővállalkozó Kft., nettó 206,56 M Ft (bruttó 262,34 M Ft); 5%-os tartalékkerettel együtt bruttó 275,45 M Ft.",
       "forras": "Uniós támogatás (TOP Plusz, TOP_PLUSZ-3.3.2-21-PT1-2022-00047) és önkormányzati forrás",
       "hatarozatok": [
         "12/2026",
@@ -33,8 +33,8 @@
         "Egészségház projektmenedzsment - Gödör István"
       ],
       "hatarido": "",
-      "leiras": "A 2026-os év legnagyobb beruházása és a testület első számú beruházási prioritása (4/2026.). A felújítás várhatóan 10 hónapig tart; erre az időre konténerrendelőket bérelnek a KEK mögötti aszfaltpályára.",
-      "utolso_adat": "2026-10-20"
+      "leiras": "A 2026-os év legnagyobb beruházása és a testület első számú beruházási prioritása (4/2026.). A felújítás várhatóan 10 hónapig tart; erre az időre konténerrendelőket bérelnek a KEK mögötti aszfaltpályára. A közbeszerzésen kilenc ajánlat érkezett; a bírálóbizottság a Fehérép Kft. ajánlatát javasolta a legjobb ár-érték arány alapján.",
+      "utolso_adat": "2026-12-08"
     },
     {
       "id": "ovoda-teto",
@@ -347,17 +347,17 @@
       "helyszin": "Liget utcai közpark (255/3 és 256 hrsz.)",
       "lat": 47.49948,
       "lng": 18.75175,
-      "allapot": "tervezes",
-      "koltseg": null,
-      "koltseg_megjegyzes": "Árajánlatkérés a tájépítészeti tervezésre.",
+      "allapot": "dontes",
+      "koltseg": 17800000,
+      "koltseg_megjegyzes": "Tervezési díj: I. ütem (alapadatok, koncepcióterv) 5,33 M Ft; II. ütem (engedélyezési és kiviteli terv, szakági munkarészek, ötéves fenntartási terv) legfeljebb 12,47 M Ft.",
       "forras": "Tervezett pályázat (zöld és kék infrastruktúra)",
       "hatarozatok": [
         "148/2026"
       ],
       "szerzodesek": [],
       "hatarido": "",
-      "leiras": "A tervnek a település teljes zöld-kék infrastruktúrájához kell illeszkednie; a 2026-os beruházási prioritások között is szerepel (4/2026.).",
-      "utolso_adat": "2026-10-06",
+      "leiras": "A tervnek a település teljes zöld-kék infrastruktúrájához kell illeszkednie; a 2026-os beruházási prioritások között is szerepel (4/2026.). A három beérkezett ajánlat közül a testület Herr Hajnalka egyéni vállalkozó ajánlatát fogadta el (2026. december 8.); a terület mintegy 5500 m².",
+      "utolso_adat": "2026-12-08",
       "hely_megjegyzes": "közelítő: a Liget utca (OSM)",
       "kozelito": true
     },
@@ -481,6 +481,78 @@
       "hatarido": "",
       "leiras": "A testület kérte a víziközmű-szolgáltatót, hogy vizsgálja meg, beilleszthető-e egy új víztorony a pályázat műszaki tartalmába.",
       "utolso_adat": "2026-08-11"
+    },
+    {
+      "id": "kazancsere-2026",
+      "cim": "Polgármesteri Hivatal és Csicsergő Óvoda: gázkazáncsere",
+      "kategoria": "Épületek",
+      "helyszin": "Polgármesteri Hivatal (Gesztenyés út 13.) és Csicsergő Óvoda (Gesztenyés út 1.)",
+      "lat": 47.50136,
+      "lng": 18.75256,
+      "allapot": "dontes",
+      "koltseg": 14572533,
+      "koltseg_megjegyzes": "Hivatal: bruttó 5 251 661 Ft; óvoda (tervezéssel): bruttó 9 320 872 Ft. A 2026. évi tartalékkeret terhére.",
+      "forras": "Önkormányzati forrás",
+      "hatarozatok": [],
+      "szerzodesek": [],
+      "hatarido": "",
+      "leiras": "Mindkét épületbe Remeha Quinta Ace 45 kW-os kondenzációs kazán kerül; kivitelező: Kelemen és Társa Épületgépészeti Kft. Az óvodai munkák ütemezését az óvoda működéséhez igazítják.",
+      "utolso_adat": "2026-12-01",
+      "hely_megjegyzes": "a Polgármesteri Hivatal (OSM)",
+      "kozelito": false
+    },
+    {
+      "id": "sportpalya",
+      "cim": "Élőfüves sportpálya felújítása és új öntözőkút",
+      "kategoria": "Sport",
+      "helyszin": "Focipálya (220/19 hrsz.)",
+      "lat": 47.50223,
+      "lng": 18.75297,
+      "allapot": "dontes",
+      "koltseg": 8000000,
+      "koltseg_megjegyzes": "Bruttó keretösszeg az előkészítésre és a megvalósításra.",
+      "forras": "Önkormányzati forrás",
+      "hatarozatok": [],
+      "szerzodesek": [],
+      "hatarido": "",
+      "leiras": "Új öntözőkút, a meglévő B-16 kút felülvizsgálata, a pálya talaj- és gyepcseréje.",
+      "utolso_adat": "2026-12-08",
+      "hely_megjegyzes": "közelítő: a KEK melletti pálya",
+      "kozelito": true
+    },
+    {
+      "id": "terfigyelo",
+      "cim": "Térfigyelő kamerarendszer megújítása és bővítése (2027–2029)",
+      "kategoria": "Közbiztonság",
+      "helyszin": "Az egész település",
+      "lat": null,
+      "lng": null,
+      "allapot": "tervezes",
+      "koltseg": null,
+      "koltseg_megjegyzes": "A költség még nem ismert; a testület indikatív árajánlatokat és megvalósíthatósági tervet kér.",
+      "forras": "Önkormányzati forrás (a 2027. évi ütem a 2027-es költségvetésbe kerül)",
+      "hatarozatok": [],
+      "szerzodesek": [],
+      "hatarido": "2029",
+      "leiras": "Új, ipari minőségű adatátviteli hálózat és folyamatos kapcsolat a Biatorbágyi Polgárőrség felé. 2027: 14 helyszín, 30 kamera (csomópontok, kiemelt közterületek, oktatási intézmények); 2028: 12 helyszín, 19 kamera; 2029: 8 helyszín, 35 kamera (temető, MÁV-állomás parkolói, külterületi csomópontok). Összesen 84 kamera.",
+      "utolso_adat": "2026-12-08"
+    },
+    {
+      "id": "csapadekviz",
+      "cim": "Csapadékvíz-elvezetés fejlesztése (TOP Plusz)",
+      "kategoria": "Víz, csapadékvíz",
+      "helyszin": "Patakpartok belterületi szakaszai, Móricz liget, Akácos út",
+      "lat": null,
+      "lng": null,
+      "allapot": "kesz",
+      "koltseg": null,
+      "koltseg_megjegyzes": "",
+      "forras": "Uniós támogatás (TOP_PLUSZ-1.2.1-21-PT1-2022-00078)",
+      "hatarozatok": [],
+      "szerzodesek": [],
+      "hatarido": "",
+      "leiras": "A 2022-ben elnyert pályázatból 2024-re elkészült két patakpart belterületi szakaszának kotrása, a Móricz ligetnél a patakba torkolló árkok kiépítése és az Akácos úti fejlesztés fásítással. A projektet 2026 decemberében zárták le; a fennmaradó támogatási összeg felhasználására nem nyílt lehetőség.",
+      "utolso_adat": "2026-12-19"
     }
   ]
 }
