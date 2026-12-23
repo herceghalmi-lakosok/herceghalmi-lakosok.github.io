@@ -128,7 +128,10 @@ def main():
     ok = next(x for x in doc.find_all("input") if x.get("name", "").endswith("membernav.ok"))
     print("OK gomb:", ok.get("name"), "űrlap:", serialize(ok.find_parent("form"))[:8])
     doc = submit(doc, ok)
-    m = re.search(r"Terület:\s*([^\n]{0,40})", doc.get_text("\n"))
+    tx = " ".join(doc.get_text(" ").split())
+    i = tx.find("Lap")
+    print("Lap környéke:", tx[i:i+160], "| Herceghalom a szövegben:", "Herceghalom" in tx)
+    m = None
     print("Terület a megjelenítésben:", m.group(1) if m else None, "|", " ".join(doc.get_text(" ").split())[:300])
 
     # Mutatók kibontása és a levélelemek kijelölése
@@ -156,6 +159,8 @@ def main():
     doc = submit(doc, ok)
 
     doc = soup(S.get(BASE + "haViewer.jsp", timeout=180))
+    tx = " ".join(doc.get_text(" ").split()); i = tx.find("Lap")
+    print("Végső lap:", tx[i:i+160])
     t = doc.find("table", id="table01")
     if t is None:
         raise SystemExit("Nincs adattábla.")
