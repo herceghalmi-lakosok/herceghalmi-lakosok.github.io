@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Nyitott Herceghalom – https://herceghalmi-lakosok.github.io/nyitott/terkep.html" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata><name>Kerékpárral Etyekre</name><desc>Az állomástól nyugatra, majd délre Etyek központjáig. Oda-vissza kb. 19 km. Útvonaltervező: FOSSGIS / OpenStreetMap (ODbL). Terepen nem bejárt útvonal, indulás előtt ellenőrizd.</desc></metadata>
+  <wpt lat="47.49368" lon="18.74579"><name>Herceghalom vasútállomás</name></wpt>
+  <wpt lat="47.44608" lon="18.75295"><name>Etyek központja</name></wpt>
+  <trk>
+    <name>Kerékpárral Etyekre</name>
+    <trkseg>
+      <trkpt lat="47.49368" lon="18.74579"/>
+      <trkpt lat="47.49377" lon="18.74326"/>
+      <trkpt lat="47.49389" lon="18.74327"/>
+      <trkpt lat="47.49401" lon="18.74441"/>
+      <trkpt lat="47.4943" lon="18.74441"/>
+      <trkpt lat="47.4942" lon="18.73823"/>
+      <trkpt lat="47.49438" lon="18.73427"/>
+      <trkpt lat="47.49493" lon="18.73072"/>
+      <trkpt lat="47.49532" lon="18.72742"/>
+      <trkpt lat="47.49561" lon="18.72612"/>
+      <trkpt lat="47.49617" lon="18.72445"/>
+      <trkpt lat="47.49648" lon="18.72251"/>
+      <trkpt lat="47.4965" lon="18.72184"/>
+      <trkpt lat="47.49629" lon="18.71758"/>
+      <trkpt lat="47.49501" lon="18.71775"/>
+      <trkpt lat="47.49441" lon="18.71797"/>
+      <trkpt lat="47.49369" lon="18.71838"/>
+      <trkpt lat="47.4931" lon="18.71844"/>
+      <trkpt lat="47.49183" lon="18.71805"/>
+      <trkpt lat="47.4865" lon="18.71704"/>
+      <trkpt lat="47.47941" lon="18.71547"/>
+      <trkpt lat="47.47632" lon="18.71509"/>
+      <trkpt lat="47.47609" lon="18.71517"/>
+      <trkpt lat="47.4753" lon="18.71582"/>
+      <trkpt lat="47.47287" lon="18.71876"/>
+      <trkpt lat="47.47217" lon="18.71936"/>
+      <trkpt lat="47.46115" lon="18.72606"/>
+      <trkpt lat="47.46079" lon="18.72616"/>
+      <trkpt lat="47.45916" lon="18.72603"/>
+      <trkpt lat="47.45793" lon="18.72619"/>
+      <trkpt lat="47.45743" lon="18.72641"/>
+      <trkpt lat="47.45716" lon="18.72619"/>
+      <trkpt lat="47.457" lon="18.72622"/>
+      <trkpt lat="47.45689" lon="18.72653"/>
+      <trkpt lat="47.45655" lon="18.72704"/>
+      <trkpt lat="47.45571" lon="18.72875"/>
+      <trkpt lat="47.45559" lon="18.72922"/>
+      <trkpt lat="47.45537" lon="18.73081"/>
+      <trkpt lat="47.4548" lon="18.73248"/>
+      <trkpt lat="47.45454" lon="18.73304"/>
+      <trkpt lat="47.45233" lon="18.73663"/>
+      <trkpt lat="47.4484" lon="18.74171"/>
+      <trkpt lat="47.44713" lon="18.74457"/>
+      <trkpt lat="47.44701" lon="18.74498"/>
+      <trkpt lat="47.44699" lon="18.74566"/>
+      <trkpt lat="47.44701" lon="18.74599"/>
+      <trkpt lat="47.44723" lon="18.74679"/>
+      <trkpt lat="47.44721" lon="18.74707"/>
+      <trkpt lat="47.44728" lon="18.7472"/>
+      <trkpt lat="47.44732" lon="18.74793"/>
+      <trkpt lat="47.44728" lon="18.7486"/>
+      <trkpt lat="47.44673" lon="18.74932"/>
+      <trkpt lat="47.44584" lon="18.75086"/>
+      <trkpt lat="47.44548" lon="18.75207"/>
+      <trkpt lat="47.44608" lon="18.75295"/>
+    </trkseg>
+  </trk>
+</gpx>

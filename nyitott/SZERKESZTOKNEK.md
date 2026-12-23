@@ -134,3 +134,37 @@ Helytörténeti oldal, statikus HTML, nem kell hozzá adatfájl. A fejezetek: ke
 - **Kép:** csak közkincs (public domain) vagy szabad licencű (Fortepan: CC BY-SA 3.0) képet tegyél fel, és a képaláírásba írd be a szerzőt vagy adományozót és a licencet. Fortepan-jelölés: „FORTEPAN / adományozó neve”. Lakossági fotót csak a beküldő írásos hozzájárulásával közölj, az általa kért névvel.
 - **Videó:** csak olyat ágyazz be, amelyhez a közzétevő maga ad beágyazókódot (YouTube, Filmhíradók Online). Minta a `<div class="video">` blokk: a gomb `data-embed` attribútumába a lejátszó címe kerül, így a videó csak kattintásra töltődik be.
 - **Nem közölhető:** Arcanum-oldalak (pl. Tolnai Világlapja), MTVA-fotók, újságcikkek képei és szövege. Ezekre csak hivatkozz.
+
+
+## Térkép és túrák (`terkep.html`, `data/turak.json`, `gpx/`)
+
+A térkép a `data/turak.json` fájlból dolgozik, ezért kódmódosítás nélkül bővíthető.
+
+- `pois`: helyek. Mezők: `id` (rövid, ékezet nélküli azonosító), `title`, `category` (`vasut`, `orokseg`, `emlek`, `termeszet`, `kozosseg`, `csalad`, `ellatas`, `kirandulas`), `lat`, `lng`, `desc`, nem kötelező: `link`, `linkText`, `approx: true` (ha a hely csak becsült).
+- A `categoryLabel` értéke a `kategoriak` szótárból jön, ezért egyezzen vele.
+- A koordinátát az OpenStreetMap-ről másold ki (jobb gomb → „Itt mi található?”).
+- `routes`: útvonalak. Mezők: `id`, `name`, `mode` (`gyalog` vagy `kerékpár`), `desc`, `stops` (a megállók `id`-jai sorrendben), `coords` ([lat, lng] párok), `distanceKm`, `duration`, `gpx` (a fájl útvonala), `oneway`, nem kötelező: `figyelmeztetes`.
+- Terepen rögzített GPX-et a `gpx/` mappába tedd, és a `gpx` mezőt állítsd rá. A térképen a `coords` vonala látszik, ezt a GPX pontjaiból töltsd fel.
+- A térkép a `terkep.html#azonosito` címmel egy helyre vagy útvonalra ugrik. Erre mutatnak a `hely/<rövid-cím>/` oldalak és a QR-kódok (`hely/qr/*.svg`).
+
+## Vállalkozó- és szakembertár (`vallalkozok/`, `data/vallalkozok.json`)
+
+Csak a vállalkozó által e-mailben beküldött és jóváhagyott adat kerülhet fel. A beküldő e-mailt őrizd meg a hozzájárulás igazolására. Törlési kérést 3 munkanapon belül teljesíts.
+
+```json
+{
+  "nev": "Minta Kft.",
+  "kategoria": "Építőipar, mesteremberek",
+  "tevekenyseg": "Villanyszerelés, hibaelhárítás.",
+  "cim": "Herceghalom és 20 km-es körzete",
+  "nyitvatartas": "H–P 8–17",
+  "telefon": "+36 20 000 0000",
+  "email": "info@example.hu",
+  "web": "https://example.hu",
+  "helyben": false,
+  "hazhoz": true,
+  "felveve": "2027-01-10"
+}
+```
+
+A `kategoria` a `kategoriak` lista egyik eleme legyen. Faliújság-hirdetés (`hirdetesek`): `hirdeto`, `tipus` (ajánlat, szabad kapacitás, állás, beszerzési igény), `cim`, `leiras`, `kapcsolat`, `web`, `datum`, `ervenyes` (legfeljebb 60 nap). A lejárt hirdetések maguktól eltűnnek.

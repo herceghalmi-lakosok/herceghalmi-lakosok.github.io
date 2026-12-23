@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Nyitott Herceghalom – https://herceghalmi-lakosok.github.io/nyitott/terkep.html" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata><name>Történeti séta az állomástól a falu közepéig</name><desc>Az 1916-os katasztrófa helyszínéről, a vasútállomásról indul. A Gesztenyés úti fasoron át vezet a Gesztenyés parkba (Trianon- és 1956-os emlékmű), a Millecentenáriumi emlékparkhoz, a temetőkápolnához, a víztoronyhoz és a magtárhoz, majd a Kiserdőn át vissza. Útvonaltervező: FOSSGIS / OpenStreetMap (ODbL). Terepen nem bejárt útvonal, indulás előtt ellenőrizd.</desc></metadata>
+  <wpt lat="47.49368" lon="18.74579"><name>Herceghalom vasútállomás</name></wpt>
+  <wpt lat="47.4975" lon="18.7524"><name>Gesztenyés úti kettős fasor</name></wpt>
+  <wpt lat="47.49879" lon="18.75243"><name>Gesztenyés park</name></wpt>
+  <wpt lat="47.50145" lon="18.75184"><name>Millecentenáriumi emlékmű és emlékpark</name></wpt>
+  <wpt lat="47.50144" lon="18.74928"><name>Szeplőtelen Fogantatás temetőkápolna</name></wpt>
+  <wpt lat="47.50265" lon="18.75199"><name>Víztorony</name></wpt>
+  <wpt lat="47.5028" lon="18.7518"><name>Magtár</name></wpt>
+  <wpt lat="47.49948" lon="18.75078"><name>Kiserdő</name></wpt>
+  <trk>
+    <name>Történeti séta az állomástól a falu közepéig</name>
+    <trkseg>
+      <trkpt lat="47.49368" lon="18.74579"/>
+      <trkpt lat="47.49377" lon="18.74326"/>
+      <trkpt lat="47.49389" lon="18.74327"/>
+      <trkpt lat="47.4939" lon="18.74337"/>
+      <trkpt lat="47.49412" lon="18.74365"/>
+      <trkpt lat="47.49419" lon="18.74357"/>
+      <trkpt lat="47.49418" lon="18.74342"/>
+      <trkpt lat="47.49452" lon="18.74343"/>
+      <trkpt lat="47.49455" lon="18.744"/>
+      <trkpt lat="47.49466" lon="18.74399"/>
+      <trkpt lat="47.49466" lon="18.74426"/>
+      <trkpt lat="47.49475" lon="18.74429"/>
+      <trkpt lat="47.49476" lon="18.7454"/>
+      <trkpt lat="47.49499" lon="18.74539"/>
+      <trkpt lat="47.49499" lon="18.74551"/>
+      <trkpt lat="47.49508" lon="18.74551"/>
+      <trkpt lat="47.49518" lon="18.748"/>
+      <trkpt lat="47.49779" lon="18.74823"/>
+      <trkpt lat="47.49806" lon="18.75216"/>
+      <trkpt lat="47.49818" lon="18.75215"/>
+      <trkpt lat="47.49859" lon="18.75237"/>
+      <trkpt lat="47.49863" lon="18.75252"/>
+      <trkpt lat="47.49873" lon="18.75253"/>
+      <trkpt lat="47.49879" lon="18.75243"/>
+      <trkpt lat="47.49908" lon="18.75269"/>
+      <trkpt lat="47.49937" lon="18.75261"/>
+      <trkpt lat="47.49939" lon="18.75272"/>
+      <trkpt lat="47.50147" lon="18.75211"/>
+      <trkpt lat="47.50142" lon="18.75194"/>
+      <trkpt lat="47.50159" lon="18.75174"/>
+      <trkpt lat="47.50129" lon="18.7496"/>
+      <trkpt lat="47.50131" lon="18.74944"/>
+      <trkpt lat="47.50158" lon="18.74922"/>
+      <trkpt lat="47.50215" lon="18.74892"/>
+      <trkpt lat="47.50283" lon="18.75176"/>
+      <trkpt lat="47.49949" lon="18.7527"/>
+      <trkpt lat="47.49941" lon="18.7519"/>
+      <trkpt lat="47.49962" lon="18.75157"/>
+      <trkpt lat="47.50086" lon="18.7512"/>
+      <trkpt lat="47.49971" lon="18.75152"/>
+      <trkpt lat="47.49942" lon="18.75187"/>
+      <trkpt lat="47.49895" lon="18.75183"/>
+      <trkpt lat="47.49876" lon="18.75197"/>
+      <trkpt lat="47.49806" lon="18.75216"/>
+      <trkpt lat="47.49779" lon="18.74823"/>
+      <trkpt lat="47.49518" lon="18.748"/>
+      <trkpt lat="47.49508" lon="18.74551"/>
+      <trkpt lat="47.49499" lon="18.74551"/>
+      <trkpt lat="47.49499" lon="18.74539"/>
+      <trkpt lat="47.49476" lon="18.7454"/>
+      <trkpt lat="47.49475" lon="18.74429"/>
+      <trkpt lat="47.49466" lon="18.74426"/>
+      <trkpt lat="47.49466" lon="18.74399"/>
+      <trkpt lat="47.49455" lon="18.744"/>
+      <trkpt lat="47.49452" lon="18.74343"/>
+      <trkpt lat="47.49418" lon="18.74342"/>
+      <trkpt lat="47.49419" lon="18.74357"/>
+      <trkpt lat="47.49412" lon="18.74365"/>
+      <trkpt lat="47.4939" lon="18.74337"/>
+      <trkpt lat="47.49389" lon="18.74327"/>
+      <trkpt lat="47.49377" lon="18.74326"/>
+      <trkpt lat="47.49368" lon="18.74579"/>
+    </trkseg>
+  </trk>
+</gpx>
