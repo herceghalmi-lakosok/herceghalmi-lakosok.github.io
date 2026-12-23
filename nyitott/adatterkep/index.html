@@ -41,8 +41,8 @@
   .rank li{margin:0 0 2px}
   .rank li.hh{font-weight:700;color:#b23a48}
   .chartbox{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:10px;margin-top:14px}
-  #chart{width:100%;height:auto;display:block}
-  #chart .ax{stroke:var(--line)} #chart text{font-size:11px;fill:var(--muted)}
+  #chart,#schart{width:100%;height:auto;display:block}
+  #chart .ax,#schart .ax{stroke:var(--line)} #chart text,#schart text{font-size:11px;fill:var(--muted)}
   .lg{display:flex;gap:14px;flex-wrap:wrap;font-size:.82rem;margin:4px 0 0}
   .lg span::before{content:"";display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:5px;vertical-align:middle;background:var(--c)}
   .spark{width:90px;height:22px;vertical-align:middle}
@@ -58,14 +58,14 @@
 <main class="wrap">
   <section class="hero">
     <h1>Adattérkép: Herceghalom a vármegyei elemzésekben és a KSH adataiban</h1>
-    <p class="lede">Pest vármegye 2024-ben két elemzést készített a szolgáltatások hiányairól: a <b>Vármegyei Esélyteremtő Paktumot (VEP)</b> és a <b>Szolgáltatási Út Térképet (SZÚT)</b>. Kigyűjtöttük, milyen adatokat közölnek Herceghalomról, és összevetettük őket a KSH legfrissebb, több évre visszamenő adataival. Lent egy interaktív térképen a Budakeszi járás településeit is összehasonlíthatod.</p>
+    <p class="lede">Pest vármegye 2024-ben két elemzést készített a szolgáltatások hiányairól: a <b>Vármegyei Esélyteremtő Paktumot (VEP)</b> és a <b>Szolgáltatási Út Térképet (SZÚT)</b>. Kigyűjtöttük, milyen adatokat közölnek Herceghalomról, és összevetettük őket a KSH legfrissebb, több évre visszamenő adataival (TIMEA, Statinfo, Helységnévtár). Az oldal alján Herceghalom összes KSH-mutatója böngészhető. Lent egy interaktív térképen a Budakeszi járás településeit is összehasonlíthatod.</p>
   </section>
 
   <div class="stats" id="kpi"></div>
 
   <section class="sec" id="osszevetes">
     <h2>Mit írnak a vármegyei dokumentumok, és mit mutat a KSH?</h2>
-    <p class="muted">A VEP és a SZÚT adatai többnyire 2022-esek. A KSH-oszlopban a legfrissebb elérhető érték áll, az idősor a sor végén látható. „Egyezik”: a két forrás ugyanazt mutatja. „Eltér”: más módszerrel készült vagy azóta változott. „Nincs KSH-idősor”: ehhez nincs települési KSH-adat.</p>
+    <p class="muted">A VEP és a SZÚT adatai többnyire 2022-esek. A KSH-oszlopban a legfrissebb elérhető érték áll, az idősor a sor végén látható. A KSH-oszlopban a TIMEA-mutató mellett a <a href="#statinfo">KSH Statinfo</a> darabszámai is szerepelnek. „Egyezik”: a források ugyanazt mutatják. „Eltér”: más módszerrel készült vagy azóta változott. „Nincs KSH-idősor”: ehhez nincs települési KSH-adat.</p>
     <div class="tblwrap"><table class="tbl" id="cmp">
       <thead><tr><th>Téma</th><th>VEP / SZÚT (2024)</th><th>KSH – legfrissebb</th><th class="hide-s">Idősor</th><th>Összevetés</th></tr></thead>
       <tbody><tr><td colspan="5" class="muted">Betöltés…</td></tr></tbody>
@@ -97,6 +97,20 @@
     <div class="tblwrap"><table class="tbl" id="all"><thead><tr><th>Mutató</th><th class="n">Herceghalom</th><th class="n hide-s">Budakeszi járás</th><th class="n hide-s">Pest vármegye</th><th class="hide-s">Herceghalom idősora</th></tr></thead><tbody></tbody></table></div>
   </section>
 
+  <section class="sec" id="statinfo">
+    <h2>Minden KSH-adat Herceghalomról, 1995–2025</h2>
+    <p>A KSH Tájékoztatási adatbázisa (Statinfo) éves településstatisztikai adatkörének összes, Herceghalomra közölt mutatója: népesség, népmozgalom, önkormányzati költségvetés, lakás, közművek, egészségügy, szociális ellátás, oktatás, kultúra, munkanélküliség, gépjárművek, balesetek. Válassz témát vagy keress, majd kattints egy sorra az idősorért.</p>
+    <div class="stats" id="skpi"></div>
+    <div class="ctrl">
+      <label for="stema">Téma</label><select id="stema"><option value="">Minden téma</option></select>
+      <label for="skeres">Keresés</label><input id="skeres" type="search" placeholder="pl. óvoda, iparűzési adó" style="font:inherit;font-size:.9rem;padding:6px 8px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);color:var(--ink);min-width:200px">
+      <span class="muted" id="sdb"></span>
+    </div>
+    <div class="chartbox" id="sbox" hidden><b id="stitle"></b><svg id="schart" viewBox="0 0 640 210" role="img" aria-label="Idősor"></svg></div>
+    <div class="tblwrap" style="margin-top:10px;max-height:640px;overflow:auto"><table class="tbl" id="stbl"><thead><tr><th>Mutató</th><th class="n">Legfrissebb</th><th class="n hide-s">10 évvel korábban</th><th class="hide-s">Idősor</th></tr></thead><tbody></tbody></table></div>
+    <p class="src">Forrás: <a href="https://statinfo.ksh.hu/Statinfo/themeSelector.jsp?lang=hu">KSH Tájékoztatási adatbázis (Statinfo)</a> – Területi statisztika › Települési, járási statisztika › Éves településstatisztikai adatok 2025-ös településszerkezetben (TA2025_W). Hetente automatikusan frissítjük: <a href="../adatok/ksh-statinfo.json">nyers adatok (JSON)</a>. Csak azok a mutatók szerepelnek, amelyekre a KSH Herceghalomra adatot közöl.</p>
+  </section>
+
   <div class="box">
     <p><b>Az adatokról:</b> a VEP és a SZÚT a KSH, a Szociális és Gyermekvédelmi Főigazgatóság és egy önkormányzati kérdőív adataiból dolgozik. A KSH TIMEA a KSH hivatalos települési idősorait közli. Egy-egy kis településen néhány eset is nagy kilengést okozhat, ezért érdemes az idősort nézni, nem egyetlen évet. A KSH-adatok a forrás megjelölésével szabadon átvehetők.</p>
     <p>Utolsó frissítés: <span id="upd">2026. december 23.</span> Ha hibát találsz, írj: <a href="mailto:gesztenyestisza@proton.me">gesztenyestisza@proton.me</a>.</p>
@@ -114,24 +128,53 @@
 
   // A VEP/SZÚT állításai és a hozzájuk tartozó KSH-mutató
   var CMP=[
-    {t:'Lakásállomány növekedése',d:'A lakások száma 2001 és 2022 között több mint kétszeresére nőtt; Herceghalom a vármegye leggyorsabban bővülő települései között van (SZÚT, 115. ábra).',k:'hnt_lak',st:'egyezik',x:'KSH Helységnévtár: 2001: 435 → 2022: 976 lakás (2,2-szeres); 2026. jan. 1.: 999.'},
-    {t:'Közüzemi ivóvízbekötés',d:'Herceghalom azon települések között van, ahol az ivóvízhálózatba kötött lakások aránya 70–80% között maradt (VEP és SZÚT).',k:'TYWH002',st:'egyezik',x:'A 2022-es népszámlálásban viszont mind a 938 lakott lakás vízvezetékes (SZÚT, 244. táblázat). A különbség valószínűleg módszertani: a KSH bekötési aránya a teljes lakásállományra vetít, a népszámlálás a lakott lakásokra, és a saját kutat is vezetékes vízként számolja.'},
-    {t:'Szennyvízelvezetés',d:'938 lakott lakásból 938-ban van szennyvízelvezetés (népszámlálás, 2022; SZÚT, 244. táblázat).',k:'TYWH003',st:'elter',x:'A közüzemi csatornára kötött lakások aránya a KSH szerint jóval alacsonyabb. A népszámlálás az egyedi szennyvízelvezetést (pl. zárt tároló) is beszámítja.'},
-    {t:'Háziorvosi betegforgalom',d:'1 háziorvosi praxis, 12 257 eset 2022-ben (SZÚT, 17. táblázat). Ez magasabb a járási praxisátlagnál (11 495).',k:'TYWJ001',st:'egyezik',x:'A KSH idősora 2022-re ugyanezt a számot adja. Azóta tovább nőtt.'},
+    {t:'Lakásállomány növekedése',d:'A lakások száma 2001 és 2022 között több mint kétszeresére nőtt; Herceghalom a vármegye leggyorsabban bővülő települései között van (SZÚT, 115. ábra).',k:'hnt_lak',s:['Lakásállomány (db)','Épített lakások száma (db)'],st:'egyezik',x:'KSH Helységnévtár: 2001: 435 → 2022: 976 lakás (2,2-szeres); 2026. jan. 1.: 999.'},
+    {t:'Közüzemi ivóvízbekötés',d:'Herceghalom azon települések között van, ahol az ivóvízhálózatba kötött lakások aránya 70–80% között maradt (VEP és SZÚT).',k:'TYWH002',s:['Közüzemi ivóvízvezeték-hálózatba bekapcsolt lakások száma','Közüzemi ivóvízvezeték-hálózat hossza'],st:'egyezik',x:'A 2022-es népszámlálásban viszont mind a 938 lakott lakás vízvezetékes (SZÚT, 244. táblázat). A különbség valószínűleg módszertani: a KSH bekötési aránya a teljes lakásállományra vetít, a népszámlálás a lakott lakásokra, és a saját kutat is vezetékes vízként számolja.'},
+    {t:'Szennyvízelvezetés',d:'938 lakott lakásból 938-ban van szennyvízelvezetés (népszámlálás, 2022; SZÚT, 244. táblázat).',k:'TYWH003',s:['A közüzemi szennyvízgyűjtő-hálózat (közcsatornahálózat) hossza (km)'],st:'elter',x:'A közüzemi csatornára kötött lakások aránya a KSH szerint jóval alacsonyabb. A népszámlálás az egyedi szennyvízelvezetést (pl. zárt tároló) is beszámítja.'},
+    {t:'Háziorvosi betegforgalom',d:'1 háziorvosi praxis, 12 257 eset 2022-ben (SZÚT, 17. táblázat). Ez magasabb a járási praxisátlagnál (11 495).',k:'TYWJ001',s:['Háziorvosok száma','Háziorvosi szolgálathoz tartozó szakápolók'],st:'egyezik',x:'A KSH idősora 2022-re ugyanezt a számot adja. Azóta tovább nőtt.'},
     {t:'Házi gyermekorvos',d:'Herceghalomban nincs házi gyermekorvosi szolgálat (SZÚT, 16–17. táblázat).',k:'TYWJ002',st:'egyezik',x:'A KSH sem közöl helyi gyermekorvosi betegforgalmat.'},
-    {t:'Bölcsőde',d:'19 beírt gyermek, 21 férőhely 2022-ben (SZÚT, 99. táblázat), azaz 90% körüli kihasználtság.',k:'TYWJ101',st:'egyezik',x:'KSH: 2022-ben 90,5 gyermek 100 férőhelyre. 2024-től nincs közölt adat.'},
-    {t:'Óvoda',d:'1 óvoda, 180 férőhely, 6 csoport, 154 beírt gyermek, 25,7 gyermek csoportonként 2022-ben (SZÚT, 154. táblázat). A járásban a legzsúfoltabb csoportok közé tartozik.',k:'TYWK001',st:'egyezik',x:'KSH 2022: 85,6 gyermek 100 férőhelyre (154/180). Az arány azóta 80 körülire csökkent.'},
-    {t:'Általános iskola',d:'13 osztály, 300 tanuló, 23,1 tanuló osztályonként; a tanulók 12,3%-a más településről jár be (SZÚT, 176. táblázat, 2022).',k:'TYWK101',st:'egyezik',x:'A KSH a tanuló/pedagógus arányt közli. Ez 2020–2024 között a járási átlag felett volt.'},
-    {t:'Könyvtárhasználat',d:'„Negatív példa”: a kedvező társadalmi összetétel és jövedelmi helyzet ellenére alacsony a települési könyvtár látogatottsága (VEP és SZÚT).',k:'TYWL006',st:'egyezik',x:'A KSH szerint 2019-ig (2014 kivételével) ezer lakosra 230–280 beiratkozott olvasó jutott, a járási átlag kétszerese. 2020-ban ez 10-re esett vissza, 2023-ban 56,5 volt, 2024-től nincs adat. A vármegyei megállapítás tehát a 2020 utáni állapotra igaz.'},
-    {t:'Jövedelmi helyzet',d:'„Kedvező társadalmi összetétel, jövedelmi helyzet és iskolázottság” (VEP és SZÚT).',k:'TYWQ002',st:'egyezik',x:'Az egy lakosra jutó SZJA-alap a járási átlag felett és a vármegyei átlag 1,4-szerese.'},
+    {t:'Bölcsőde',d:'19 beírt gyermek, 21 férőhely 2022-ben (SZÚT, 99. táblázat), azaz 90% körüli kihasználtság.',k:'TYWJ101',s:['Működő családi bölcsődék száma','Családi bölcsődében működő bölcsődei férőhelyek','Családi bölcsődébe beíratott gyermekek'],st:'egyezik',x:'KSH TIMEA: 2022-ben 90,5 gyermek jutott 100 férőhelyre. 2024-től a TIMEA nem közöl arányt, a Statinfo darabszámai viszont frissek.'},
+    {t:'Óvoda',d:'1 óvoda, 180 férőhely, 6 csoport, 154 beírt gyermek, 25,7 gyermek csoportonként 2022-ben (SZÚT, 154. táblázat). A járásban a legzsúfoltabb csoportok közé tartozik.',k:'TYWK001',s:['Óvodai férőhelyek száma','Óvodába beírt gyermekek száma (fő)'],st:'egyezik',x:'KSH 2022: 85,6 gyermek 100 férőhelyre (154/180). Az arány azóta 80 körülire csökkent.'},
+    {t:'Általános iskola',d:'13 osztály, 300 tanuló, 23,1 tanuló osztályonként; a tanulók 12,3%-a más településről jár be (SZÚT, 176. táblázat, 2022).',k:'TYWK101',s:['Általános iskolai tanulók száma a nappali oktatásban','Általános iskolai osztályok száma a nappali oktatásban'],st:'egyezik',x:'A KSH a tanuló/pedagógus arányt közli. Ez 2020–2024 között a járási átlag felett volt.'},
+    {t:'Könyvtárhasználat',d:'„Negatív példa”: a kedvező társadalmi összetétel és jövedelmi helyzet ellenére alacsony a települési könyvtár látogatottsága (VEP és SZÚT).',k:'TYWL006',s:['A települési könyvtárak beiratkozott olvasóinak száma','A települési könyvtárakból kölcsönzött könyvtári egységek száma'],st:'egyezik',x:'A KSH szerint 2019-ig (2014 kivételével) ezer lakosra 230–280 beiratkozott olvasó jutott, a járási átlag kétszerese. 2020-ban ez 10-re esett vissza, 2023-ban 56,5 volt, 2024-től nincs adat. A vármegyei megállapítás tehát a 2020 utáni állapotra igaz. A Statinfo szerint azóta ismét nő a beiratkozott olvasók száma.'},
+    {t:'Jövedelmi helyzet',d:'„Kedvező társadalmi összetétel, jövedelmi helyzet és iskolázottság” (VEP és SZÚT).',k:'TYWQ002',s:['A helyi önkormányzatok helyi adó bevételeiből az iparűzési adó (1000 Ft)'],st:'egyezik',x:'Az egy lakosra jutó SZJA-alap a járási átlag felett és a vármegyei átlag 1,4-szerese.'},
     {t:'Gyermekvédelem',d:'Önkormányzati kérdőív, 2022: rendszeres gyermekvédelmi kedvezmény 0, hátrányos és halmozottan hátrányos helyzetű gyermek 0, veszélyeztetett kiskorú 6 (1%), védelembe vett 0 (SZÚT, 120. táblázat).',k:'TYWJ104',st:'egyezik',x:'KSH: védelembe vett kiskorú utoljára 2019-ben volt (1,5 ezrelék), azóta nincs közölt eset.'},
-    {t:'Szociális alapszolgáltatások',d:'A 61. táblázat (2022) értékei alapján: házi segítségnyújtás 12 fő, jelzőrendszeres házi segítségnyújtás 17 fő (az idősek 3, ill. 5%-a), szociális étkeztetés nincs. A SZÚT szerint Herceghalom azon járási települések egyike, ahol az idősek leginkább rászorulnak a házi segítségnyújtásra.',k:null,st:'nincs',x:'Erről nincs települési KSH-idősor. Forrás: Szociális és Gyermekvédelmi Főigazgatóság.'},
-    {t:'Utak és járdák',d:'15,5 km kiépített és 4,3 km kiépítetlen önkormányzati út (78% kiépített); 5,8 km járda, mind kiépített (SZÚT, 262. táblázat).',k:null,st:'nincs',x:'Erről nincs települési KSH-idősor.'},
+    {t:'Szociális alapszolgáltatások',s:['Jelzőrendszeres házi segítségnyújtásban részesülők száma'],d:'A 61. táblázat (2022) értékei alapján: házi segítségnyújtás 12 fő, jelzőrendszeres házi segítségnyújtás 17 fő (az idősek 3, ill. 5%-a), szociális étkeztetés nincs. A SZÚT szerint Herceghalom azon járási települések egyike, ahol az idősek leginkább rászorulnak a házi segítségnyújtásra.',k:null,st:'egyezik',x:'A TIMEA-ban nincs ilyen idősor. A KSH Statinfo a jelzőrendszeres házi segítségnyújtást közli, szociális étkeztetést nem.'},
+    {t:'Utak és járdák',s:['Önkormányzati kiépített út és köztér hossza','Önkormányzati kiépítetlen út és köztér hossza','Önkormányzati kiépített járda hossza'],d:'15,5 km kiépített és 4,3 km kiépítetlen önkormányzati út (78% kiépített); 5,8 km járda, mind kiépített (SZÚT, 262. táblázat).',k:null,st:'egyezik',x:'Erről a TIMEA nem közöl idősort, a KSH Statinfo viszont igen. Az adatok egyeznek a SZÚT-tal.'},
     {t:'Kulturális intézmények',d:'A 284. táblázat (2022) két intézményt jelez: egy települési könyvtárat és egy közművelődési intézményt.',k:null,st:'nincs',x:'A hivatalos honlap szerint ez a Sándor Móric Községi Könyvtár, Egyházi és Közösségi Ház.'}
   ];
   var HNT_LAK={2001:435,2011:859,2016:907,2022:976,2026:999};
 
-  fetch('../adatok/ksh-timea.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(D){
+  var SI=null;
+  var siP=fetch('../adatok/ksh-statinfo.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(d){SI=d;return d}).catch(function(){return null});
+  function siFind(pre){if(!SI)return null;return SI.mutatok.find(function(m){return m.n.indexOf(pre)===0})}
+  function siLast(m){for(var i=m.v.length-1;i>=0;i--)if(m.v[i]!=null)return [SI.evek[i],m.v[i]];return [null,null]}
+  function siUnit(n){var u=n.match(/\(([^()]*)\)\s*$/);return u?u[1]:''}
+  function siName(n){return n.replace(/\s*\([^()]*\)\s*$/,'').replace(/\.\.\.$/,'…')}
+  siP.then(function(){if(!SI)return;
+    // kiemelt számok
+    var K=[['Lakónépesség száma az év végén','lakos az év végén'],['Óvodába beírt gyermekek száma (fő)','óvodás'],['Általános iskolai tanulók száma a nappali oktatásban','általános iskolai tanuló'],['Nyilvántartott álláskeresők száma összesen','nyilvántartott álláskereső'],['Személygépkocsik száma az üzemeltető lakhelye szerint','személygépkocsi'],['Nonprofit szervezetek száma összesen','nonprofit szervezet']];
+    document.getElementById('skpi').innerHTML=K.map(function(k){var m=siFind(k[0]);if(!m)return '';var l=siLast(m);return '<div class="stat"><b>'+nf(l[1])+'</b><span>'+esc(k[1])+' ('+l[0]+')</span></div>'}).join('');
+    var themes={};SI.mutatok.forEach(function(m){var t=m.cs||'Egyéb';themes[t]=(themes[t]||0)+1});
+    var st=document.getElementById('stema');Object.keys(themes).sort(function(a,b){return a.localeCompare(b,'hu')}).forEach(function(t){var o=document.createElement('option');o.value=t;o.textContent=t+' ('+themes[t]+')';st.appendChild(o)});
+    var kr=document.getElementById('skeres'),tb=document.querySelector('#stbl tbody');
+    function render(){var t=st.value,q=kr.value.trim().toLowerCase();var L=SI.mutatok.filter(function(m){return (!t||m.cs===t)&&(!q||m.n.toLowerCase().indexOf(q)>=0||(m.cs||'').toLowerCase().indexOf(q)>=0)});
+      document.getElementById('sdb').textContent=L.length+' mutató';var h='',last='';
+      L.slice(0,400).forEach(function(m){if(m.cs!==last&&!t){h+='<tr><td colspan="4"><b>'+esc(m.cs)+'</b></td></tr>';last=m.cs}var l=siLast(m),i=SI.evek.indexOf(l[0]),p=i>=10?m.v[i-10]:null;var o={};SI.evek.forEach(function(y,k){o[y]=m.v[k]});
+        h+='<tr data-i="'+SI.mutatok.indexOf(m)+'" style="cursor:pointer"><td>'+esc(siName(m.n))+'<small>'+esc(siUnit(m.n))+'</small></td><td class="n"><b>'+nf(l[1])+'</b><small>'+l[0]+'</small></td><td class="n hide-s">'+(p==null?'–':nf(p)+'<small>'+SI.evek[i-10]+'</small>')+'</td><td class="hide-s">'+spark(o)+'</td></tr>'});
+      if(L.length>400)h+='<tr><td colspan="4" class="muted">Még '+(L.length-400)+' mutató – szűkítsd a keresést.</td></tr>';
+      tb.innerHTML=h||'<tr><td colspan="4" class="muted">Nincs találat.</td></tr>'}
+    st.addEventListener('change',render);kr.addEventListener('input',render);render();
+    tb.addEventListener('click',function(e){var tr=e.target.closest('tr[data-i]');if(!tr)return;var m=SI.mutatok[+tr.getAttribute('data-i')];drawSI(m);document.getElementById('sbox').scrollIntoView({behavior:'smooth',block:'nearest'})});
+    function drawSI(m){var box=document.getElementById('sbox');box.hidden=false;document.getElementById('stitle').textContent=siName(m.n)+(siUnit(m.n)?' ('+siUnit(m.n)+')':'');
+      var ys=SI.evek,pts=m.v.filter(function(v){return v!=null});var W2=640,H2=210,L=56,R=12,Tp=10,B=26;var mn=Math.min(0,Math.min.apply(0,pts)),mx=Math.max.apply(0,pts);if(mx==mn)mx=mn+1;
+      var X=function(i){return L+i/(ys.length-1)*(W2-L-R)},Y=function(v){return Tp+(1-(v-mn)/(mx-mn))*(H2-Tp-B)};var g='';
+      for(var t=0;t<=4;t++){var v=mn+(mx-mn)*t/4;g+='<line class="ax" x1="'+L+'" x2="'+(W2-R)+'" y1="'+Y(v).toFixed(1)+'" y2="'+Y(v).toFixed(1)+'"/><text x="'+(L-6)+'" y="'+(Y(v)+4).toFixed(1)+'" text-anchor="end">'+nf(v)+'</text>'}
+      ys.forEach(function(y,i){if(i%5==0||i==ys.length-1)g+='<text x="'+X(i).toFixed(1)+'" y="'+(H2-8)+'" text-anchor="middle">'+y+'</text>'});
+      var bw=Math.max(4,(W2-L-R)/ys.length-3);m.v.forEach(function(v,i){if(v==null)return;g+='<rect x="'+(X(i)-bw/2).toFixed(1)+'" y="'+Math.min(Y(v),Y(0)).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+Math.abs(Y(0)-Y(v)).toFixed(1)+'" fill="#2f6b4f" rx="1"><title>'+ys[i]+': '+nf(v)+'</title></rect>'});
+      document.getElementById('schart').innerHTML=g}
+  });
+  siP.then(function(){return fetch('../adatok/ksh-timea.json',{cache:'no-cache'})}).then(function(r){return r.json()}).then(function(D){
     var M=D.mutatok,T=D.telepulesek,H=T[HH].e,J=D.jaras,P=D.megye;
     if(D.frissitve){var d=new Date(D.frissitve);document.getElementById('upd').textContent=d.getFullYear()+'. '+['január','február','március','április','május','június','július','augusztus','szeptember','október','november','december'][d.getMonth()]+' '+d.getDate()+'.'}
     // KPI
@@ -150,8 +193,10 @@
       if(c.k==='hnt_lak'){kv='<b>999</b> lakás<small>2026. jan. 1., KSH Helységnévtár</small>';sp=spark(HNT_LAK)}
       else if(c.k&&H[c.k]){var l=last(H[c.k]);var u=M[c.k].u;kv=l[1]==null?'<b>nincs adat</b>':'<b>'+nf(l[1])+'</b> '+esc(u==='%'?'%':u)+'<small>'+esc(M[c.k].n)+', '+l[0]+'</small>';sp=spark(H[c.k])}
       else kv='<span class="muted">–</span>';
+      var si=(c.s||[]).map(function(p){var m=siFind(p);if(!m)return '';var l=siLast(m);return '<small><b>Statinfo:</b> '+esc(siName(m.n))+', '+l[0]+': <b>'+nf(l[1])+'</b> '+esc(siUnit(m.n))+'</small>'}).join('');
+      if(!kv||kv.indexOf('muted')>0)kv=si?'':kv;
       var tr=document.createElement('tr');
-      tr.innerHTML='<td><b>'+esc(c.t)+'</b></td><td>'+esc(c.d)+'</td><td>'+kv+'<small>'+esc(c.x)+'</small></td><td class="hide-s">'+sp+'</td><td><span class="tag '+c.st+'">'+LBL[c.st]+'</span></td>';
+      tr.innerHTML='<td><b>'+esc(c.t)+'</b></td><td>'+esc(c.d)+'</td><td>'+kv+si+'<small>'+esc(c.x)+'</small></td><td class="hide-s">'+sp+'</td><td><span class="tag '+c.st+'">'+LBL[c.st]+'</span></td>';
       tb.appendChild(tr)});
 
     // Térkép
