@@ -98,6 +98,62 @@ class Portal:
         self.lap = lap
         return "/biprws/raylight/v1/documents/%s/occurrences/%s" % latott["d"]
 
+    def dokumentum(self, cuid, parameterek=None):
+        """Megnyitja a riportot csak a munkamenet és a dokumentumazonosító kedvéért
+        (a hosszú frissítést nem várjuk meg); visszaadja a dokumentum raylight-útvonalát."""
+        url = self.page.evaluate(
+            """async ([cuid, p]) => {
+                const r = await fetch(`/api/v1/webi/documents/${encodeURIComponent(cuid)}/open-url`,
+                  {method: 'POST', headers: {'Content-Type': 'application/json', Accept: 'application/json'},
+                   body: JSON.stringify({cuid: cuid, parameters: p})});
+                const j = await r.json(); if (!j.url) throw new Error(j.error || 'nincs URL'); return j.url;
+            }""",
+            [cuid, parameterek or {}],
+        )
+        lap = self.ctx.new_page()
+        latott = {}
+
+        def figyel(req):
+            m = re.search(r"/biprws/raylight/v1/documents/(\d+)", req.url)
+            if m:
+                latott["id"] = m.group(1)
+
+        lap.on("request", figyel)
+        lap.goto(url, timeout=180000)
+        hatarido = time.time() + 180
+        while "id" not in latott and time.time() < hatarido:
+            lap.wait_for_timeout(1000)
+        if "id" not in latott:
+            raise RuntimeError("A dokumentum nem nyílt meg: %s" % cuid)
+        self.lap = lap
+        return "/biprws/raylight/v1/documents/%s" % latott["id"]
+
+    def frissit(self, d, ev, jelzo_riport):
+        """Évválasztás a prompt megválaszolásával. A frissítés percekig tarthat, és az átjáró
+        közben 502-vel válaszolhat, ezért utána addig kérdezzük az áttekintőt, amíg az új év meg nem jelenik."""
+        try:
+            self.lap.evaluate(
+                """async ([u, ev]) => {
+                    const pr = await (await fetch(u + '/parameters', {headers: {Accept: 'application/json'}})).json();
+                    const p = pr.parameters.parameter; const lista = Array.isArray(p) ? p : [p];
+                    const valasz = {parameters: {parameter: lista.map(x => ({id: x.id, answer: {values: {value: [ev]}}}))}};
+                    await fetch(u + '/parameters', {method: 'PUT', headers: {Accept: 'application/json', 'Content-Type': 'application/json'}, body: JSON.stringify(valasz)});
+                }""",
+                [d, ev],
+            )
+        except Exception as e:
+            naplo("  (évválasztás válasza: %s)" % str(e)[:120])
+        hatarido = time.time() + 900
+        while time.time() < hatarido:
+            try:
+                for s in self.csv(d, jelzo_riport):
+                    if s and s[0] == "Év:" and ev in s:
+                        return True
+            except Exception:
+                pass
+            self.lap.wait_for_timeout(10000)
+        raise RuntimeError("A %s. év adatai nem töltődtek be" % ev)
+
     def bezar(self):
         try:
             self.lap.close()
@@ -190,9 +246,10 @@ def torzskonyv(p):
     return intezmenyek
 
 
-def beszamolo(p, ev, intezmenyek):
-    d = p.megnyit(CUID_BESZAMOLO, {EV_PROMPT: ev})
+def beszamolo(p, d, ev, intezmenyek):
     riportok = p.riportok(d)
+    attekinto = next(r for r, n in riportok if re.match(r"Áttekintő", n))
+    p.frissit(d, ev, attekinto)
     sz = p.szurok(d)
     p.beallit(keres(sz, r"^Település$"), [TELEPULES])
     pir_szuro = keres(sz, r"^PIR")
@@ -210,14 +267,12 @@ def beszamolo(p, ev, intezmenyek):
             sorok = p.csv(d, rid)
             if m:
                 urlapok[m.group(1)] = {"cim": m.group(2).strip(), "sorok": sorok}
-            elif re.match(r"Áttekintő", nev):
-                # utolsó adatsor: … PIR; Megnevezés; …; bevételek; kiadások
-                osz = next((s for s in reversed(sorok) if s and s[-1] and re.search(r"\d", s[-1]) and inz["pir"] in s), None)
+            elif rid == attekinto:
+                osz = next((s for s in reversed(sorok) if s and inz["pir"] in s and re.search(r"\d", s[-1])), None)
                 if osz:
                     urlapok["osszesito"] = {"bevetelek_ft": szam(osz[-2]), "kiadasok_ft": szam(osz[-1])}
         ki[inz["pir"]] = urlapok
         naplo("  %s %s: %d űrlap" % (ev, inz["nev"], len(urlapok)))
-    p.bezar()
     return ki
 
 
@@ -304,17 +359,17 @@ def main():
                 naplo("  támogatás %s: %d" % (inz["nev"], len(tam[inz["pir"]])))
 
         evek = sorted(p.evek(CUID_BESZAMOLO), reverse=True)[:UTOLSO_EVEK]
+        d = p.dokumentum(CUID_BESZAMOLO, {EV_PROMPT: evek[0]})
         osszesito, hibak = {}, []
         for ev in evek:
             naplo("Beszámolók:", ev)
             adat = None
             for probalkozas in range(2):
                 try:
-                    adat = beszamolo(p, ev, intezmenyek)
+                    adat = beszamolo(p, d, ev, intezmenyek)
                     break
                 except Exception as e:
                     naplo("  hiba (%d. próbálkozás): %s" % (probalkozas + 1, e))
-                    p.bezar()
             if adat is None:
                 hibak.append(ev)
                 # a korábban letöltött évet megtartjuk az összesítőben
@@ -332,6 +387,7 @@ def main():
             ment("kpp-beszamolo-%s.json" % ev, {"frissitve": ma, "ellenorizve": ma, "ev": ev,
                                                 "megjegyzes": "Az űrlapok sorai a Közpénzügyi Portál CSV-exportja szerint; az összegek ezer forintban.",
                                                 "intezmenyek": adat})
+        p.bezar()
         p.browser.close()
 
     ment("kpp.json", {
