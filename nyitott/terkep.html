@@ -98,7 +98,7 @@
   function status(m,t){st.className='status '+(t||'info');st.innerHTML=m}
   var map=L.map('map',{scrollWheelZoom:false}).setView([47.4985,18.7505],15);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
-  var COL={vasut:'#1f3f8f',orokseg:'#8a5a00',emlek:'#9b2c2c',termeszet:'#2f6b4f',kozosseg:'#5b1a60',csalad:'#d1495b',ellatas:'#58635d',kirandulas:'#0b7285'};
+  var COL={vasut:'#1f3f8f',orokseg:'#6e5214',emlek:'#9f2d2d',termeszet:'#2c5e4f',kozosseg:'#5b1a60',csalad:'#d1495b',ellatas:'#56615b',kirandulas:'#0b7285'};
   var layer=L.layerGroup().addTo(map),rline=null,stopLayer=L.layerGroup().addTo(map),P=[],R=[],CATS={},filter='all',markers={};
   function icon(c){return L.divIcon({className:'',html:'<span style="display:block;width:16px;height:16px;border-radius:50%;background:'+(COL[c]||'#333')+';border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.35)"></span>',iconSize:[16,16],iconAnchor:[8,8],popupAnchor:[0,-8]})}
   function popup(p){return '<strong>'+esc(p.title)+'</strong><br><small>'+esc(p.categoryLabel)+(p.approx?' · hozzávetőleges hely':'')+'</small><p>'+esc(p.desc)+'</p>'+(p.link?'<p><a href="'+esc(p.link)+'">'+esc(p.linkText||'Bővebben')+'</a></p>':'')}
@@ -113,8 +113,8 @@
       li.addEventListener('click',go);li.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});ul.appendChild(li)});
     if(!L2.length)ul.innerHTML='<li class="pdesc">Nincs hely ebben a kategóriában.</li>'}
   function selRoute(id){var r=R.find(function(x){return x.id===id})||R[0];if(!r)return;if(rline)map.removeLayer(rline);stopLayer.clearLayers();
-    rline=L.polyline(r.coords,{color:r.mode==='gyalog'?'#2f6b4f':'#0b7285',weight:5,opacity:.85}).addTo(map);
-    (r.stops||[]).forEach(function(s,i){var p=P.find(function(x){return x.id===s});if(p)L.circleMarker([p.lat,p.lng],{radius:11,color:'#fff',weight:2,fillColor:'#1c2420',fillOpacity:.85}).bindTooltip(String(i+1)+'. '+p.title).addTo(stopLayer)});
+    rline=L.polyline(r.coords,{color:r.mode==='gyalog'?'#2c5e4f':'#0b7285',weight:5,opacity:.85}).addTo(map);
+    (r.stops||[]).forEach(function(s,i){var p=P.find(function(x){return x.id===s});if(p)L.circleMarker([p.lat,p.lng],{radius:11,color:'#fff',weight:2,fillColor:'#1e2421',fillOpacity:.85}).bindTooltip(String(i+1)+'. '+p.title).addTo(stopLayer)});
     map.fitBounds(rline.getBounds(),{padding:[24,24]});
     document.getElementById('alabel').textContent='Útvonal: '+r.name;
     document.getElementById('rmeta').innerHTML='<div><strong>'+esc(r.distanceKm)+'</strong>'+(r.oneway?'táv egy irányban':'táv')+'</div><div><strong>'+esc(r.duration)+'</strong>becsült idő</div><div><strong>'+esc(r.mode)+'</strong>mód</div>';

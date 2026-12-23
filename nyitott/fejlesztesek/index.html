@@ -69,7 +69,7 @@
   function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];});}
   function norm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");}
   function ft(n){return n==null?"–":(n>=1e6?(Math.round(n/1e5)/10).toLocaleString("hu-HU")+" millió Ft":n.toLocaleString("hu-HU")+" Ft");}
-  var COL={tervezes:"#7c6f9b",palyazat:"#8a5a00",dontes:"#2f6b4f",szerzodes:"#1f5fa8",kivitelezes:"#c06a00",kesz:"#256140",elakadt:"#9b2c2c"};
+  var COL={tervezes:"#7c6f9b",palyazat:"#6e5214",dontes:"#2c5e4f",szerzodes:"#1f5fa8",kivitelezes:"#c06a00",kesz:"#256140",elakadt:"#9f2d2d"};
   var CENTER=[47.4971,18.7452];
   var map=null, layer=null, markers={}, ALL=[], ST={};
   try{
