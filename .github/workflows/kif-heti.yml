@@ -1,0 +1,41 @@
+name: KIF-adatok frissítése
+
+on:
+  schedule:
+    - cron: '41 5 * * 1'   # minden hétfőn 6:41-kor (téli idő szerint)
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/kif-heti.yml'
+      - 'nyitott/tools/kif_frissites.py'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kif-adatok
+  cancel-in-progress: false
+
+jobs:
+  frissites:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Letöltés a kif.gov.hu-ról
+        run: python3 nyitott/tools/kif_frissites.py
+      - name: Változások mentése
+        run: |
+          if [ -n "$(git status --porcelain nyitott/adatok/kif.json)" ]; then
+            git config user.name "Nyitott Herceghalom frissítő"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add nyitott/adatok/kif.json
+            git commit -m "KIF-adatok automatikus frissítése"
+            git pull --rebase -q
+            git push
+          else
+            echo "Nincs változás."
+          fi
