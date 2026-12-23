@@ -5,7 +5,7 @@ on:
     - cron: '7 6 * * 1'   # minden hétfőn 7:07-kor (téli idő szerint)
   workflow_dispatch: {}
   push:
-    branches: [main, kpp-teszt]
+    branches: [main]
     paths:
       - '.github/workflows/kpp-heti.yml'
       - 'nyitott/tools/kpp_frissites.py'

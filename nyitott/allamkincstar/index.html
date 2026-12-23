@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gazdálkodás az Államkincstár adataiból – Nyitott Herceghalom</title>
+<meta name="description" content="Herceghalom Község Önkormányzata, a Polgármesteri Hivatal, a Csicsergő Óvoda és a Sándor Móric Könyvtár és Közösségi Ház éves beszámolói és költségvetési támogatásai a Magyar Államkincstár Közpénzügyi Portáljáról.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="../kepek/favicon-64.png">
+<link rel="apple-touch-icon" href="../kepek/apple-touch-icon.png">
+<link rel="stylesheet" href="../kozos.css">
+<style>
+  .sec{margin:30px 0 10px}
+  .sec>h2{font-size:1.3rem;margin:0 0 6px}
+  .orgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin:12px 0}
+  .org{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px}
+  .org h3{font-size:1rem;margin:0 0 4px}
+  .org dl{grid-template-columns:max-content 1fr;font-size:.85rem;gap:2px 10px}
+  .org .big{font-family:"Literata",Georgia,serif;font-size:1.25rem;font-weight:700;font-variant-numeric:tabular-nums}
+  .bars{display:grid;gap:4px;margin:6px 0 0}
+  .bar{display:grid;grid-template-columns:44px 1fr;gap:8px;align-items:center;font-size:.82rem}
+  .bar .t{display:grid;gap:2px}
+  .bar i{display:block;height:9px;border-radius:3px;min-width:2px}
+  .bar i.b{background:var(--accent)} .bar i.k{background:var(--warn)}
+  .bar small{color:var(--muted);font-variant-numeric:tabular-nums}
+  .legend{display:flex;gap:14px;font-size:.82rem;color:var(--muted);margin-top:6px}
+  .legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+  .legend .b::before{background:var(--accent)} .legend .k::before{background:var(--warn)}
+  .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+  .tabs button{font:inherit;font-size:.85rem;font-weight:600;padding:6px 11px;border-radius:99px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+  .tabs button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+  .tbl td.n,.tbl th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .tbl tr.sub td{font-weight:700;background:var(--accent-soft)}
+  .tbl tr.of td{color:var(--muted);font-size:.85rem}
+  .tbl tr.of td:first-child{padding-left:22px}
+  .tbl td small{display:block;color:var(--muted);font-size:.78rem}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 10px;align-items:center}
+  .btn2{font:inherit;font-size:.9rem;font-weight:600;padding:8px 14px;border-radius:var(--radius);border:1.5px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer;text-decoration:none}
+  .panel3{grid-template-columns:2fr 1fr 1fr}
+  .note{font-size:.88rem;color:var(--muted)}
+  .tbl .st{display:inline-block;white-space:normal;line-height:1.25}
+  @media (max-width:720px){.hide-s{display:none}.panel3{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="notice" role="note"><div class="wrap"><strong>Nem hivatalos oldal.</strong> Ez nem Herceghalom Község Önkormányzatának honlapja. A hivatalos honlap: <a href="https://www.herceghalom.hu/">herceghalom.hu</a>. Üzemelteti és szerkeszti: Herceghalmi Gesztenyés Tisza Sziget.</div></div>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../"><img src="../kepek/gesztenyes-tisza-sziget-logo-96.webp" width="44" height="44" alt=""><span><b>Nyitott Herceghalom</b><small>← vissza a főoldalra</small></span></a>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Gazdálkodás az Államkincstár adataiból</h1>
+    <p class="lede">Az önkormányzat és intézményei minden évben beszámolót küldenek a Magyar Államkincstárnak arról, mennyi pénzt terveztek, mennyi folyt be és mire költöttek. Ezeket, valamint a megpályázott és elnyert állami támogatásokat a Kincstár <a href="https://www.allamkincstar.gov.hu/Koltsegvetes/kozpenzugyi-portal">Közpénzügyi Portálja</a> teszi közzé. Itt a herceghalmi adatokat gyűjtöttük össze, hetente automatikusan frissítve. <span id="upd"></span></p>
+  </section>
+
+  <div class="stats" id="stats"></div>
+
+  <section class="sec" id="intezmenyek">
+    <h2>A herceghalmi közintézmények</h2>
+    <p class="note">A Kincstár törzskönyvi nyilvántartása szerint Herceghalom székhellyel ezek a költségvetési szervek működnek. Az intézmények kiadásait nagyrészt az önkormányzat finanszírozza, ezért saját bevételük kicsi. Az általános iskola nem szerepel köztük: azt az Érdi Tankerületi Központ tartja fenn, gazdálkodása a tankerület beszámolójában van. A kártyán az utolsó elérhető év adatai láthatók; a sávok az adott intézmény költségvetési bevételeit és kiadásait mutatják évenként (intézményenként külön léptékben).</p>
+    <div class="orgs" id="orgs"></div>
+    <div class="legend"><span class="b">költségvetési bevételek</span><span class="k">költségvetési kiadások</span></div>
+  </section>
+
+  <section class="sec" id="beszamolo">
+    <h2>Az éves beszámolók részletesen</h2>
+    <p class="note">Válassz intézményt, évet és űrlapot. Az összegek <b>ezer forintban</b> szerepelnek, ahogy a beszámolóban. A „költségvetési” bevétel és kiadás a tényleges működést mutatja; a finanszírozási sorokban (03–04. űrlap) a hitelek, a lekötött betétek és az intézmények finanszírozása van, ezek nagy összegei nem jelentenek valódi költést.</p>
+    <div class="panel panel3" role="search">
+      <div class="q"><label for="bi">Intézmény</label><select id="bi"></select></div>
+      <div><label for="be">Év</label><select id="be"></select></div>
+      <div><label for="bq">Keresés a sorokban</label><input id="bq" type="search" placeholder="pl. illetmény, adó" autocomplete="off"></div>
+    </div>
+    <div class="tabs" id="btabs" role="group" aria-label="Űrlap"></div>
+    <div class="actions"><label style="font-size:.9rem;display:flex;gap:6px;align-items:center"><input type="checkbox" id="bsub"> csak az összesítő sorok</label><span class="count" id="bcount" style="margin:0"></span><button class="btn2" id="bcsv" type="button">Letöltés (CSV)</button></div>
+    <div class="tblwrap" style="max-height:70vh"><table class="tbl" id="btbl"><tbody><tr><td class="empty">Betöltés…</td></tr></tbody></table></div>
+  </section>
+
+  <section class="sec" id="tamogatasok">
+    <h2>Igényelt és elnyert költségvetési támogatások</h2>
+    <p class="note">A Kincstár nyilvántartásában szereplő támogatási igények (pályázatok és nem pályázatos támogatások), amelyeket a herceghalmi intézmények nyújtottak be, a döntéssel és a megítélt összeggel. Az összegek forintban.</p>
+    <div class="stats" id="tstats" style="margin:12px 0"></div>
+    <div class="panel" role="search">
+      <div class="q"><label for="tq">Keresés</label><input id="tq" type="search" placeholder="pl. Magyar Falu, járda, óvoda" autocomplete="off"></div>
+      <div><label for="ti">Igénylő</label><select id="ti"><option value="">Mind</option></select></div>
+      <div><label for="ty">Igénylés éve</label><select id="ty"><option value="">Mind</option></select></div>
+      <div><label for="ts">Státusz</label><select id="ts"><option value="">Mind</option></select></div>
+    </div>
+    <div class="actions"><span class="count" id="tcount" style="margin:0"></span><button class="btn2" id="tcsv" type="button">Letöltés (CSV)</button></div>
+    <div class="tblwrap" style="max-height:70vh"><table class="tbl"><thead><tr><th>Igénylés</th><th>Cél és konstrukció</th><th class="hide-s">Támogató, döntés</th><th class="n">Igényelt</th><th class="n">Megítélt</th><th>Státusz</th></tr></thead><tbody id="trows"><tr><td colspan="6" class="empty">Betöltés…</td></tr></tbody></table></div>
+  </section>
+
+  <div class="box">
+    <p><b>Honnan vannak az adatok?</b> A Magyar Államkincstár <a href="https://kpp.tcs.allamkincstar.gov.hu/">Közpénzügyi Portáljának</a> nyilvános riportjaiból: <i>Törzskönyvi nyilvántartás</i> (Önkormányzati alrendszer intézményei, Település: Herceghalom), <i>Önkormányzati alrendszer alanyainak éves költségvetési beszámolói</i> (az önkormányzatok KGR-K11 rendszerbe beküldött beszámolói) és <i>Költségvetési támogatások adatai – Adószám szerinti keresés</i> (az intézmények törzsszámára). Egy program hetente, hétfőn letölti a riportokat, és ha változott valami, frissíti ezt az oldalt.</p>
+    <p><b>Mire figyelj?</b> A beszámoló az év lezárása után készül, ezért a legutóbbi év adatai a következő év tavaszán jelennek meg. A számokat változtatás nélkül vettük át; ha eltérést látsz a helyi rendeletekhez képest, annak oka lehet az eltérő besorolás (pl. a finanszírozási sorok). Az aktuális év terveit a <a href="../koltsegvetes/">közérthető költségvetés</a> oldalon találod. Hibát itt jelezhetsz: <a href="mailto:gesztenyestisza@proton.me">gesztenyestisza@proton.me</a>.</p>
+    <p><a class="btn2" href="../adatok/kpp.json">Nyers adatok (JSON)</a> <a class="btn2" href="https://github.com/herceghalmi-lakosok/herceghalmi-lakosok.github.io/commits/main/nyitott/adatok/kpp.json">Változástörténet</a></p>
+  </div>
+  <footer>Forrás: Magyar Államkincstár, <a href="https://kpp.tcs.allamkincstar.gov.hu/">Közpénzügyi Portál</a>. Automatikus letöltés: <a href="https://github.com/herceghalmi-lakosok/herceghalmi-lakosok.github.io/blob/main/nyitott/tools/kpp_frissites.py">kpp_frissites.py</a>.</footer>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var $=function(id){return document.getElementById(id);};
+  function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];});}
+  function norm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");}
+  var HM=["jan.","febr.","márc.","ápr.","máj.","jún.","júl.","aug.","szept.","okt.","nov.","dec."];
+  function hd(s){var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s||"");return m?m[1]+". "+HM[+m[2]-1]+" "+(+m[3])+".":(s||"");}
+  function huf(n){return n==null?"–":Math.round(n).toLocaleString("hu-HU")+" Ft";}
+  function mft(n){if(n==null)return "–";if(Math.abs(n)<1e6)return Math.round(n/1e3).toLocaleString("hu-HU")+" ezer Ft";return Math.abs(n)>=1e9?(n/1e9).toLocaleString("hu-HU",{maximumFractionDigits:2})+" Mrd Ft":(n/1e6).toLocaleString("hu-HU",{maximumFractionDigits:1})+" M Ft";}
+  function pretty(n){return String(n||"").toLowerCase().split(" ").map(function(w){return w==="és"?w:w.charAt(0).toUpperCase()+w.slice(1);}).join(" ");}
+  var NUM=/^-?\s?[\d\u00a0 ]+(,\d+)?$/;
+  function num(s){s=String(s||"").replace(/[\s\u00a0]/g,"").replace(",",".");return s===""||isNaN(+s)?null:+s;}
+  var K={},ORGS=[],ORGBY={},YEARS={},bState={pir:"",ev:"",urlap:"01"};
+  var URLAP={"01":"Kiadások","02":"Bevételek","03":"Finanszírozási kiadások","04":"Finanszírozási bevételek","05":"Kiadások feladatonként","06":"Bevételek feladatonként","07":"Maradvány","12":"Mérleg","13":"Eredmény"};
+
+  function loadYear(ev){
+    if(YEARS[ev])return Promise.resolve(YEARS[ev]);
+    return fetch("../adatok/kpp-beszamolo-"+ev+".json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){YEARS[ev]=j;return j;});
+  }
+
+  // Egy űrlap sorait egységes táblává alakítja: {cols:[...], rows:[{cells,sub,of,text}]}
+  function shape(code,sorok){
+    var i=0;while(i<sorok.length&&!sorok[i].some(function(c,ix){return ix>0&&NUM.test(c)&&/\d/.test(c);}))i++;
+    var data=sorok.slice(i).filter(function(s){return s.some(function(c){return /\d/.test(c);});});
+    var out={cols:[],rows:[]};
+    function row(cells,flagSub,text){var of=/^ebből/i.test(text);out.rows.push({cells:cells,sub:flagSub,of:of,text:norm(text)});}
+    if(code==="01"||code==="02"||code==="03"||code==="04"){
+      out.cols=[["Megnevezés",""],["Rovat",""],["Eredeti előirányzat","n"],["Módosított előirányzat","n"],["Teljesítés","n"],["Teljesülés","n"]];
+      data.forEach(function(s){var e=num(s[3]),m=num(s[4]),t=num(s[s.length-1]);var sub=s[1]==="*";var of=/^ebből/i.test(s[0]);
+        row([esc(s[0]),esc(sub?"":s[2]),fmt(e),fmt(m),fmt(t),(!of&&m)?Math.round(t/m*100)+"%":""],sub,s[0]);});
+    }else if(code==="05"||code==="06"){
+      var hi=sorok.findIndex(function(s){return s[0]==="Megnevezés";});var codes=sorok[hi]||[],names=sorok[hi+1]||[];
+      data=sorok.slice(hi+2).filter(function(s){return s.some(function(c){return /\d/.test(c);});});
+      var tot=data.filter(function(s){return /^(Költségvetési (kiadások|bevételek))$/i.test(s[0]);})[0]||data.filter(function(s){return s[1]==="*";}).sort(function(a,b){return (num(b[2])||0)-(num(a[2])||0);})[0];
+      out.cols=[["Kormányzati funkció (feladat)",""],["Kód",""],["Összeg","n"],["Arány","n"]];
+      if(tot){var all=num(tot[2])||0;var list=[];for(var c=3;c<tot.length;c++){var v=num(tot[c]);if(v)list.push([names[c]||codes[c],codes[c],v]);}
+        list.sort(function(a,b){return b[2]-a[2];});
+        row(["<b>"+esc(tot[0])+" összesen</b>","",fmt(all),""],true,tot[0]);
+        list.forEach(function(x){row([esc(x[0]),esc(x[1]),fmt(x[2]),all?(x[2]/all*100).toLocaleString("hu-HU",{maximumFractionDigits:1})+"%":""],false,x[0]+" "+x[1]);});}
+    }else if(code==="07"){
+      out.cols=[["Kód",""],["Maradványtétel",""],["Összeg","n"]];
+      data.forEach(function(s){var sub=/^[A-Z]+$/.test(s[0]);row([esc(s[0]),esc(s[1]),fmt(num(s[2]))],sub,s[1]);});
+    }else{
+      out.cols=[["Kód",""],["Tétel",""],["Előző év","n"],["Módosítás","n"],["Tárgyév","n"]];
+      data.forEach(function(s){var name=s[1]||"";var sub=!/_\d+$|^\d+$/.test(s[0])||/^[A-Z]+(_[IVX]+)?$/.test(s[0])||/^[IVXA-Z]+$/.test(s[0]);
+        row([esc(s[0]),esc(name.replace(/^[A-Z]\/[IVX]+(\/\d+)?[a-z]?\s*/,"")),fmt(num(s[2])),fmt(num(s[3])),fmt(num(s[4]))],sub&&!/ebből/.test(name),name);});
+    }
+    return out;
+  }
+  function fmt(n){return n==null?"":n.toLocaleString("hu-HU",{minimumFractionDigits:1,maximumFractionDigits:1});}
+
+  var CUR=null;
+  function renderB(){
+    var tb=$("btbl");
+    loadYear(bState.ev).then(function(Y){
+      var u=((Y.intezmenyek||{})[bState.pir]||{});
+      var codes=["01","02","03","04","05","06","07","12","13"].filter(function(c){return u[c];});
+      if(codes.indexOf(bState.urlap)<0)bState.urlap=codes[0]||"01";
+      $("btabs").innerHTML=codes.map(function(c){return '<button type="button" data-u="'+c+'" aria-pressed="'+(c===bState.urlap)+'">'+c+' · '+esc(URLAP[c])+'</button>';}).join("");
+      Array.prototype.forEach.call($("btabs").querySelectorAll("button"),function(b){b.addEventListener("click",function(){bState.urlap=b.getAttribute("data-u");renderB();});});
+      var f=u[bState.urlap];
+      if(!f){tb.innerHTML='<tbody><tr><td class="empty">Erre az évre nincs ilyen beszámoló.</td></tr></tbody>';$("bcount").textContent="";CUR=null;return;}
+      var S=shape(bState.urlap,f.sorok);CUR=S;
+      var q=norm($("bq").value.trim()).split(/\s+/).filter(Boolean),onlySub=$("bsub").checked;
+      var rows=S.rows.filter(function(r){if(onlySub&&!r.sub)return false;return q.every(function(t){return r.text.indexOf(t)>=0;});});
+      $("bcount").textContent=rows.length+" sor · "+esc(f.cim);
+      tb.innerHTML='<thead><tr>'+S.cols.map(function(c,ix){return '<th class="'+c[1]+((ix===1||ix===2)&&S.cols.length>4&&bState.urlap<"05"?" hide-s":"")+'">'+c[0]+'</th>';}).join("")+'</tr></thead><tbody>'+
+        (rows.length?rows.map(function(r){return '<tr class="'+(r.sub?"sub":r.of?"of":"")+'">'+r.cells.map(function(c,ix){return '<td class="'+S.cols[ix][1]+((ix===1||ix===2)&&S.cols.length>4&&bState.urlap<"05"?" hide-s":"")+'">'+c+'</td>';}).join("")+'</tr>';}).join(""):'<tr><td colspan="'+S.cols.length+'" class="empty">Nincs találat.</td></tr>')+'</tbody>';
+    }).catch(function(){tb.innerHTML='<tbody><tr><td class="empty">A beszámoló nem töltődött be.</td></tr></tbody>';});
+  }
+  function bcsv(){
+    if(!CUR)return;var strip=function(h){return String(h).replace(/<[^>]+>/g,"").replace(/&amp;/g,"&").replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&lt;/g,"<").replace(/&gt;/g,">");};
+    var lines=[CUR.cols.map(function(c){return c[0];}).join(";")].concat(CUR.rows.map(function(r){return r.cells.map(function(c){var v=strip(c);return /[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}).join(";");}));
+    dl(lines,"herceghalom-beszamolo-"+bState.pir+"-"+bState.ev+"-"+bState.urlap+".csv");
+  }
+  function dl(lines,name){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+lines.join("\r\n")],{type:"text/csv;charset=utf-8"}));a.download=name;document.body.appendChild(a);a.click();a.remove();}
+
+  var T=[];
+  function tfilter(){
+    var q=norm($("tq").value.trim()).split(/\s+/).filter(Boolean),fi=$("ti").value,fy=$("ty").value,fs=$("ts").value;
+    return T.filter(function(r){if(fi&&r.pir!==fi)return false;if(fy&&(r.igenyles_datuma||"").slice(0,4)!==fy)return false;if(fs&&r.statusz!==fs)return false;return q.every(function(t){return r.hay.indexOf(t)>=0;});});
+  }
+  function renderT(){
+    var L=tfilter(),ig=0,me=0;L.forEach(function(r){ig+=r.igenyelt_ft||0;me+=r.megitelt_ft||0;});
+    $("tcount").textContent=L.length+" igény · igényelt "+mft(ig)+" · megítélt "+mft(me);
+    $("trows").innerHTML=L.length?L.map(function(r){
+      var st=r.statusz||"";var cls=/nem teljesült|Elutasít|Visszavon|Törölt/i.test(st)?"bad":/Szerződött|teljesült|Döntés kész/i.test(st)?"ok":"wip";
+      return '<tr><td style="white-space:nowrap">'+hd(r.igenyles_datuma)+'<small>'+esc(ORGBY[r.pir]?ORGBY[r.pir].rov:"")+'</small></td><td>'+esc(r.cel)+'<small>'+esc(r.konstrukcio)+(r.palyazat==="Igen"?" · pályázat":"")+'</small></td>'+
+        '<td class="hide-s">'+esc(r.tamogato)+(r.dontes_datuma?'<small>döntés: '+hd(r.dontes_datuma)+(r.donteshozo?' · '+esc(r.donteshozo):'')+'</small>':'')+'</td>'+
+        '<td class="n">'+huf(r.igenyelt_ft)+'</td><td class="n">'+(r.megitelt_ft?huf(r.megitelt_ft):"–")+'</td><td><span class="st '+cls+'">'+esc(st||"–")+'</span>'+(r.lezaras_oka?'<small>'+esc(r.lezaras_oka)+'</small>':'')+'</td></tr>';
+    }).join(""):'<tr><td colspan="6" class="empty">Nincs találat.</td></tr>';
+  }
+  function tcsv(){
+    var cols=[["igenyles_datuma","Igénylés dátuma"],["igenylo","Igénylő"],["cel","Cél"],["konstrukcio","Konstrukció"],["palyazat","Pályázat"],["tamogato","Támogató"],["dontes_datuma","Döntés dátuma"],["igenyelt_ft","Igényelt (Ft)"],["megitelt_ft","Megítélt (Ft)"],["statusz","Státusz"],["azonosito","Azonosító"]];
+    dl([cols.map(function(c){return c[1];}).join(";")].concat(tfilter().map(function(r){return cols.map(function(c){var v=r[c[0]];v=v==null?"":String(v);return /[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}).join(";");})),"herceghalom-tamogatasok.csv");
+  }
+
+  fetch("../adatok/kpp.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(J){
+    K=J;ORGS=J.intezmenyek||[];
+    ORGS.forEach(function(o){o.rov=pretty(o.nev).replace(/^Herceghalmi |^Herceghalomi /,"").replace("Sándor Móric Községi Könyvtár, Egyházi és Közösségi Ház","Könyvtár és Közösségi Ház");ORGBY[o.pir]=o;});
+    var evek=(J.evek||[]).slice().sort();var last=evek[evek.length-1];
+    $("upd").textContent="Utolsó ellenőrzés: "+hd(J.ellenorizve)+(J.portal_frissites?" · a portál utolsó frissítése: "+J.portal_frissites+".":"");
+    // összesítők
+    var O=J.osszesito||{},sb=0,sk=0;ORGS.forEach(function(o){var x=(O[o.pir]||{})[last];if(x){sb+=x.bevetelek_ft||0;sk+=x.kiadasok_ft||0;}});
+    var nT=0,mT=0;Object.keys(J.tamogatasok||{}).forEach(function(p){(J.tamogatasok[p]||[]).forEach(function(r){nT++;mT+=r.megitelt_ft||0;});});
+    $("stats").innerHTML='<div class="stat"><b>'+ORGS.length+'</b><span>herceghalmi költségvetési szerv</span></div>'+
+      (last?'<div class="stat"><b>'+mft(sb)+'</b><span>költségvetési bevétel '+last+'-ben, együtt</span></div><div class="stat"><b>'+mft(sk)+'</b><span>költségvetési kiadás '+last+'-ben, együtt</span></div>':'')+
+      '<div class="stat"><b>'+nT+'</b><span>támogatási igény</span></div><div class="stat"><b>'+mft(mT)+'</b><span>megítélt támogatás összesen</span></div>';
+    $("orgs").innerHTML=ORGS.map(function(o){var x=(O[o.pir]||{})[last]||{};var max=0;evek.forEach(function(e){var y=(O[o.pir]||{})[e];if(y)max=Math.max(max,y.bevetelek_ft||0,y.kiadasok_ft||0);});
+      return '<article class="org"><h3>'+esc(pretty(o.nev))+'</h3><dl><dt>Vezető</dt><dd>'+esc(o.vezeto)+'</dd><dt>Irányító szerv</dt><dd>'+esc(o.iranyito?pretty(o.iranyito):"– (önálló)")+'</dd><dt>Alapítva</dt><dd>'+esc(o.alapitas)+'</dd><dt>PIR · törzsszám</dt><dd>'+esc(o.pir)+' · '+esc(o.torzsszam)+'</dd></dl>'+
+        (last?'<dl style="margin-top:8px"><dt>Bevétel '+last+'</dt><dd><b>'+mft(x.bevetelek_ft)+'</b></dd><dt>Kiadás '+last+'</dt><dd><b>'+mft(x.kiadasok_ft)+'</b></dd></dl>':'')+
+        '<div class="bars">'+evek.map(function(e){var y=(O[o.pir]||{})[e];if(!y)return "";return '<div class="bar"><span>'+e+'</span><span class="t"><i class="b" style="width:'+(max?(y.bevetelek_ft||0)/max*100:0)+'%" title="bevétel: '+huf(y.bevetelek_ft)+'"></i><i class="k" style="width:'+(max?(y.kiadasok_ft||0)/max*100:0)+'%" title="kiadás: '+huf(y.kiadasok_ft)+'"></i></span></div>';}).join("")+'</div>'+
+        '<p style="margin:8px 0 0"><a href="#beszamolo" data-pir="'+esc(o.pir)+'" class="jump">Beszámolók részletesen →</a></p></article>';}).join("");
+    Array.prototype.forEach.call(document.querySelectorAll(".jump"),function(a){a.addEventListener("click",function(){bState.pir=a.getAttribute("data-pir");$("bi").value=bState.pir;renderB();});});
+    // beszámoló-választók
+    $("bi").innerHTML=ORGS.map(function(o){return '<option value="'+esc(o.pir)+'">'+esc(o.rov)+'</option>';}).join("");
+    $("be").innerHTML=evek.slice().reverse().map(function(e){return "<option>"+esc(e)+"</option>";}).join("");
+    bState.pir=ORGS[0]?ORGS[0].pir:"";bState.ev=last||"";
+    ["bi","be"].forEach(function(id){$(id).addEventListener("change",function(){bState.pir=$("bi").value;bState.ev=$("be").value;renderB();});});
+    $("bq").addEventListener("input",renderB);$("bsub").addEventListener("change",renderB);$("bcsv").addEventListener("click",bcsv);
+    if(last)renderB();else $("btbl").innerHTML='<tbody><tr><td class="empty">Még nincs letöltött beszámoló.</td></tr></tbody>';
+    // támogatások
+    Object.keys(J.tamogatasok||{}).forEach(function(p){(J.tamogatasok[p]||[]).forEach(function(r){r.pir=p;r.hay=norm([r.cel,r.konstrukcio,r.tamogato,r.statusz,r.azonosito,r.igenylo].join(" "));T.push(r);});});
+    T.sort(function(a,b){return (b.igenyles_datuma||"").localeCompare(a.igenyles_datuma||"");});
+    ORGS.forEach(function(o){if((J.tamogatasok||{})[o.pir]&&J.tamogatasok[o.pir].length)$("ti").insertAdjacentHTML("beforeend",'<option value="'+esc(o.pir)+'">'+esc(o.rov)+'</option>');});
+    Array.from(new Set(T.map(function(r){return (r.igenyles_datuma||"").slice(0,4);}).filter(Boolean))).sort().reverse().forEach(function(y){$("ty").insertAdjacentHTML("beforeend","<option>"+y+"</option>");});
+    Array.from(new Set(T.map(function(r){return r.statusz;}).filter(Boolean))).sort().forEach(function(s){$("ts").insertAdjacentHTML("beforeend","<option>"+esc(s)+"</option>");});
+    var by={};T.forEach(function(r){var s=r.statusz||"–";by[s]=by[s]||{n:0,m:0,i:0};by[s].n++;by[s].m+=r.megitelt_ft||0;by[s].i+=r.igenyelt_ft||0;});
+    $("tstats").innerHTML=Object.keys(by).sort(function(a,b){return by[b].n-by[a].n;}).map(function(s){return '<div class="stat"><b>'+by[s].n+'</b><span>'+esc(s)+(by[s].m?' · megítélve '+mft(by[s].m):' · igényelve '+mft(by[s].i))+'</span></div>';}).join("");
+    ["tq","ti","ty","ts"].forEach(function(id){$(id).addEventListener(id==="tq"?"input":"change",renderT);});$("tcsv").addEventListener("click",tcsv);
+    renderT();
+  }).catch(function(){$("orgs").innerHTML='<p class="count">Az adatok még nem töltődtek le, vagy nem érhetők el. Nézz vissza később.</p>';});
+})();
+</script>
+</body>
+</html>
