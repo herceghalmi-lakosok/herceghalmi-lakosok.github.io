@@ -1,5 +1,5 @@
 {
-  "frissitve": "2026-11-22",
+  "frissitve": "2026-12-23",
   "megjegyzes": "Szerződéstár. A közzétett szerződések adatai a herceghalom.hu PDF-jeiből (szövegfelismeréssel, kézi ellenőrzéssel). 'ertek': Ft; 'ertek_tipus' mondja meg, bruttó, nettó, havi vagy egyéb. 'hianyzo': olyan 2026-os döntések legalább bruttó 5 M Ft értékben, amelyekhez nem találtunk közzétett szerződést a hivatalos honlapon. Útmutató: SZERKESZTOKNEK.md.",
   "szerzodesek": [
     {
@@ -1011,6 +1011,60 @@
     }
   ],
   "hianyzo": [
+    {
+      "hatarozat": "",
+      "ules": "2026. dec. 8-i ülés",
+      "targy": "Az Egészségház felújításának kivitelezése (TOP Plusz)",
+      "partner": "Fehérép Építőipari és Kereskedelmi Fővállalkozó Kft.",
+      "ertek": 262340000,
+      "ertek_tipus": "bruttó (tartalékkal 275,45 M Ft)",
+      "datum": "2026-12-08"
+    },
+    {
+      "hatarozat": "",
+      "ules": "2026. dec. 8-i ülés",
+      "targy": "Levegőminőségi alapállapot-mérés (négy évszak)",
+      "partner": "Green Lab Magyarország Mérnöki Kft.",
+      "ertek": 18030000,
+      "ertek_tipus": "bruttó",
+      "datum": "2026-12-08"
+    },
+    {
+      "hatarozat": "",
+      "ules": "2026. dec. 8-i ülés",
+      "targy": "A Liget utcai közpark és játszótér tájépítészeti tervezése",
+      "partner": "Herr Hajnalka e.v.",
+      "ertek": 17800000,
+      "ertek_tipus": "két ütem összesen",
+      "datum": "2026-12-08"
+    },
+    {
+      "hatarozat": "",
+      "ules": "2026. dec. 8-i ülés",
+      "targy": "Gázkazáncsere a Polgármesteri Hivatalban és a Csicsergő Óvodában",
+      "partner": "Kelemen és Társa Épületgépészeti Kft.",
+      "ertek": 14572533,
+      "ertek_tipus": "bruttó",
+      "datum": "2026-12-08"
+    },
+    {
+      "hatarozat": "",
+      "ules": "2026. dec. 8-i ülés",
+      "targy": "Települési kertészeti, fenntartási és koordinációs feladatok (2027)",
+      "partner": "Aszódi Gábor e.v.",
+      "ertek": 10000000,
+      "ertek_tipus": "bruttó / év",
+      "datum": "2026-12-08"
+    },
+    {
+      "hatarozat": "",
+      "ules": "2026. dec. 8-i ülés",
+      "targy": "Az élőfüves sportpálya felújítása és új öntözőkút",
+      "partner": "",
+      "ertek": 8000000,
+      "ertek_tipus": "bruttó keret",
+      "datum": "2026-12-08"
+    },
     {
       "hatarozat": "93/2026",
       "targy": "A Csicsergő Óvoda tetőszerkezetének cseréje",
