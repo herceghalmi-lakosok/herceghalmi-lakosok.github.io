@@ -126,7 +126,8 @@ def main():
     row[1]["checked"] = "checked"
     print("Herceghalom rádió:", row[1].get("name"), row[1].get("value"), "sorok:", len(leaf_rows(doc, "radio")))
     ok = next(x for x in doc.find_all("input") if x.get("name", "").endswith("membernav.ok"))
-    print("OK gomb:", ok.get("name"), "űrlap:", serialize(ok.find_parent("form"))[:8])
+    fd = serialize(ok.find_parent("form"))
+    print("OK gomb:", ok.get("name"), "mezők:", len(fd), "rádió benne:", [x for x in fd if x[0] == row[1].get("name")], "űrlap action:", ok.find_parent("form").get("action"), "rádió űrlapja azonos:", row[1].find_parent("form") is ok.find_parent("form"))
     doc = submit(doc, ok)
     tx = " ".join(doc.get_text(" ").split())
     i = tx.find("Lap")
