@@ -25,7 +25,23 @@ S = requests.Session()
 S.headers["User-Agent"] = "Mozilla/5.0 (Nyitott Herceghalom data updater; gesztenyestisza@proton.me)"
 
 
+def follow(r):
+    """A Statinfo http:// címre irányít át; a munkamenet-süti csak https-en él, ezért kézzel követjük."""
+    for _ in range(10):
+        if r.status_code not in (301, 302, 303, 307, 308):
+            return r
+        loc = requests.compat.urljoin(r.url, r.headers.get("Location", ""))
+        loc = loc.replace("http://", "https://", 1)
+        r = S.get(loc, allow_redirects=False, timeout=180)
+    return r
+
+
+def get(url, **kw):
+    return follow(S.get(url, allow_redirects=False, **kw))
+
+
 def soup(r):
+    r = follow(r)
     r.raise_for_status()
     return BeautifulSoup(r.text, "html5lib")
 
@@ -62,7 +78,7 @@ def submit(doc, button, extra=None):
     url = BASE + (form.get("action") or "haViewer.jsp")
     for k in range(4):
         try:
-            return soup(S.post(url, data=data, timeout=180))
+            return soup(S.post(url, data=data, timeout=180, allow_redirects=False))
         except Exception as e:  # noqa: BLE001
             print("  újrapróbálás:", e, file=sys.stderr)
             time.sleep(5 * (k + 1))
@@ -95,10 +111,10 @@ def expand_button(tr):
 
 
 def main():
-    soup(S.get(BASE + "themeSelector.jsp?lang=hu", timeout=60))
-    S.post(BASE + "ThemeRequestServlet", data={"szstId": "CBBA"}, timeout=60)
-    soup(S.get(BASE + "themeSelector.jsp?lang=hu", timeout=60))
-    doc = soup(S.get(BASE + "QueryServlet?ha=" + HA, timeout=120))
+    soup(get(BASE + "themeSelector.jsp?lang=hu", timeout=60))
+    follow(S.post(BASE + "ThemeRequestServlet", data={"szstId": "CBBA"}, timeout=60, allow_redirects=False))
+    soup(get(BASE + "themeSelector.jsp?lang=hu", timeout=60))
+    doc = soup(get(BASE + "QueryServlet?ha=" + HA, timeout=120))
     if "Mutatók, dimenziók" not in doc.get_text():
         raise SystemExit("Az adatkör nem nyílt meg.")
     doc = submit(doc, button_by_value(doc, "Mutatók"))
@@ -159,7 +175,7 @@ def main():
     ok = next(x for x in doc.find_all("input") if x.get("name", "").endswith("membernav.ok"))
     doc = submit(doc, ok)
 
-    doc = soup(S.get(BASE + "haViewer.jsp", timeout=180))
+    doc = soup(get(BASE + "haViewer.jsp", timeout=180))
     tx = " ".join(doc.get_text(" ").split()); i = tx.find("Lap")
     print("Végső lap:", tx[i:i+160])
     t = doc.find("table", id="table01")
