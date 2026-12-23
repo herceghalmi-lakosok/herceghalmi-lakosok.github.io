@@ -124,7 +124,7 @@
   var nf=function(v,d){if(v==null||isNaN(v))return '–';var a=Math.abs(v);d=d!=null?d:(a>=1000?0:a>=100?0:a>=10?1:2);return v.toLocaleString('hu-HU',{minimumFractionDigits:0,maximumFractionDigits:d}).replace(/\u00a0/g,' ')};
   var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
   function last(o){if(!o)return [null,null];var y=Object.keys(o).filter(function(k){return o[k]!=null}).sort();return y.length?[y[y.length-1],o[y[y.length-1]]]:[null,null]}
-  function spark(o,w,h){w=w||90;h=h||22;if(!o)return '';var ys=Object.keys(o).sort().filter(function(k){return o[k]!=null});if(ys.length<2)return '';var v=ys.map(function(k){return o[k]}),mn=Math.min.apply(0,v),mx=Math.max.apply(0,v);if(mx==mn)mx=mn+1;var all=Object.keys(o).sort(),x0=+all[0],x1=+all[all.length-1]||x0+1;var p=ys.map(function(k){return ((+k-x0)/(x1-x0||1)*(w-4)+2).toFixed(1)+','+(h-2-(o[k]-mn)/(mx-mn)*(h-4)).toFixed(1)}).join(' ');return '<svg class="spark" viewBox="0 0 '+w+' '+h+'" aria-hidden="true"><polyline points="'+p+'" fill="none" stroke="#2f6b4f" stroke-width="1.6"/></svg>'}
+  function spark(o,w,h){w=w||90;h=h||22;if(!o)return '';var ys=Object.keys(o).sort().filter(function(k){return o[k]!=null});if(ys.length<2)return '';var v=ys.map(function(k){return o[k]}),mn=Math.min.apply(0,v),mx=Math.max.apply(0,v);if(mx==mn)mx=mn+1;var all=Object.keys(o).sort(),x0=+all[0],x1=+all[all.length-1]||x0+1;var p=ys.map(function(k){return ((+k-x0)/(x1-x0||1)*(w-4)+2).toFixed(1)+','+(h-2-(o[k]-mn)/(mx-mn)*(h-4)).toFixed(1)}).join(' ');return '<svg class="spark" viewBox="0 0 '+w+' '+h+'" aria-hidden="true"><polyline points="'+p+'" fill="none" stroke="#2c5e4f" stroke-width="1.6"/></svg>'}
 
   // A VEP/SZÚT állításai és a hozzájuk tartozó KSH-mutató
   var CMP=[
@@ -171,7 +171,7 @@
       var X=function(i){return L+i/(ys.length-1)*(W2-L-R)},Y=function(v){return Tp+(1-(v-mn)/(mx-mn))*(H2-Tp-B)};var g='';
       for(var t=0;t<=4;t++){var v=mn+(mx-mn)*t/4;g+='<line class="ax" x1="'+L+'" x2="'+(W2-R)+'" y1="'+Y(v).toFixed(1)+'" y2="'+Y(v).toFixed(1)+'"/><text x="'+(L-6)+'" y="'+(Y(v)+4).toFixed(1)+'" text-anchor="end">'+nf(v)+'</text>'}
       ys.forEach(function(y,i){if(i%5==0||i==ys.length-1)g+='<text x="'+X(i).toFixed(1)+'" y="'+(H2-8)+'" text-anchor="middle">'+y+'</text>'});
-      var bw=Math.max(4,(W2-L-R)/ys.length-3);m.v.forEach(function(v,i){if(v==null)return;g+='<rect x="'+(X(i)-bw/2).toFixed(1)+'" y="'+Math.min(Y(v),Y(0)).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+Math.abs(Y(0)-Y(v)).toFixed(1)+'" fill="#2f6b4f" rx="1"><title>'+ys[i]+': '+nf(v)+'</title></rect>'});
+      var bw=Math.max(4,(W2-L-R)/ys.length-3);m.v.forEach(function(v,i){if(v==null)return;g+='<rect x="'+(X(i)-bw/2).toFixed(1)+'" y="'+Math.min(Y(v),Y(0)).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+Math.abs(Y(0)-Y(v)).toFixed(1)+'" fill="#2c5e4f" rx="1"><title>'+ys[i]+': '+nf(v)+'</title></rect>'});
       document.getElementById('schart').innerHTML=g}
   });
   siP.then(function(){return fetch('../adatok/ksh-timea.json',{cache:'no-cache'})}).then(function(r){return r.json()}).then(function(D){
@@ -239,7 +239,7 @@
       var jv=(J[c]||{})[y],pv=(P[c]||{})[y];
       document.getElementById('rank').innerHTML='<b>'+esc(M[c].n)+', '+y+'</b><p class="muted" style="margin:4px 0">Herceghalom: <b>'+nf((T[HH].e[c]||{})[y])+' '+esc(M[c].u)+'</b>'+(rk>=0?' – '+(rk+1)+'. a '+srt.length+' település közül (csökkenő sorrendben)':' – nincs adat')+'. Járási érték: '+nf(jv)+', vármegyei: '+nf(pv)+'.</p><ol>'+srt.map(function(v){return '<li'+(v[0]===HH?' class="hh"':'')+'>'+esc(v[0])+': '+nf(v[1])+'</li>'}).join('')+'</ol>';
     }
-    function drawChart(){var c=sel.value;var ser=[[HH,T[HH].e[c],'#d1495b'],['Budakeszi járás',J[c],'#2f6b4f'],['Pest vármegye',P[c],'#7a8a82']];
+    function drawChart(){var c=sel.value;var ser=[[HH,T[HH].e[c],'#d1495b'],['Budakeszi járás',J[c],'#2c5e4f'],['Pest vármegye',P[c],'#7a8a82']];
       if(focus!==HH&&T[focus])ser.push([focus,T[focus].e[c],'#e0a100']);
       var ys=years.length?years:yearsOf(c);var pts=[];ser.forEach(function(s){ys.forEach(function(y){var v=(s[1]||{})[y];if(v!=null)pts.push(v)})});
       var W2=640,H2=230,L=56,R=12,Tp=10,B=26;var mn=Math.min.apply(0,pts.concat([0>Math.min.apply(0,pts)?Math.min.apply(0,pts):0])),mx=Math.max.apply(0,pts);if(!pts.length){mn=0;mx=1}if(mx==mn)mx=mn+1;
