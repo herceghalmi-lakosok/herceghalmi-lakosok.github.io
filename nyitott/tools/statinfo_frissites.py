@@ -28,7 +28,6 @@ S.headers["User-Agent"] = "Mozilla/5.0 (Nyitott Herceghalom data updater; geszte
 def follow(r):
     """A Statinfo http:// címre irányít át; a munkamenet-süti csak https-en él, ezért kézzel követjük."""
     for _ in range(10):
-        print("  HTTP", r.status_code, r.request.method, r.url[-60:], "->", r.headers.get("Location", "")[-80:], "süti:", ";".join(f"{c.name}@{c.domain}{c.path}{'(s)' if c.secure else ''}" for c in S.cookies))
         if r.status_code not in (301, 302, 303, 307, 308):
             return r
         loc = requests.compat.urljoin(r.url, r.headers.get("Location", ""))
