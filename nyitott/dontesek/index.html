@@ -89,6 +89,7 @@
   </section>
 
   <div class="stats" id="stats" aria-live="polite"></div>
+  <div class="box" id="pending" hidden></div>
 
   <div class="box">
     <p><b>Hogyan olvasd?</b> A határozat a testület döntése. A kivonat tartalmazza a döntés szövegét, a felelőst és a határidőt; a szavazás arányát a jegyzőkönyv rögzíti. A végrehajtásról a polgármester általában a lejárt határidejű határozatokról szóló beszámolóban ad számot a testületnek.</p>
@@ -188,6 +189,14 @@
       '<div class="stat"><b>'+withDet+'</b><span>határozat részletei feldolgozva</span></div>'+
       (voted.length?'<div class="stat"><b>'+Math.round(100*una/voted.length)+'%</b><span>egyhangú döntés '+y+'-'+sfx(y)+' ('+una+' / '+voted.length+')</span></div>':'')+
       (late?'<div class="stat"><b>'+late+'</b><span>lejárt határidejű határozat, végrehajtási adat nélkül</span></div>':'');
+    // ülések, amelyekről még nincs nyilvános határozat
+    var had={};meetings.forEach(function(m){had[m.d]=1;});
+    var pend=(D.ulesek||[]).filter(function(u){return !had[u.d]&&u.d<=TODAY&&u.d>=addDays(TODAY,-120);}).sort(function(a,b){return a.d.localeCompare(b.d);});
+    if(pend.length){
+      $("pending").innerHTML='<p><b>Még nem közzétett határozatok:</b> '+pend.map(function(u){return huDate(u.d)+' ('+esc(u.kind)+' ülés'+(u.m?', <a href="'+esc(u.m)+'">meghívó</a>':'')+')';}).join(", ")+
+        '. Ezeknek az üléseknek a határozatai'+(D.frissitve?' '+huDate(D.frissitve).replace(/\.$/,'')+'-i állapot szerint':'')+' még nem jelentek meg a herceghalom.hu-n. A tárgyalt ügyeket az előterjesztések alapján az <a href="../ulesek/">Ülésfigyelőben</a> foglaltuk össze; a határozatokat a közzétételük után ide is felvesszük.</p>';
+      $("pending").hidden=false;
+    }
     render();
   }
 
