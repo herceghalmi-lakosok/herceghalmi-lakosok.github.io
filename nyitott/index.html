@@ -294,6 +294,7 @@ footer.site .muted{color:var(--muted)}
         <li><a href="allamkincstar/">Államkincstári adatok</a></li>
         <li><a href="kozlekedes/">Közlekedés 2027</a></li>
         <li><a href="magyar-falu/">Magyar Falu Program</a></li>
+        <li><a href="kozszolgaltatasok/">Ki kit hív?</a></li>
         <li><a href="fejlesztesek/">Fejlesztések</a></li>
         <li><a href="regen/">Herceghalom régen</a></li>
         <li><a href="#hataskor">Ki miben dönt?</a></li>
@@ -743,6 +744,9 @@ Köszönettel:
     {t:'Javaslat',ti:'Javaslat Herceghalom vasútállomásának és környezetének korszerűsítésére (Gesztenyés Tisza Sziget, Bujdosó Andrea Anna országgyűlési képviselő részére, fényképmelléklettel)',d:'2026-11-20',tp:['kozlekedes'],u:'dok/javaslat-vasutallomas-2026-11-20.pdf',n:'PDF, 2,5 MB · nem önkormányzati dokumentum'},
     {t:'Javaslat',ti:'Javaslat a herceghalmi Gesztenyés úti csomópont biztonságának javítására (Gesztenyés Tisza Sziget, Bujdosó Andrea Anna országgyűlési képviselő részére)',d:'2026-11-20',tp:['kozlekedes'],u:'dok/javaslat-gesztenyes-csomopont-2026-11-20.pdf',n:'PDF, 2 oldal · nem önkormányzati dokumentum'},
     {t:'Gyűjtőoldal',ti:'Herceghalmi Hírmondó: a havilap összes elektronikus száma, 2014-től',d:'',tp:['egyeb'],u:L+'hirmondo',n:''},
+    {t:'Gyűjtőoldal',ti:'Képviselői vagyonnyilatkozatok',d:'',tp:['egyeb'],u:L+'kepv_vagyon',n:''},
+    {t:'Gyűjtőoldal',ti:'Koncepciók, programok (gazdasági program, esélyegyenlőségi program, közlekedésfejlesztési koncepció)',d:'',tp:['fejlesztes'],u:L+'testulet-koncepciok',n:''},
+    {t:'Gyűjtőoldal',ti:'Nyertes pályázatok',d:'',tp:['fejlesztes'],u:L+'nyertpalyazat',n:''},
     {t:'Gyűjtőoldal',ti:'Képviselő-testület határozatai, 2018–2026',d:'',tp:['egyeb'],u:L+'hatarozatok',n:''},
     {t:'Gyűjtőoldal',ti:'Képviselő-testület ülései: meghívók, előterjesztések, jegyzőkönyvek, felvételek',d:'',tp:['egyeb'],u:L+'testulet-meghivok',n:''},
     {t:'Gyűjtőoldal',ti:'Költségvetések, beszámolók, pénzügyi rendeletek, 2008–2026',d:'',tp:['koltsegvetes'],u:L+'ktsgvetes',n:''},
@@ -753,7 +757,7 @@ Köszönettel:
     {t:'Gyűjtőoldal',ti:'Képviselői vagyonnyilatkozatok',d:'',tp:['egyeb'],u:L+'kepv_vagyon',n:''},
     {t:'Gyűjtőoldal',ti:'Akadálymentesítési nyilatkozat',d:'',tp:['egyeb'],u:L+'akadalymentesites',n:''}
   ];
-  var TYPES=['Határozat','Rendelet','Előterjesztés','Meghívó','Jegyzőkönyv','Bizottság','Szerződés','Panattoni','Hirdetmény, közbeszerzés','Videó (BTV)','Hírmondó','Javaslat','Gyűjtőoldal'];
+  var TYPES=['Határozat','Rendelet','Előterjesztés','Meghívó','Jegyzőkönyv','Bizottság','Szerződés','Panattoni','Koncepció, program','Pályázat','Hirdetmény, közbeszerzés','Videó (BTV)','Hírmondó','Javaslat','Gyűjtőoldal'];
   var HU=['jan.','febr.','márc.','ápr.','máj.','jún.','júl.','aug.','szept.','okt.','nov.','dec.'];
   var HUL=['január','február','március','április','május','június','július','augusztus','szeptember','október','november','december'];
   function fmt(d){if(!d)return 'dátum nélkül';var p=d.split('-');return p[0]+'. '+HU[+p[1]-1]+' '+(+p[2])+'.';}
