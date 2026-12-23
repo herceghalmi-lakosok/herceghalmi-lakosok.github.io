@@ -5,6 +5,8 @@ Két lekérdezés:
   1. szerzodo_fel: azok az adatszolgáltatások, ahol a „Szerződő fél megnevezése”
      Herceghalom Község Önkormányzata (más szervek tették közzé).
   2. adatszolgaltato: az önkormányzat saját adatszolgáltatásai (adószám szerint).
+  3. targy: azok a tételek, amelyek „Szerződés/támogatás tárgya” mezőjében
+     szerepel Herceghalom (a KIF szóalapú keresése miatt a „Herceghalmon” alakra is).
 
 Eredmény: nyitott/adatok/kif.json. Csak a Python szabványos könyvtárát használja.
 A GitHub Actions hetente futtatja (.github/workflows/kif-heti.yml).
@@ -20,6 +22,7 @@ import urllib.request
 API = "https://api.kif.gov.hu/next/contract"
 NEV = "Herceghalom Község Önkormányzata"
 ADOSZAM = "15734745213"
+TARGY = ["Herceghalom", "Herceghalmon"]
 OLDAL = 50
 KI = os.path.join(os.path.dirname(__file__), "..", "adatok", "kif.json")
 FEJLEC = {
@@ -93,6 +96,12 @@ def egyszerusit(c):
 def main():
     sz, sz_db = lekeres({"contractingPartyName": NEV})
     sa, sa_db = lekeres({"disclosureObligorTaxNumber": ADOSZAM})
+    tg, latott = [], set()
+    for kifejezes in TARGY:
+        for c in lekeres({"contractSubject": kifejezes})[0]:
+            if c.get("id") not in latott:
+                latott.add(c.get("id"))
+                tg.append(c)
     for lista, db in ((sz, sz_db), (sa, sa_db)):
         if db is not None and len(lista) != db:
             print("Figyelem: %d tétel jött le a jelzett %d helyett" % (len(lista), db), file=sys.stderr)
@@ -103,16 +112,18 @@ def main():
         "megjegyzes": "Automatikusan letöltve a Központi Információs Közadat-nyilvántartásból (KIF). "
                       "'szerzodo_fel': tételek, ahol a Szerződő fél megnevezése „%s”; "
                       "'adatszolgaltato': az önkormányzat saját adatszolgáltatásai (adószám: %s). "
-                      "Az 'ertek' a KIF-ben megadott nettó érték." % (NEV, ADOSZAM),
+                      "'targy': tételek, amelyek tárgyában szerepel: %s. "
+                      "Az 'ertek' a KIF-ben megadott nettó érték." % (NEV, ADOSZAM, ", ".join(TARGY)),
         "szerzodo_fel": sorted((egyszerusit(c) for c in sz), key=rendez, reverse=True),
         "adatszolgaltato": sorted((egyszerusit(c) for c in sa), key=rendez, reverse=True),
+        "targy": sorted((egyszerusit(c) for c in tg), key=rendez, reverse=True),
     }
     if not ki["szerzodo_fel"] and not ki["adatszolgaltato"]:
         sys.exit("Üres válasz – a fájlt nem írom felül.")
     # Ha az adatok nem változtak, a régi fájlt (és dátumát) megtartjuk.
     try:
         regi = json.load(open(KI, encoding="utf-8"))
-        if regi.get("szerzodo_fel") == ki["szerzodo_fel"] and regi.get("adatszolgaltato") == ki["adatszolgaltato"]:
+        if all(regi.get(k) == ki[k] for k in ("szerzodo_fel", "adatszolgaltato", "targy")):
             regi["ellenorizve"] = ki["frissitve"]
             ki = regi
     except (OSError, ValueError):
@@ -122,7 +133,8 @@ def main():
     with open(KI, "w", encoding="utf-8") as f:
         json.dump(ki, f, ensure_ascii=False, indent=1)
         f.write("\n")
-    print("Szerződő félként: %d, adatszolgáltatóként: %d tétel." % (len(ki["szerzodo_fel"]), len(ki["adatszolgaltato"])))
+    print("Szerződő félként: %d, adatszolgáltatóként: %d, tárgy szerint: %d tétel."
+          % (len(ki["szerzodo_fel"]), len(ki["adatszolgaltato"]), len(ki["targy"])))
 
 
 if __name__ == "__main__":
