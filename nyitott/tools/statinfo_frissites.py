@@ -159,7 +159,7 @@ def main():
     t = doc.find("table", id="table01")
     if t is None:
         raise SystemExit("Nincs adattábla.")
-    rows = [[" ".join(c.get_text(" ").split()) for c in r.find_all(["td", "th"], recursive=False)] for r in t.find_all("tr", recursive=False)]
+    rows = [[" ".join(c.get_text(" ").split()) for c in r.find_all(["td", "th"], recursive=False)] for r in t.find_all("tr") if r.find_parent("table") is t]
     hdr = [re.sub(r"\s*Rendezési mód.*$", "", h) for h in rows[1]]
     data_rows = [r for r in rows[2:] if re.match(r"^\d{4}\. év", r[0] or "")]
     years = [r[0][:4] for r in data_rows]
@@ -176,6 +176,9 @@ def main():
         if all(v is None for v in vals):
             continue
         mutatok.append({"n": hdr[j], "cs": nevek.get(hdr[j], ""), "v": vals})
+    nep = next((m for m in mutatok if m["n"].startswith("Lakónépesség száma az év végén")), None)
+    if nep and nep["v"][-1] and nep["v"][-1] > 100000:
+        raise SystemExit("A területi szűrés nem érvényesült (országos adatok jöttek).")
     if len(mutatok) < 100:
         raise SystemExit(f"Túl kevés mutató ({len(mutatok)}), a régi fájl megmarad.")
     out = {
