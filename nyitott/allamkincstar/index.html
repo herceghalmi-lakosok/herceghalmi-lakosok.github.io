@@ -198,8 +198,13 @@
     dl([cols.map(function(c){return c[1];}).join(";")].concat(tfilter().map(function(r){return cols.map(function(c){var v=r[c[0]];v=v==null?"":String(v);return /[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}).join(";");})),"herceghalom-tamogatasok.csv");
   }
 
-  fetch("../adatok/kpp.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(J){
+  Promise.all([
+    fetch("../adatok/kpp.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json();}),
+    fetch("../adatok/kpp-javitasok.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};})
+  ]).then(function(A){
+    var J=A[0],JV=(A[1]||{}).intezmenyek||{};
     K=J;ORGS=J.intezmenyek||[];
+    ORGS.forEach(function(o){var j=JV[o.pir];if(j){o.javitas=j;if(j.vezeto)o.vezeto=j.vezeto;}});
     ORGS.forEach(function(o){o.rov=pretty(o.nev).replace(/^Herceghalmi |^Herceghalomi /,"").replace("Sándor Móric Községi Könyvtár, Egyházi és Közösségi Ház","Könyvtár és Közösségi Ház");ORGBY[o.pir]=o;});
     var evek=(J.evek||[]).slice().sort();var last=evek[evek.length-1];
     $("upd").textContent="Utolsó ellenőrzés: "+hd(J.ellenorizve)+(J.portal_frissites?" · a portál utolsó frissítése: "+J.portal_frissites+".":"");
@@ -210,7 +215,7 @@
       (last?'<div class="stat"><b>'+mft(sb)+'</b><span>költségvetési bevétel '+last+'-ben, együtt</span></div><div class="stat"><b>'+mft(sk)+'</b><span>költségvetési kiadás '+last+'-ben, együtt</span></div>':'')+
       '<div class="stat"><b>'+nT+'</b><span>támogatási igény</span></div><div class="stat"><b>'+mft(mT)+'</b><span>megítélt támogatás összesen</span></div>';
     $("orgs").innerHTML=ORGS.map(function(o){var x=(O[o.pir]||{})[last]||{};var max=0;evek.forEach(function(e){var y=(O[o.pir]||{})[e];if(y)max=Math.max(max,y.bevetelek_ft||0,y.kiadasok_ft||0);});
-      return '<article class="org"><h3>'+esc(pretty(o.nev))+'</h3><dl><dt>Vezető</dt><dd>'+esc(o.vezeto)+'</dd><dt>Irányító szerv</dt><dd>'+esc(o.iranyito?pretty(o.iranyito):"– (önálló)")+'</dd><dt>Alapítva</dt><dd>'+esc(o.alapitas)+'</dd><dt>PIR · törzsszám</dt><dd>'+esc(o.pir)+' · '+esc(o.torzsszam)+'</dd></dl>'+
+      return '<article class="org"><h3>'+esc(pretty(o.nev))+'</h3><dl><dt>Vezető</dt><dd>'+esc(o.vezeto)+(o.javitas?'<small style="display:block;color:var(--muted);font-size:.78rem">'+(o.javitas.forras_url?'<a href="'+esc(o.javitas.forras_url)+'">'+esc(o.javitas.forras)+'</a>':esc(o.javitas.forras||""))+(o.javitas.megjegyzes?'. '+esc(o.javitas.megjegyzes):'')+'</small>':'')+'</dd><dt>Irányító szerv</dt><dd>'+esc(o.iranyito?pretty(o.iranyito):"– (önálló)")+'</dd><dt>Alapítva</dt><dd>'+esc(o.alapitas)+'</dd><dt>PIR · törzsszám</dt><dd>'+esc(o.pir)+' · '+esc(o.torzsszam)+'</dd></dl>'+
         (last?'<dl style="margin-top:8px"><dt>Bevétel '+last+'</dt><dd><b>'+mft(x.bevetelek_ft)+'</b></dd><dt>Kiadás '+last+'</dt><dd><b>'+mft(x.kiadasok_ft)+'</b></dd></dl>':'')+
         '<div class="bars">'+evek.map(function(e){var y=(O[o.pir]||{})[e];if(!y)return "";return '<div class="bar"><span>'+e+'</span><span class="t"><i class="b" style="width:'+(max?(y.bevetelek_ft||0)/max*100:0)+'%" title="bevétel: '+huf(y.bevetelek_ft)+'"></i><i class="k" style="width:'+(max?(y.kiadasok_ft||0)/max*100:0)+'%" title="kiadás: '+huf(y.kiadasok_ft)+'"></i></span></div>';}).join("")+'</div>'+
         '<p style="margin:8px 0 0"><a href="#beszamolo" data-pir="'+esc(o.pir)+'" class="jump">Beszámolók részletesen →</a></p></article>';}).join("");

@@ -1,0 +1,11 @@
+{
+ "megjegyzes": "Kézi javítások a Kincstár törzskönyvi adataihoz. Az Államkincstári adatok oldal ezeket a heti automatikus letöltés után alkalmazza, így a frissítés nem írja felül őket. Kulcs: PIR-szám.",
+ "intezmenyek": {
+  "669371": {
+   "vezeto": "Gagyiné Páldi Hajnalka",
+   "forras": "157/2026. (X.20.) képviselő-testületi határozat",
+   "forras_url": "https://www.herceghalom.hu/?module=news&action=getfile&fid=303585",
+   "megjegyzes": "Óvodaigazgatói megbízás 2031. augusztus 15-ig. A Kincstár törzskönyvében még a korábbi vezető szerepel."
+  }
+ }
+}
