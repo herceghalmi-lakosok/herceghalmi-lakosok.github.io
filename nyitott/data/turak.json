@@ -1,0 +1,1483 @@
+{
+ "frissitve": "2026-12-23",
+ "megjegyzes": "A pontok helye az OpenStreetMap adataiból való (ODbL), a leírások a herceghalom.hu Nevezetességek oldaláról és a Nyitott Herceghalom Herceghalom régen oldaláról. Az útvonalakat a FOSSGIS (routing.openstreetmap.de) gyalogos és kerékpáros útvonaltervezője számolta, terepen még nem jártuk be őket. Az idő becslés: gyalog 4 km/h, kerékpárral 15 km/h. A hozzávetőleges helyű pontoknál approx: true.",
+ "kategoriak": {
+  "vasut": "Vasúttörténet",
+  "orokseg": "Épített örökség",
+  "emlek": "Emlékművek, köztéri alkotások",
+  "termeszet": "Természet",
+  "kozosseg": "Közösség",
+  "csalad": "Családdal",
+  "ellatas": "Parkolás, vendéglátás",
+  "kirandulas": "Kirándulócélok a környéken"
+ },
+ "pois": [
+  {
+   "id": "vasutallomas",
+   "title": "Herceghalom vasútállomás",
+   "category": "vasut",
+   "lat": 47.49368,
+   "lng": 18.74579,
+   "desc": "Itt történt 1916. december 1-jén a magyar vasúttörténet legsúlyosabb balesete. A Ferenc József bécsi temetéséről hazatérő gyorsvonat beleszaladt egy személyvonatba, 69 ember meghalt. A helyi emlékezet szerint az áldozatokra emlékezve gesztenyefákat ültettek a régi állomással szemközti dombon.",
+   "link": "regen/#1916",
+   "linkText": "A katasztrófa története",
+   "categoryLabel": "Vasúttörténet"
+  },
+  {
+   "id": "pr-parkolo",
+   "title": "P+R parkoló és kerékpártároló az állomásnál",
+   "category": "ellatas",
+   "lat": 47.49439,
+   "lng": 18.74344,
+   "desc": "Innen indul a legtöbb túra, és itt hagyható az autó vagy a kerékpár.",
+   "categoryLabel": "Parkolás, vendéglátás"
+  },
+  {
+   "id": "gesztenyes-fasor",
+   "title": "Gesztenyés úti kettős fasor",
+   "category": "termeszet",
+   "lat": 47.4975,
+   "lng": 18.7524,
+   "approx": true,
+   "desc": "Több mint száz éves vadgesztenye-matuzsálemek kettős fasora. A Sándor–Metternich uradalom idején ültették a földutak mentén, ma is ez adja a település karakterét.",
+   "categoryLabel": "Természet"
+  },
+  {
+   "id": "gesztenyes-park",
+   "title": "Gesztenyés park",
+   "category": "kozosseg",
+   "lat": 47.49879,
+   "lng": 18.75243,
+   "desc": "A község egyik legfontosabb közparkja idős fenyőfákkal. Az 1970-es években Árkosi Zsolt tervezte, felújítása után burkolatot, utcabútorokat és díszvilágítást kapott. Itt áll a Trianon- és az 1956-os emlékmű.",
+   "categoryLabel": "Közösség"
+  },
+  {
+   "id": "trianon",
+   "title": "Trianon-emlékmű",
+   "category": "emlek",
+   "lat": 47.49883,
+   "lng": 18.75266,
+   "desc": "Kopjafa és három erdélyi kő a Gesztenyés parkban, 2014. június 4-én avatták. Balázs Imre Barna tervezte, a kopjafát Losonczy Csongor faragta.",
+   "categoryLabel": "Emlékművek, köztéri alkotások"
+  },
+  {
+   "id": "emlekmu-1956",
+   "title": "1956-os emlékmű",
+   "category": "emlek",
+   "lat": 47.49841,
+   "lng": 18.75284,
+   "desc": "Gránit–üveg kompozíció a Gesztenyés parkban. Az üveglapon a forradalom helyi áldozatainak névsora olvasható.",
+   "categoryLabel": "Emlékművek, köztéri alkotások"
+  },
+  {
+   "id": "kenyeret-hozo-lany",
+   "title": "Kenyeret hozó lány",
+   "category": "emlek",
+   "lat": 47.49977,
+   "lng": 18.75249,
+   "desc": "Köztéri alkotás a település központjában.",
+   "categoryLabel": "Emlékművek, köztéri alkotások"
+  },
+  {
+   "id": "millecentenarium",
+   "title": "Millecentenáriumi emlékmű és emlékpark",
+   "category": "emlek",
+   "lat": 47.50145,
+   "lng": 18.75184,
+   "desc": "Két kősziklából álló emlékmű, 1996-ban emelték az államalapítás 1100. évfordulójára. Fáskerti István szobrászművész és Keresztes Béla ötvös alkotása. Az emlékpark 2002-ben, a Kulturális és Egyházi Központ átadásával együtt készült el.",
+   "categoryLabel": "Emlékművek, köztéri alkotások"
+  },
+  {
+   "id": "okumenikus-templom",
+   "title": "Szeplőtelen Fogantatás ökumenikus templom",
+   "category": "kozosseg",
+   "lat": 47.50117,
+   "lng": 18.75184,
+   "desc": "A Kulturális és Egyházi Központ temploma a település közepén.",
+   "categoryLabel": "Közösség"
+  },
+  {
+   "id": "konyvtar",
+   "title": "Sándor Móric Községi Könyvtár",
+   "category": "kozosseg",
+   "lat": 47.50183,
+   "lng": 18.75239,
+   "desc": "Községi könyvtár, egyházi és közösségi ház.",
+   "categoryLabel": "Közösség"
+  },
+  {
+   "id": "temetokapolna",
+   "title": "Szeplőtelen Fogantatás temetőkápolna",
+   "category": "orokseg",
+   "lat": 47.50144,
+   "lng": 18.74928,
+   "desc": "1904-ben épült a temető halottasházának átalakításával, Metternich Paulina alapítványa tartotta fenn. A háborúban megsérült, a helyiek 1948-ban maguk hozták rendbe. Mellette áll Schnaider László, a község első polgármesterének síremléke (Farkas Ádám, 2020).",
+   "categoryLabel": "Épített örökség"
+  },
+  {
+   "id": "viztorony",
+   "title": "Víztorony",
+   "category": "orokseg",
+   "lat": 47.50265,
+   "lng": 18.75199,
+   "desc": "Az 1950-es években épült, eredeti szerepét ma már nem tölti be. Párja a Háromrózsa majorban állt, de azt lebontották.",
+   "categoryLabel": "Épített örökség"
+  },
+  {
+   "id": "magtar",
+   "title": "Magtár",
+   "category": "orokseg",
+   "lat": 47.5028,
+   "lng": 18.7518,
+   "approx": true,
+   "desc": "Az 1870-es években épült magtár a Gesztenyés út és a Zsámbéki út találkozásánál. Ma üresen áll, a helyiek kezdeményezésére hasznosítási terveken dolgoznak.",
+   "categoryLabel": "Épített örökség"
+  },
+  {
+   "id": "kiserdo",
+   "title": "Kiserdő",
+   "category": "termeszet",
+   "lat": 47.49948,
+   "lng": 18.75078,
+   "desc": "Értékes faállományú erdőfolt a település belsejében, török mogyoró fasorral. 2008-ban rekreációs parkká alakították, padokkal és sétautakkal.",
+   "categoryLabel": "Természet"
+  },
+  {
+   "id": "kemence",
+   "title": "Pihenőhely kemencével",
+   "category": "csalad",
+   "lat": 47.50089,
+   "lng": 18.75138,
+   "desc": "Piknikező hely a Kiserdő szélén.",
+   "categoryLabel": "Családdal"
+  },
+  {
+   "id": "csobogo",
+   "title": "Csobogó (Mehrstetten-park)",
+   "category": "kozosseg",
+   "lat": 47.50026,
+   "lng": 18.74168,
+   "desc": "A német testvértelepülés, Mehrstetten ajándéka a partnerkapcsolat 10. évfordulóján, 2004-ben. Az Ördöglovas lejtő bejáratánál áll, Kósa Zoltán helyi művész tervezte.",
+   "categoryLabel": "Közösség"
+  },
+  {
+   "id": "jatszoter-liget",
+   "title": "Játszótér (Liget utca)",
+   "category": "csalad",
+   "lat": 47.5003,
+   "lng": 18.75494,
+   "desc": "Játszótér a település keleti részén.",
+   "categoryLabel": "Családdal"
+  },
+  {
+   "id": "jatszoter-kozpont",
+   "title": "Játszótér",
+   "category": "csalad",
+   "lat": 47.49949,
+   "lng": 18.74755,
+   "desc": "Játszótér a Kiserdőtől nyugatra.",
+   "categoryLabel": "Családdal"
+  },
+  {
+   "id": "jatszoter-nyugat",
+   "title": "Játszótér (nyugati lakóterület)",
+   "category": "csalad",
+   "lat": 47.4964,
+   "lng": 18.73845,
+   "desc": "Játszótér az Ördöglovas lejtő környéki lakóterületen.",
+   "categoryLabel": "Családdal"
+  },
+  {
+   "id": "nocsak",
+   "title": "Nocsak Bisztró",
+   "category": "ellatas",
+   "lat": 47.50167,
+   "lng": 18.75159,
+   "desc": "Kávézó, bisztró a központban.",
+   "categoryLabel": "Parkolás, vendéglátás"
+  },
+  {
+   "id": "nimrod",
+   "title": "Nimród Restaurant",
+   "category": "ellatas",
+   "lat": 47.49967,
+   "lng": 18.75235,
+   "desc": "Étterem a központban.",
+   "categoryLabel": "Parkolás, vendéglátás"
+  },
+  {
+   "id": "abacus",
+   "title": "Abacus Hotel",
+   "category": "ellatas",
+   "lat": 47.50009,
+   "lng": 18.75315,
+   "desc": "Szálloda a település központjában.",
+   "categoryLabel": "Parkolás, vendéglátás"
+  },
+  {
+   "id": "pekseg",
+   "title": "Pékség",
+   "category": "ellatas",
+   "lat": 47.49807,
+   "lng": 18.74826,
+   "desc": "Pékség, mellette kerékpártároló.",
+   "categoryLabel": "Parkolás, vendéglátás"
+  },
+  {
+   "id": "zsambek-romtemplom",
+   "title": "Zsámbéki romtemplom",
+   "category": "kirandulas",
+   "lat": 47.54936,
+   "lng": 18.71482,
+   "desc": "A Zsámbéki-medence legismertebb műemléke, a premontrei templom romja. Kerékpárral kb. 9 km.",
+   "categoryLabel": "Kirándulócélok a környéken"
+  },
+  {
+   "id": "biatorbagy-viadukt",
+   "title": "Biatorbágyi viadukt",
+   "category": "kirandulas",
+   "lat": 47.47189,
+   "lng": 18.83261,
+   "desc": "A régi vasúti völgyhíd, ma sétány. Kerékpárral kb. 9 km.",
+   "categoryLabel": "Kirándulócélok a környéken"
+  },
+  {
+   "id": "etyek",
+   "title": "Etyek központja",
+   "category": "kirandulas",
+   "lat": 47.44608,
+   "lng": 18.75295,
+   "desc": "Borfalu a Zsámbéki-medence déli szélén. Kerékpárral kb. 10 km.",
+   "categoryLabel": "Kirándulócélok a környéken"
+  }
+ ],
+ "routes": [
+  {
+   "id": "tortenti-seta",
+   "name": "Történeti séta az állomástól a falu közepéig",
+   "mode": "gyalog",
+   "desc": "Az 1916-os katasztrófa helyszínéről, a vasútállomásról indul. A Gesztenyés úti fasoron át vezet a Gesztenyés parkba (Trianon- és 1956-os emlékmű), a Millecentenáriumi emlékparkhoz, a temetőkápolnához, a víztoronyhoz és a magtárhoz, majd a Kiserdőn át vissza.",
+   "stops": [
+    "vasutallomas",
+    "gesztenyes-fasor",
+    "gesztenyes-park",
+    "millecentenarium",
+    "temetokapolna",
+    "viztorony",
+    "magtar",
+    "kiserdo"
+   ],
+   "coords": [
+    [
+     47.49368,
+     18.74579
+    ],
+    [
+     47.49377,
+     18.74326
+    ],
+    [
+     47.49389,
+     18.74327
+    ],
+    [
+     47.4939,
+     18.74337
+    ],
+    [
+     47.49412,
+     18.74365
+    ],
+    [
+     47.49419,
+     18.74357
+    ],
+    [
+     47.49418,
+     18.74342
+    ],
+    [
+     47.49452,
+     18.74343
+    ],
+    [
+     47.49455,
+     18.744
+    ],
+    [
+     47.49466,
+     18.74399
+    ],
+    [
+     47.49466,
+     18.74426
+    ],
+    [
+     47.49475,
+     18.74429
+    ],
+    [
+     47.49476,
+     18.7454
+    ],
+    [
+     47.49499,
+     18.74539
+    ],
+    [
+     47.49499,
+     18.74551
+    ],
+    [
+     47.49508,
+     18.74551
+    ],
+    [
+     47.49518,
+     18.748
+    ],
+    [
+     47.49779,
+     18.74823
+    ],
+    [
+     47.49806,
+     18.75216
+    ],
+    [
+     47.49818,
+     18.75215
+    ],
+    [
+     47.49859,
+     18.75237
+    ],
+    [
+     47.49863,
+     18.75252
+    ],
+    [
+     47.49873,
+     18.75253
+    ],
+    [
+     47.49879,
+     18.75243
+    ],
+    [
+     47.49908,
+     18.75269
+    ],
+    [
+     47.49937,
+     18.75261
+    ],
+    [
+     47.49939,
+     18.75272
+    ],
+    [
+     47.50147,
+     18.75211
+    ],
+    [
+     47.50142,
+     18.75194
+    ],
+    [
+     47.50159,
+     18.75174
+    ],
+    [
+     47.50129,
+     18.7496
+    ],
+    [
+     47.50131,
+     18.74944
+    ],
+    [
+     47.50158,
+     18.74922
+    ],
+    [
+     47.50215,
+     18.74892
+    ],
+    [
+     47.50283,
+     18.75176
+    ],
+    [
+     47.49949,
+     18.7527
+    ],
+    [
+     47.49941,
+     18.7519
+    ],
+    [
+     47.49962,
+     18.75157
+    ],
+    [
+     47.50086,
+     18.7512
+    ],
+    [
+     47.49971,
+     18.75152
+    ],
+    [
+     47.49942,
+     18.75187
+    ],
+    [
+     47.49895,
+     18.75183
+    ],
+    [
+     47.49876,
+     18.75197
+    ],
+    [
+     47.49806,
+     18.75216
+    ],
+    [
+     47.49779,
+     18.74823
+    ],
+    [
+     47.49518,
+     18.748
+    ],
+    [
+     47.49508,
+     18.74551
+    ],
+    [
+     47.49499,
+     18.74551
+    ],
+    [
+     47.49499,
+     18.74539
+    ],
+    [
+     47.49476,
+     18.7454
+    ],
+    [
+     47.49475,
+     18.74429
+    ],
+    [
+     47.49466,
+     18.74426
+    ],
+    [
+     47.49466,
+     18.74399
+    ],
+    [
+     47.49455,
+     18.744
+    ],
+    [
+     47.49452,
+     18.74343
+    ],
+    [
+     47.49418,
+     18.74342
+    ],
+    [
+     47.49419,
+     18.74357
+    ],
+    [
+     47.49412,
+     18.74365
+    ],
+    [
+     47.4939,
+     18.74337
+    ],
+    [
+     47.49389,
+     18.74327
+    ],
+    [
+     47.49377,
+     18.74326
+    ],
+    [
+     47.49368,
+     18.74579
+    ]
+   ],
+   "distanceKm": "4,5 km",
+   "duration": "~1 óra 5 perc",
+   "gpx": "gpx/tortenti-seta.gpx",
+   "oneway": false
+  },
+  {
+   "id": "csaladi-kor",
+   "name": "Családi kör játszóterekkel",
+   "mode": "gyalog",
+   "desc": "Rövid kör a Gesztenyés parkból indulva, három megállóval: a Liget utcai játszótér, a kemencés pihenőhely a Kiserdő szélén és a nyugati játszótér. Burkolt utcákon halad.",
+   "stops": [
+    "gesztenyes-park",
+    "jatszoter-liget",
+    "kemence",
+    "jatszoter-kozpont"
+   ],
+   "coords": [
+    [
+     47.49879,
+     18.75243
+    ],
+    [
+     47.49908,
+     18.75269
+    ],
+    [
+     47.49937,
+     18.75261
+    ],
+    [
+     47.49939,
+     18.75272
+    ],
+    [
+     47.49949,
+     18.7527
+    ],
+    [
+     47.4997,
+     18.75384
+    ],
+    [
+     47.49983,
+     18.75381
+    ],
+    [
+     47.50008,
+     18.75425
+    ],
+    [
+     47.50023,
+     18.75429
+    ],
+    [
+     47.50028,
+     18.7546
+    ],
+    [
+     47.5007,
+     18.75441
+    ],
+    [
+     47.50042,
+     18.75505
+    ],
+    [
+     47.5007,
+     18.75441
+    ],
+    [
+     47.50028,
+     18.7546
+    ],
+    [
+     47.50023,
+     18.75429
+    ],
+    [
+     47.50008,
+     18.75425
+    ],
+    [
+     47.49983,
+     18.75381
+    ],
+    [
+     47.4997,
+     18.75384
+    ],
+    [
+     47.49949,
+     18.7527
+    ],
+    [
+     47.49941,
+     18.7519
+    ],
+    [
+     47.49971,
+     18.75152
+    ],
+    [
+     47.50067,
+     18.75127
+    ],
+    [
+     47.49971,
+     18.75152
+    ],
+    [
+     47.49942,
+     18.75187
+    ],
+    [
+     47.49895,
+     18.75183
+    ],
+    [
+     47.49876,
+     18.75197
+    ],
+    [
+     47.49806,
+     18.75216
+    ],
+    [
+     47.49784,
+     18.74909
+    ],
+    [
+     47.49808,
+     18.74901
+    ],
+    [
+     47.49804,
+     18.74873
+    ],
+    [
+     47.49816,
+     18.74851
+    ],
+    [
+     47.49832,
+     18.74848
+    ],
+    [
+     47.49845,
+     18.74829
+    ],
+    [
+     47.49865,
+     18.74826
+    ],
+    [
+     47.49869,
+     18.74812
+    ],
+    [
+     47.49931,
+     18.74772
+    ],
+    [
+     47.49949,
+     18.74751
+    ],
+    [
+     47.49931,
+     18.74772
+    ],
+    [
+     47.49869,
+     18.74812
+    ],
+    [
+     47.49865,
+     18.74826
+    ],
+    [
+     47.49845,
+     18.74829
+    ],
+    [
+     47.49832,
+     18.74848
+    ],
+    [
+     47.49816,
+     18.74851
+    ],
+    [
+     47.49804,
+     18.74873
+    ],
+    [
+     47.49808,
+     18.74901
+    ],
+    [
+     47.49784,
+     18.74909
+    ],
+    [
+     47.49806,
+     18.75216
+    ],
+    [
+     47.49818,
+     18.75215
+    ],
+    [
+     47.49859,
+     18.75237
+    ],
+    [
+     47.49863,
+     18.75252
+    ],
+    [
+     47.49873,
+     18.75253
+    ],
+    [
+     47.49879,
+     18.75243
+    ]
+   ],
+   "distanceKm": "2,2 km",
+   "duration": "~35 perc",
+   "gpx": "gpx/csaladi-kor.gpx",
+   "oneway": false
+  },
+  {
+   "id": "bringa-zsambek",
+   "name": "Kerékpárral Zsámbékra, a romtemplomhoz",
+   "mode": "kerékpár",
+   "desc": "Az állomástól a Zsámbéki úton át Zsámbék központjáig és a romtemplomig. Oda-vissza kb. 18 km.",
+   "stops": [
+    "vasutallomas",
+    "zsambek-romtemplom"
+   ],
+   "coords": [
+    [
+     47.49368,
+     18.74579
+    ],
+    [
+     47.49377,
+     18.74326
+    ],
+    [
+     47.49389,
+     18.74327
+    ],
+    [
+     47.49401,
+     18.74441
+    ],
+    [
+     47.4943,
+     18.74441
+    ],
+    [
+     47.49431,
+     18.74465
+    ],
+    [
+     47.49425,
+     18.74663
+    ],
+    [
+     47.49436,
+     18.74809
+    ],
+    [
+     47.49426,
+     18.75026
+    ],
+    [
+     47.49408,
+     18.7513
+    ],
+    [
+     47.4941,
+     18.75167
+    ],
+    [
+     47.4951,
+     18.75274
+    ],
+    [
+     47.49552,
+     18.75357
+    ],
+    [
+     47.49582,
+     18.75372
+    ],
+    [
+     47.50283,
+     18.75176
+    ],
+    [
+     47.50474,
+     18.75992
+    ],
+    [
+     47.50791,
+     18.75988
+    ],
+    [
+     47.50858,
+     18.75976
+    ],
+    [
+     47.50964,
+     18.75936
+    ],
+    [
+     47.51037,
+     18.75886
+    ],
+    [
+     47.5157,
+     18.75408
+    ],
+    [
+     47.5378,
+     18.7233
+    ],
+    [
+     47.53813,
+     18.72303
+    ],
+    [
+     47.53858,
+     18.72302
+    ],
+    [
+     47.54219,
+     18.72437
+    ],
+    [
+     47.54249,
+     18.72429
+    ],
+    [
+     47.54265,
+     18.72405
+    ],
+    [
+     47.54459,
+     18.7189
+    ],
+    [
+     47.54516,
+     18.7181
+    ],
+    [
+     47.54518,
+     18.71784
+    ],
+    [
+     47.54572,
+     18.7161
+    ],
+    [
+     47.54567,
+     18.71578
+    ],
+    [
+     47.54541,
+     18.71528
+    ],
+    [
+     47.5456,
+     18.71512
+    ],
+    [
+     47.5461,
+     18.7151
+    ],
+    [
+     47.54628,
+     18.71499
+    ],
+    [
+     47.54637,
+     18.71449
+    ],
+    [
+     47.54669,
+     18.71453
+    ],
+    [
+     47.54753,
+     18.71444
+    ],
+    [
+     47.5478,
+     18.71433
+    ],
+    [
+     47.548,
+     18.71406
+    ],
+    [
+     47.54843,
+     18.71322
+    ],
+    [
+     47.5486,
+     18.7132
+    ],
+    [
+     47.54912,
+     18.71355
+    ],
+    [
+     47.54902,
+     18.7138
+    ],
+    [
+     47.54893,
+     18.71474
+    ]
+   ],
+   "distanceKm": "9,2 km",
+   "duration": "~35 perc",
+   "gpx": "gpx/bringa-zsambek.gpx",
+   "oneway": true,
+   "figyelmeztetes": "Az útvonal részben forgalmas közúton halad. Útvonaltervező javasolta, terepen még nem jártuk be. Indulás előtt nézd meg, és viselj láthatósági mellényt."
+  },
+  {
+   "id": "bringa-biatorbagy",
+   "name": "Kerékpárral a Biatorbágyi viaduktig",
+   "mode": "kerékpár",
+   "desc": "Az állomástól keletre Biatorbágy felé, a viadukt sétányáig. Oda-vissza kb. 17 km.",
+   "stops": [
+    "vasutallomas",
+    "biatorbagy-viadukt"
+   ],
+   "coords": [
+    [
+     47.49368,
+     18.74579
+    ],
+    [
+     47.49377,
+     18.74326
+    ],
+    [
+     47.49389,
+     18.74327
+    ],
+    [
+     47.49401,
+     18.74441
+    ],
+    [
+     47.4943,
+     18.74441
+    ],
+    [
+     47.49431,
+     18.74465
+    ],
+    [
+     47.49425,
+     18.74663
+    ],
+    [
+     47.49436,
+     18.74809
+    ],
+    [
+     47.49425,
+     18.75042
+    ],
+    [
+     47.49408,
+     18.7513
+    ],
+    [
+     47.49421,
+     18.75265
+    ],
+    [
+     47.49423,
+     18.75352
+    ],
+    [
+     47.49413,
+     18.75469
+    ],
+    [
+     47.49391,
+     18.75636
+    ],
+    [
+     47.49374,
+     18.75703
+    ],
+    [
+     47.49347,
+     18.75772
+    ],
+    [
+     47.4916,
+     18.76159
+    ],
+    [
+     47.49074,
+     18.76297
+    ],
+    [
+     47.49069,
+     18.76322
+    ],
+    [
+     47.49043,
+     18.76342
+    ],
+    [
+     47.48907,
+     18.76568
+    ],
+    [
+     47.48876,
+     18.76589
+    ],
+    [
+     47.48804,
+     18.76571
+    ],
+    [
+     47.4875,
+     18.76617
+    ],
+    [
+     47.48678,
+     18.76662
+    ],
+    [
+     47.48585,
+     18.76764
+    ],
+    [
+     47.4844,
+     18.76968
+    ],
+    [
+     47.48333,
+     18.77313
+    ],
+    [
+     47.4828,
+     18.77506
+    ],
+    [
+     47.48102,
+     18.78205
+    ],
+    [
+     47.48018,
+     18.78405
+    ],
+    [
+     47.47954,
+     18.78665
+    ],
+    [
+     47.47893,
+     18.78857
+    ],
+    [
+     47.47854,
+     18.78942
+    ],
+    [
+     47.47729,
+     18.79162
+    ],
+    [
+     47.47593,
+     18.79316
+    ],
+    [
+     47.47447,
+     18.79515
+    ],
+    [
+     47.47407,
+     18.79586
+    ],
+    [
+     47.47393,
+     18.79648
+    ],
+    [
+     47.47396,
+     18.7969
+    ],
+    [
+     47.47408,
+     18.79736
+    ],
+    [
+     47.47471,
+     18.79895
+    ],
+    [
+     47.47472,
+     18.79932
+    ],
+    [
+     47.47461,
+     18.79972
+    ],
+    [
+     47.47388,
+     18.80064
+    ],
+    [
+     47.47325,
+     18.80116
+    ],
+    [
+     47.47184,
+     18.8022
+    ],
+    [
+     47.46938,
+     18.80364
+    ],
+    [
+     47.46941,
+     18.80383
+    ],
+    [
+     47.46883,
+     18.80523
+    ],
+    [
+     47.46699,
+     18.80833
+    ],
+    [
+     47.46634,
+     18.8092
+    ],
+    [
+     47.46659,
+     18.81055
+    ],
+    [
+     47.4666,
+     18.81214
+    ],
+    [
+     47.4668,
+     18.81408
+    ],
+    [
+     47.467,
+     18.81537
+    ],
+    [
+     47.46715,
+     18.81594
+    ],
+    [
+     47.46798,
+     18.81819
+    ],
+    [
+     47.46998,
+     18.8219
+    ],
+    [
+     47.47107,
+     18.82447
+    ],
+    [
+     47.47123,
+     18.8254
+    ],
+    [
+     47.47145,
+     18.82813
+    ],
+    [
+     47.47161,
+     18.82806
+    ],
+    [
+     47.47187,
+     18.82752
+    ],
+    [
+     47.47221,
+     18.82785
+    ],
+    [
+     47.47182,
+     18.82919
+    ],
+    [
+     47.47171,
+     18.82988
+    ],
+    [
+     47.47169,
+     18.83115
+    ],
+    [
+     47.47189,
+     18.83261
+    ]
+   ],
+   "distanceKm": "8,7 km",
+   "duration": "~35 perc",
+   "gpx": "gpx/bringa-biatorbagy.gpx",
+   "oneway": true,
+   "figyelmeztetes": "Az útvonal részben forgalmas közúton halad. Útvonaltervező javasolta, terepen még nem jártuk be. Indulás előtt nézd meg, és viselj láthatósági mellényt."
+  },
+  {
+   "id": "bringa-etyek",
+   "name": "Kerékpárral Etyekre",
+   "mode": "kerékpár",
+   "desc": "Az állomástól nyugatra, majd délre Etyek központjáig. Oda-vissza kb. 19 km.",
+   "stops": [
+    "vasutallomas",
+    "etyek"
+   ],
+   "coords": [
+    [
+     47.49368,
+     18.74579
+    ],
+    [
+     47.49377,
+     18.74326
+    ],
+    [
+     47.49389,
+     18.74327
+    ],
+    [
+     47.49401,
+     18.74441
+    ],
+    [
+     47.4943,
+     18.74441
+    ],
+    [
+     47.4942,
+     18.73823
+    ],
+    [
+     47.49438,
+     18.73427
+    ],
+    [
+     47.49493,
+     18.73072
+    ],
+    [
+     47.49532,
+     18.72742
+    ],
+    [
+     47.49561,
+     18.72612
+    ],
+    [
+     47.49617,
+     18.72445
+    ],
+    [
+     47.49648,
+     18.72251
+    ],
+    [
+     47.4965,
+     18.72184
+    ],
+    [
+     47.49629,
+     18.71758
+    ],
+    [
+     47.49501,
+     18.71775
+    ],
+    [
+     47.49441,
+     18.71797
+    ],
+    [
+     47.49369,
+     18.71838
+    ],
+    [
+     47.4931,
+     18.71844
+    ],
+    [
+     47.49183,
+     18.71805
+    ],
+    [
+     47.4865,
+     18.71704
+    ],
+    [
+     47.47941,
+     18.71547
+    ],
+    [
+     47.47632,
+     18.71509
+    ],
+    [
+     47.47609,
+     18.71517
+    ],
+    [
+     47.4753,
+     18.71582
+    ],
+    [
+     47.47287,
+     18.71876
+    ],
+    [
+     47.47217,
+     18.71936
+    ],
+    [
+     47.46115,
+     18.72606
+    ],
+    [
+     47.46079,
+     18.72616
+    ],
+    [
+     47.45916,
+     18.72603
+    ],
+    [
+     47.45793,
+     18.72619
+    ],
+    [
+     47.45743,
+     18.72641
+    ],
+    [
+     47.45716,
+     18.72619
+    ],
+    [
+     47.457,
+     18.72622
+    ],
+    [
+     47.45689,
+     18.72653
+    ],
+    [
+     47.45655,
+     18.72704
+    ],
+    [
+     47.45571,
+     18.72875
+    ],
+    [
+     47.45559,
+     18.72922
+    ],
+    [
+     47.45537,
+     18.73081
+    ],
+    [
+     47.4548,
+     18.73248
+    ],
+    [
+     47.45454,
+     18.73304
+    ],
+    [
+     47.45233,
+     18.73663
+    ],
+    [
+     47.4484,
+     18.74171
+    ],
+    [
+     47.44713,
+     18.74457
+    ],
+    [
+     47.44701,
+     18.74498
+    ],
+    [
+     47.44699,
+     18.74566
+    ],
+    [
+     47.44701,
+     18.74599
+    ],
+    [
+     47.44723,
+     18.74679
+    ],
+    [
+     47.44721,
+     18.74707
+    ],
+    [
+     47.44728,
+     18.7472
+    ],
+    [
+     47.44732,
+     18.74793
+    ],
+    [
+     47.44728,
+     18.7486
+    ],
+    [
+     47.44673,
+     18.74932
+    ],
+    [
+     47.44584,
+     18.75086
+    ],
+    [
+     47.44548,
+     18.75207
+    ],
+    [
+     47.44608,
+     18.75295
+    ]
+   ],
+   "distanceKm": "9,5 km",
+   "duration": "~40 perc",
+   "gpx": "gpx/bringa-etyek.gpx",
+   "oneway": true,
+   "figyelmeztetes": "Az útvonal részben forgalmas közúton halad. Útvonaltervező javasolta, terepen még nem jártuk be. Indulás előtt nézd meg, és viselj láthatósági mellényt."
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Nyitott Herceghalom – https://herceghalmi-lakosok.github.io/nyitott/terkep.html" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata><name>Kerékpárral Zsámbékra, a romtemplomhoz</name><desc>Az állomástól a Zsámbéki úton át Zsámbék központjáig és a romtemplomig. Oda-vissza kb. 18 km. Útvonaltervező: FOSSGIS / OpenStreetMap (ODbL). Terepen nem bejárt útvonal, indulás előtt ellenőrizd.</desc></metadata>
+  <wpt lat="47.49368" lon="18.74579"><name>Herceghalom vasútállomás</name></wpt>
+  <wpt lat="47.54936" lon="18.71482"><name>Zsámbéki romtemplom</name></wpt>
+  <trk>
+    <name>Kerékpárral Zsámbékra, a romtemplomhoz</name>
+    <trkseg>
+      <trkpt lat="47.49368" lon="18.74579"/>
+      <trkpt lat="47.49377" lon="18.74326"/>
+      <trkpt lat="47.49389" lon="18.74327"/>
+      <trkpt lat="47.49401" lon="18.74441"/>
+      <trkpt lat="47.4943" lon="18.74441"/>
+      <trkpt lat="47.49431" lon="18.74465"/>
+      <trkpt lat="47.49425" lon="18.74663"/>
+      <trkpt lat="47.49436" lon="18.74809"/>
+      <trkpt lat="47.49426" lon="18.75026"/>
+      <trkpt lat="47.49408" lon="18.7513"/>
+      <trkpt lat="47.4941" lon="18.75167"/>
+      <trkpt lat="47.4951" lon="18.75274"/>
+      <trkpt lat="47.49552" lon="18.75357"/>
+      <trkpt lat="47.49582" lon="18.75372"/>
+      <trkpt lat="47.50283" lon="18.75176"/>
+      <trkpt lat="47.50474" lon="18.75992"/>
+      <trkpt lat="47.50791" lon="18.75988"/>
+      <trkpt lat="47.50858" lon="18.75976"/>
+      <trkpt lat="47.50964" lon="18.75936"/>
+      <trkpt lat="47.51037" lon="18.75886"/>
+      <trkpt lat="47.5157" lon="18.75408"/>
+      <trkpt lat="47.5378" lon="18.7233"/>
+      <trkpt lat="47.53813" lon="18.72303"/>
+      <trkpt lat="47.53858" lon="18.72302"/>
+      <trkpt lat="47.54219" lon="18.72437"/>
+      <trkpt lat="47.54249" lon="18.72429"/>
+      <trkpt lat="47.54265" lon="18.72405"/>
+      <trkpt lat="47.54459" lon="18.7189"/>
+      <trkpt lat="47.54516" lon="18.7181"/>
+      <trkpt lat="47.54518" lon="18.71784"/>
+      <trkpt lat="47.54572" lon="18.7161"/>
+      <trkpt lat="47.54567" lon="18.71578"/>
+      <trkpt lat="47.54541" lon="18.71528"/>
+      <trkpt lat="47.5456" lon="18.71512"/>
+      <trkpt lat="47.5461" lon="18.7151"/>
+      <trkpt lat="47.54628" lon="18.71499"/>
+      <trkpt lat="47.54637" lon="18.71449"/>
+      <trkpt lat="47.54669" lon="18.71453"/>
+      <trkpt lat="47.54753" lon="18.71444"/>
+      <trkpt lat="47.5478" lon="18.71433"/>
+      <trkpt lat="47.548" lon="18.71406"/>
+      <trkpt lat="47.54843" lon="18.71322"/>
+      <trkpt lat="47.5486" lon="18.7132"/>
+      <trkpt lat="47.54912" lon="18.71355"/>
+      <trkpt lat="47.54902" lon="18.7138"/>
+      <trkpt lat="47.54893" lon="18.71474"/>
+    </trkseg>
+  </trk>
+</gpx>

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Nyitott Herceghalom – https://herceghalmi-lakosok.github.io/nyitott/terkep.html" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata><name>Családi kör játszóterekkel</name><desc>Rövid kör a Gesztenyés parkból indulva, három megállóval: a Liget utcai játszótér, a kemencés pihenőhely a Kiserdő szélén és a nyugati játszótér. Burkolt utcákon halad. Útvonaltervező: FOSSGIS / OpenStreetMap (ODbL). Terepen nem bejárt útvonal, indulás előtt ellenőrizd.</desc></metadata>
+  <wpt lat="47.49879" lon="18.75243"><name>Gesztenyés park</name></wpt>
+  <wpt lat="47.5003" lon="18.75494"><name>Játszótér (Liget utca)</name></wpt>
+  <wpt lat="47.50089" lon="18.75138"><name>Pihenőhely kemencével</name></wpt>
+  <wpt lat="47.49949" lon="18.74755"><name>Játszótér</name></wpt>
+  <trk>
+    <name>Családi kör játszóterekkel</name>
+    <trkseg>
+      <trkpt lat="47.49879" lon="18.75243"/>
+      <trkpt lat="47.49908" lon="18.75269"/>
+      <trkpt lat="47.49937" lon="18.75261"/>
+      <trkpt lat="47.49939" lon="18.75272"/>
+      <trkpt lat="47.49949" lon="18.7527"/>
+      <trkpt lat="47.4997" lon="18.75384"/>
+      <trkpt lat="47.49983" lon="18.75381"/>
+      <trkpt lat="47.50008" lon="18.75425"/>
+      <trkpt lat="47.50023" lon="18.75429"/>
+      <trkpt lat="47.50028" lon="18.7546"/>
+      <trkpt lat="47.5007" lon="18.75441"/>
+      <trkpt lat="47.50042" lon="18.75505"/>
+      <trkpt lat="47.5007" lon="18.75441"/>
+      <trkpt lat="47.50028" lon="18.7546"/>
+      <trkpt lat="47.50023" lon="18.75429"/>
+      <trkpt lat="47.50008" lon="18.75425"/>
+      <trkpt lat="47.49983" lon="18.75381"/>
+      <trkpt lat="47.4997" lon="18.75384"/>
+      <trkpt lat="47.49949" lon="18.7527"/>
+      <trkpt lat="47.49941" lon="18.7519"/>
+      <trkpt lat="47.49971" lon="18.75152"/>
+      <trkpt lat="47.50067" lon="18.75127"/>
+      <trkpt lat="47.49971" lon="18.75152"/>
+      <trkpt lat="47.49942" lon="18.75187"/>
+      <trkpt lat="47.49895" lon="18.75183"/>
+      <trkpt lat="47.49876" lon="18.75197"/>
+      <trkpt lat="47.49806" lon="18.75216"/>
+      <trkpt lat="47.49784" lon="18.74909"/>
+      <trkpt lat="47.49808" lon="18.74901"/>
+      <trkpt lat="47.49804" lon="18.74873"/>
+      <trkpt lat="47.49816" lon="18.74851"/>
+      <trkpt lat="47.49832" lon="18.74848"/>
+      <trkpt lat="47.49845" lon="18.74829"/>
+      <trkpt lat="47.49865" lon="18.74826"/>
+      <trkpt lat="47.49869" lon="18.74812"/>
+      <trkpt lat="47.49931" lon="18.74772"/>
+      <trkpt lat="47.49949" lon="18.74751"/>
+      <trkpt lat="47.49931" lon="18.74772"/>
+      <trkpt lat="47.49869" lon="18.74812"/>
+      <trkpt lat="47.49865" lon="18.74826"/>
+      <trkpt lat="47.49845" lon="18.74829"/>
+      <trkpt lat="47.49832" lon="18.74848"/>
+      <trkpt lat="47.49816" lon="18.74851"/>
+      <trkpt lat="47.49804" lon="18.74873"/>
+      <trkpt lat="47.49808" lon="18.74901"/>
+      <trkpt lat="47.49784" lon="18.74909"/>
+      <trkpt lat="47.49806" lon="18.75216"/>
+      <trkpt lat="47.49818" lon="18.75215"/>
+      <trkpt lat="47.49859" lon="18.75237"/>
+      <trkpt lat="47.49863" lon="18.75252"/>
+      <trkpt lat="47.49873" lon="18.75253"/>
+      <trkpt lat="47.49879" lon="18.75243"/>
+    </trkseg>
+  </trk>
+</gpx>

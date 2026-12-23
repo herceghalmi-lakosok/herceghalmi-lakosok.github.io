@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Nyitott Herceghalom – https://herceghalmi-lakosok.github.io/nyitott/terkep.html" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata><name>Kerékpárral a Biatorbágyi viaduktig</name><desc>Az állomástól keletre Biatorbágy felé, a viadukt sétányáig. Oda-vissza kb. 17 km. Útvonaltervező: FOSSGIS / OpenStreetMap (ODbL). Terepen nem bejárt útvonal, indulás előtt ellenőrizd.</desc></metadata>
+  <wpt lat="47.49368" lon="18.74579"><name>Herceghalom vasútállomás</name></wpt>
+  <wpt lat="47.47189" lon="18.83261"><name>Biatorbágyi viadukt</name></wpt>
+  <trk>
+    <name>Kerékpárral a Biatorbágyi viaduktig</name>
+    <trkseg>
+      <trkpt lat="47.49368" lon="18.74579"/>
+      <trkpt lat="47.49377" lon="18.74326"/>
+      <trkpt lat="47.49389" lon="18.74327"/>
+      <trkpt lat="47.49401" lon="18.74441"/>
+      <trkpt lat="47.4943" lon="18.74441"/>
+      <trkpt lat="47.49431" lon="18.74465"/>
+      <trkpt lat="47.49425" lon="18.74663"/>
+      <trkpt lat="47.49436" lon="18.74809"/>
+      <trkpt lat="47.49425" lon="18.75042"/>
+      <trkpt lat="47.49408" lon="18.7513"/>
+      <trkpt lat="47.49421" lon="18.75265"/>
+      <trkpt lat="47.49423" lon="18.75352"/>
+      <trkpt lat="47.49413" lon="18.75469"/>
+      <trkpt lat="47.49391" lon="18.75636"/>
+      <trkpt lat="47.49374" lon="18.75703"/>
+      <trkpt lat="47.49347" lon="18.75772"/>
+      <trkpt lat="47.4916" lon="18.76159"/>
+      <trkpt lat="47.49074" lon="18.76297"/>
+      <trkpt lat="47.49069" lon="18.76322"/>
+      <trkpt lat="47.49043" lon="18.76342"/>
+      <trkpt lat="47.48907" lon="18.76568"/>
+      <trkpt lat="47.48876" lon="18.76589"/>
+      <trkpt lat="47.48804" lon="18.76571"/>
+      <trkpt lat="47.4875" lon="18.76617"/>
+      <trkpt lat="47.48678" lon="18.76662"/>
+      <trkpt lat="47.48585" lon="18.76764"/>
+      <trkpt lat="47.4844" lon="18.76968"/>
+      <trkpt lat="47.48333" lon="18.77313"/>
+      <trkpt lat="47.4828" lon="18.77506"/>
+      <trkpt lat="47.48102" lon="18.78205"/>
+      <trkpt lat="47.48018" lon="18.78405"/>
+      <trkpt lat="47.47954" lon="18.78665"/>
+      <trkpt lat="47.47893" lon="18.78857"/>
+      <trkpt lat="47.47854" lon="18.78942"/>
+      <trkpt lat="47.47729" lon="18.79162"/>
+      <trkpt lat="47.47593" lon="18.79316"/>
+      <trkpt lat="47.47447" lon="18.79515"/>
+      <trkpt lat="47.47407" lon="18.79586"/>
+      <trkpt lat="47.47393" lon="18.79648"/>
+      <trkpt lat="47.47396" lon="18.7969"/>
+      <trkpt lat="47.47408" lon="18.79736"/>
+      <trkpt lat="47.47471" lon="18.79895"/>
+      <trkpt lat="47.47472" lon="18.79932"/>
+      <trkpt lat="47.47461" lon="18.79972"/>
+      <trkpt lat="47.47388" lon="18.80064"/>
+      <trkpt lat="47.47325" lon="18.80116"/>
+      <trkpt lat="47.47184" lon="18.8022"/>
+      <trkpt lat="47.46938" lon="18.80364"/>
+      <trkpt lat="47.46941" lon="18.80383"/>
+      <trkpt lat="47.46883" lon="18.80523"/>
+      <trkpt lat="47.46699" lon="18.80833"/>
+      <trkpt lat="47.46634" lon="18.8092"/>
+      <trkpt lat="47.46659" lon="18.81055"/>
+      <trkpt lat="47.4666" lon="18.81214"/>
+      <trkpt lat="47.4668" lon="18.81408"/>
+      <trkpt lat="47.467" lon="18.81537"/>
+      <trkpt lat="47.46715" lon="18.81594"/>
+      <trkpt lat="47.46798" lon="18.81819"/>
+      <trkpt lat="47.46998" lon="18.8219"/>
+      <trkpt lat="47.47107" lon="18.82447"/>
+      <trkpt lat="47.47123" lon="18.8254"/>
+      <trkpt lat="47.47145" lon="18.82813"/>
+      <trkpt lat="47.47161" lon="18.82806"/>
+      <trkpt lat="47.47187" lon="18.82752"/>
+      <trkpt lat="47.47221" lon="18.82785"/>
+      <trkpt lat="47.47182" lon="18.82919"/>
+      <trkpt lat="47.47171" lon="18.82988"/>
+      <trkpt lat="47.47169" lon="18.83115"/>
+      <trkpt lat="47.47189" lon="18.83261"/>
+    </trkseg>
+  </trk>
+</gpx>

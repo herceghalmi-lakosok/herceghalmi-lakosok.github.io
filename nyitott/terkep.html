@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Térkép és túrák – helytörténeti pontok, letölthető GPX útvonalak – Nyitott Herceghalom</title>
+<meta name="description" content="Herceghalom nevezetességei, emlékművei és kirándulócéljai egy térképen, szűrhető listával, letölthető GPX séta- és kerékpárútvonalakkal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="kepek/favicon-64.png">
+<link rel="apple-touch-icon" href="kepek/apple-touch-icon.png">
+<link rel="stylesheet" href="kozos.css">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<style>
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}
+  .chips button{font:inherit;font-size:.86rem;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:6px 12px;border-radius:99px;cursor:pointer}
+  .chips button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .tgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(290px,1fr);gap:14px;align-items:start}
+  .mapcard,.tpanel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  #map{width:100%;height:min(68vh,580px);min-height:360px}
+  .mapfoot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;padding:8px 12px;font-size:.8rem;color:var(--muted);border-top:1px solid var(--line)}
+  .tpanel{padding:14px;display:flex;flex-direction:column;gap:14px}
+  .tpanel h2{font-size:1.05rem;margin:0 0 6px}
+  .tpanel select{width:100%;font:inherit;font-size:.92rem;padding:8px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);color:var(--ink)}
+  .meta{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}
+  .meta div{background:var(--accent-soft);border-radius:6px;padding:6px 8px;font-size:.8rem}
+  .meta strong{display:block;color:var(--accent);font-size:.95rem}
+  .rdesc{font-size:.9rem;margin:6px 0}
+  .warn{background:var(--warn-soft);color:var(--warn);border-radius:6px;padding:6px 9px;font-size:.84rem;margin:6px 0}
+  .btnrow{display:flex;gap:6px;flex-wrap:wrap}
+  .btnrow a{flex:1;text-align:center;display:inline-block;font-size:.9rem;font-weight:600;padding:9px 12px;border-radius:var(--radius);background:var(--accent);color:var(--accent-ink);text-decoration:none}
+  .btnrow a.sec2{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+  .plist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;max-height:420px;overflow:auto}
+  .plist li{border:1px solid var(--line);border-radius:6px;padding:8px 10px;cursor:pointer}
+  .plist li:hover,.plist li.active,.plist li:focus{border-color:var(--accent);background:var(--accent-soft);outline:none}
+  .pcat{font-size:.72rem;color:var(--accent);text-transform:uppercase;letter-spacing:.04em;font-weight:700}
+  .ptitle{font-weight:600;font-size:.94rem}
+  .pdesc{margin:3px 0 0;font-size:.84rem;color:var(--muted)}
+  .status{padding:9px 12px;border-radius:6px;font-size:.9rem;margin:0 0 10px}
+  .status.info{background:var(--accent-soft);color:var(--accent)}
+  .status.error{background:var(--bad-soft);color:var(--bad)}
+  .status:empty{display:none}
+  .leaflet-popup-content p{margin:6px 0 0}
+  @media (max-width:860px){.tgrid{grid-template-columns:1fr}#map{height:360px}}
+</style>
+</head>
+<body>
+<div class="notice" role="note"><div class="wrap"><strong>Nem hivatalos oldal.</strong> Ez nem Herceghalom Község Önkormányzatának honlapja. A hivatalos honlap: <a href="https://www.herceghalom.hu/">herceghalom.hu</a>. Üzemelteti és szerkeszti: Herceghalmi Gesztenyés Tisza Sziget.</div></div>
+<header class="site"><div class="wrap">
+  <a class="brand" href="./"><img src="kepek/gesztenyes-tisza-sziget-logo-96.webp" width="44" height="44" alt=""><span><b>Nyitott Herceghalom</b><small>← vissza a főoldalra</small></span></a>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Térkép és túrák</h1>
+    <p class="muted" style="margin:0 0 6px"><a href="en/" lang="en">English guide</a> · <a href="hely/">Helytörténeti pontok QR-kóddal</a></p>
+    <p class="lede">Herceghalom nevezetességei, emlékművei és a környék kirándulócéljai egy térképen. Mellettük gyalogos sétákat és kerékpáros útvonalakat is találsz, amelyek GPX-fájlként letölthetők a telefonodra vagy a GPS-edre. A legtöbb túra a vasútállomásról indul, így vonattal is könnyű ideérni.</p>
+  </section>
+
+  <div id="status" class="status info" role="status" aria-live="polite">Adatok betöltése…</div>
+  <nav class="chips" id="chips" aria-label="Pontok szűrése"></nav>
+
+  <section class="tgrid">
+    <div class="mapcard">
+      <div id="map" role="region" aria-label="Herceghalom interaktív térképe"></div>
+      <div class="mapfoot"><span>Térkép: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-közreműködők · Leaflet</span><span id="alabel">Útvonal: –</span></div>
+    </div>
+    <aside class="tpanel">
+      <div>
+        <h2>Túraútvonalak</h2>
+        <label for="rsel" class="muted" style="display:block;margin-bottom:4px;font-size:.85rem">Válassz útvonalat:</label>
+        <select id="rsel" disabled></select>
+        <div class="meta" id="rmeta"></div>
+        <p class="rdesc" id="rdesc"></p>
+        <div id="rwarn"></div>
+        <div class="btnrow"><a id="gpx" href="#" download>GPX letöltése</a><a id="osm" class="sec2" href="#" target="_blank" rel="noopener">Megnyitás az OSM-ben</a></div>
+      </div>
+      <div>
+        <h2>Helyek <span class="muted" id="pcount"></span></h2>
+        <ul class="plist" id="plist"></ul>
+      </div>
+    </aside>
+  </section>
+
+  <div class="box" style="margin-top:16px">
+    <p><b>Az adatokról:</b> a pontok helye az <a href="https://www.openstreetmap.org/">OpenStreetMap</a> adataiból való. A leírások a hivatalos honlap <a href="https://www.herceghalom.hu/?module=news&amp;action=show&amp;nid=280398">Nevezetességek</a> oldaláról és a <a href="regen/">Herceghalom régen</a> oldalunkról származnak. Az útvonalakat a <a href="https://routing.openstreetmap.de/">FOSSGIS</a> gyalogos és kerékpáros útvonaltervezője számolta. Terepen még nem jártuk be őket, ezért indulás előtt mindig nézd meg a térképet. A becsült idő gyalog 4 km/h, kerékpárral 15 km/h sebességgel számolva. A „hozzávetőleges hely” jelölésű pontok helyét a leírás alapján becsültük.</p>
+    <p>A pontok és az útvonalak a <a href="data/turak.json">data/turak.json</a> fájlban vannak, a GPX-fájlok a <code>gpx</code> mappában vannak. Új helyet, javítást vagy saját, terepen rögzített GPX-et ide küldhetsz: <a href="mailto:gesztenyestisza@proton.me?subject=T%C3%BAra%20vagy%20%C3%BAj%20hely%20a%20t%C3%A9rk%C3%A9pre">gesztenyestisza@proton.me</a>.</p>
+  </div>
+  <footer>Nyitott Herceghalom · nem hivatalos lakossági tájékoztató oldal</footer>
+</main>
+<script src="vendor/leaflet/leaflet.js"></script>
+<script>
+(function(){
+  var DATA_URL='data/turak.json';
+  var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+  var st=document.getElementById('status');
+  function status(m,t){st.className='status '+(t||'info');st.innerHTML=m}
+  var map=L.map('map',{scrollWheelZoom:false}).setView([47.4985,18.7505],15);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+  var COL={vasut:'#1f3f8f',orokseg:'#8a5a00',emlek:'#9b2c2c',termeszet:'#2f6b4f',kozosseg:'#5b1a60',csalad:'#d1495b',ellatas:'#58635d',kirandulas:'#0b7285'};
+  var layer=L.layerGroup().addTo(map),rline=null,stopLayer=L.layerGroup().addTo(map),P=[],R=[],CATS={},filter='all',markers={};
+  function icon(c){return L.divIcon({className:'',html:'<span style="display:block;width:16px;height:16px;border-radius:50%;background:'+(COL[c]||'#333')+';border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.35)"></span>',iconSize:[16,16],iconAnchor:[8,8],popupAnchor:[0,-8]})}
+  function popup(p){return '<strong>'+esc(p.title)+'</strong><br><small>'+esc(p.categoryLabel)+(p.approx?' · hozzávetőleges hely':'')+'</small><p>'+esc(p.desc)+'</p>'+(p.link?'<p><a href="'+esc(p.link)+'">'+esc(p.linkText||'Bővebben')+'</a></p>':'')}
+  function renderChips(){var c=document.getElementById('chips');var keys=['all'].concat(Object.keys(CATS).filter(function(k){return P.some(function(p){return p.category===k})}));
+    c.innerHTML=keys.map(function(k){return '<button type="button" data-f="'+k+'" aria-pressed="'+(k===filter)+'"'+(k!=='all'?' style="border-left:6px solid '+COL[k]+'"':'')+'>'+esc(k==='all'?'Mind':CATS[k])+'</button>'}).join('');
+    c.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){filter=b.getAttribute('data-f');renderChips();renderPois()})})}
+  function renderPois(){layer.clearLayers();markers={};var ul=document.getElementById('plist');ul.innerHTML='';
+    var L2=P.filter(function(p){return filter==='all'||p.category===filter});document.getElementById('pcount').textContent='('+L2.length+')';
+    L2.forEach(function(p){var m=L.marker([p.lat,p.lng],{icon:icon(p.category),title:p.title,keyboard:true}).bindPopup(popup(p)).addTo(layer);markers[p.id]=m;
+      var li=document.createElement('li');li.tabIndex=0;li.id='hely-'+p.id;li.innerHTML='<div class="pcat" style="color:'+COL[p.category]+'">'+esc(p.categoryLabel)+'</div><div class="ptitle">'+esc(p.title)+'</div><p class="pdesc">'+esc(p.desc.length>150?p.desc.slice(0,147)+'…':p.desc)+'</p>';
+      var go=function(){ul.querySelectorAll('li').forEach(function(x){x.classList.remove('active')});li.classList.add('active');map.setView([p.lat,p.lng],17);m.openPopup();if(window.innerWidth<860)document.getElementById('map').scrollIntoView({behavior:'smooth'})};
+      li.addEventListener('click',go);li.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});ul.appendChild(li)});
+    if(!L2.length)ul.innerHTML='<li class="pdesc">Nincs hely ebben a kategóriában.</li>'}
+  function selRoute(id){var r=R.find(function(x){return x.id===id})||R[0];if(!r)return;if(rline)map.removeLayer(rline);stopLayer.clearLayers();
+    rline=L.polyline(r.coords,{color:r.mode==='gyalog'?'#2f6b4f':'#0b7285',weight:5,opacity:.85}).addTo(map);
+    (r.stops||[]).forEach(function(s,i){var p=P.find(function(x){return x.id===s});if(p)L.circleMarker([p.lat,p.lng],{radius:11,color:'#fff',weight:2,fillColor:'#1c2420',fillOpacity:.85}).bindTooltip(String(i+1)+'. '+p.title).addTo(stopLayer)});
+    map.fitBounds(rline.getBounds(),{padding:[24,24]});
+    document.getElementById('alabel').textContent='Útvonal: '+r.name;
+    document.getElementById('rmeta').innerHTML='<div><strong>'+esc(r.distanceKm)+'</strong>'+(r.oneway?'táv egy irányban':'táv')+'</div><div><strong>'+esc(r.duration)+'</strong>becsült idő</div><div><strong>'+esc(r.mode)+'</strong>mód</div>';
+    document.getElementById('rdesc').textContent=r.desc||'';
+    document.getElementById('rwarn').innerHTML=r.figyelmeztetes?'<p class="warn">'+esc(r.figyelmeztetes)+'</p>':'';
+    var g=document.getElementById('gpx');g.href=r.gpx;g.setAttribute('download',r.id+'-herceghalom.gpx');
+    var c=r.coords,mid=c[Math.floor(c.length/2)];document.getElementById('osm').href='https://www.openstreetmap.org/directions?engine=fossgis_osrm_'+(r.mode==='gyalog'?'foot':'bike')+'&route='+c[0][0]+'%2C'+c[0][1]+'%3B'+c[c.length-1][0]+'%2C'+c[c.length-1][1]+'#map=14/'+mid[0]+'/'+mid[1];
+    if(history.replaceState)history.replaceState(null,'','#'+r.id)}
+  fetch(DATA_URL,{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(function(d){
+    CATS=d.kategoriak||{};P=d.pois||[];R=d.routes||[];renderChips();renderPois();
+    var s=document.getElementById('rsel');s.innerHTML=R.map(function(r){return '<option value="'+esc(r.id)+'">'+esc(r.name)+'</option>'}).join('');s.disabled=!R.length;s.addEventListener('change',function(){selRoute(s.value)});
+    var h=decodeURIComponent(location.hash.slice(1));var hp=P.find(function(p){return p.id===h});
+    if(R.some(function(r){return r.id===h})){s.value=h;selRoute(h)}else{selRoute(R[0]&&R[0].id);if(hp){map.setView([hp.lat,hp.lng],17);markers[hp.id]&&markers[hp.id].openPopup();var li=document.getElementById('hely-'+hp.id);li&&li.classList.add('active')}}
+    status('');
+  }).catch(function(e){status('Nem sikerült betölteni az adatfájlt ('+esc(e.message)+').'+(location.protocol==='file:'?' Helyi fájlként megnyitva a böngésző tiltja a betöltést, ezért használj webszervert (pl. <code>python3 -m http.server</code>).':''),'error')});
+})();
+</script>
+</body>
+</html>

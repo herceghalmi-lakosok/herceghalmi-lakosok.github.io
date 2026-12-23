@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Herceghalmi vállalkozó- és szakembertár – Nyitott Herceghalom</title>
+<meta name="description" content="Herceghalmi vállalkozások, mesteremberek és szakemberek ingyenes, kategóriánként szűrhető listája, és helyi ajánlatok, állások faliújsága.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="../kepek/favicon-64.png">
+<link rel="apple-touch-icon" href="../kepek/apple-touch-icon.png">
+<link rel="stylesheet" href="../kozos.css">
+<style>
+  .sec{margin:30px 0 10px}.sec>h2{font-size:1.3rem;margin:0 0 8px}
+  .muted{color:var(--muted);font-size:.9rem}
+  .ctrl{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:8px 0 12px}
+  .ctrl input,.ctrl select{font:inherit;font-size:.92rem;padding:7px 9px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);color:var(--ink)}
+  .ctrl input[type=search]{min-width:220px;flex:1}
+  .ctrl label.cb{font-size:.9rem;display:flex;gap:5px;align-items:center}
+  .vcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+  .vcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px}
+  .vcard h3{font-size:1.02rem;margin:0 0 2px}
+  .vcard .kat{font-size:.75rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.04em}
+  .vcard p{margin:5px 0;font-size:.92rem}
+  .tag{display:inline-block;font-size:.75rem;font-weight:700;padding:2px 8px;border-radius:99px;margin:4px 4px 0 0;background:var(--accent-soft);color:var(--accent)}
+  .tag.haz{background:var(--warn-soft);color:var(--warn)}
+  .empty{background:var(--surface);border:1px dashed var(--line);border-radius:var(--radius);padding:18px;text-align:center}
+  .btn2{display:inline-block;font:inherit;font-size:.92rem;font-weight:600;padding:9px 14px;border-radius:var(--radius);background:var(--accent);color:var(--accent-ink);text-decoration:none;margin:4px 6px 0 0}
+  .btn2.o{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+  .steps{counter-reset:s;list-style:none;padding:0;margin:8px 0}
+  .steps li{counter-increment:s;padding:0 0 8px 34px;position:relative}
+  .steps li::before{content:counter(s);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+</style>
+</head>
+<body>
+<div class="notice" role="note"><div class="wrap"><strong>Nem hivatalos oldal.</strong> Ez nem Herceghalom Község Önkormányzatának honlapja. A hivatalos honlap: <a href="https://www.herceghalom.hu/">herceghalom.hu</a>. Üzemelteti és szerkeszti: Herceghalmi Gesztenyés Tisza Sziget.</div></div>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../"><img src="../kepek/gesztenyes-tisza-sziget-logo-96.webp" width="44" height="44" alt=""><span><b>Nyitott Herceghalom</b><small>← vissza a főoldalra</small></span></a>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Herceghalmi vállalkozó- és szakembertár</h1>
+    <p class="lede">Ingyenes lista a helyi vállalkozásokról, mesteremberekről és szakemberekről, hogy a pénz és a munka a községen belül maradjon. Mindenki maga jelentkezik, és maga dönti el, milyen adatai jelenjenek meg. Az adatokat jóváhagyás után tesszük közzé.</p>
+    <p><a class="btn2" id="jelentkezes" href="#">Jelentkezem a tárba</a> <a class="btn2 o" href="#hirdetes">Ajánlatot vagy állást adok fel</a></p>
+  </section>
+
+  <section class="sec" id="tar">
+    <h2>Vállalkozások és szakemberek</h2>
+    <div class="ctrl">
+      <input type="search" id="q" placeholder="Keresés: név, tevékenység…" aria-label="Keresés">
+      <select id="kat" aria-label="Kategória"><option value="">Minden kategória</option></select>
+      <label class="cb"><input type="checkbox" id="helyben"> Helyben elérhető</label>
+      <label class="cb"><input type="checkbox" id="hazhoz"> Házhoz jön</label>
+    </div>
+    <div class="vcards" id="lista"></div>
+  </section>
+
+  <section class="sec" id="hirdetes">
+    <h2>Helyi faliújság: ajánlatok, szabad kapacitás, állás</h2>
+    <p>Itt a herceghalmi vállalkozások szezonális ajánlatai, szabad kapacitásai és helyi álláshirdetései jelennek meg. Egy hirdetés legfeljebb 60 napig marad fent.</p>
+    <div class="vcards" id="hird"></div>
+    <p><a class="btn2 o" id="hirdetesbtn" href="#">Hirdetést küldök</a></p>
+  </section>
+
+  <section class="sec" id="hogyan">
+    <h2>Hogyan kerülök be?</h2>
+    <ol class="steps">
+      <li>A „Jelentkezem a tárba” gombra kattintva megnyílik egy előre kitöltött e-mail-sablon. Töltsd ki, és küldd el a <a href="mailto:gesztenyestisza@proton.me">gesztenyestisza@proton.me</a> címre.</li>
+      <li>Csak azt írd be, amit nyilvánosan is vállalsz. Nem kötelező minden mezőt kitölteni.</li>
+      <li>Ellenőrizzük, hogy herceghalmi vagy Herceghalmon is szolgáltató vállalkozásról van-e szó, és pár napon belül felkerülsz.</li>
+      <li>Módosítást vagy törlést ugyanígy, e-mailben kérhetsz. A törlést 3 munkanapon belül elvégezzük.</li>
+    </ol>
+    <p class="muted">A tár ingyenes, és nem rangsorol: a kártyák ábécérendben jelennek meg. Nem teszünk közzé értékeléseket, és nem vállalunk felelősséget a szolgáltatások minőségéért. Politikai, vallási vagy jogszabályba ütköző tartalmú hirdetést nem közlünk.</p>
+  </section>
+
+  <div class="box"><p>Utolsó frissítés: <span id="upd">2026. december 23.</span> Kérdés vagy javítás: <a href="mailto:gesztenyestisza@proton.me">gesztenyestisza@proton.me</a>.</p></div>
+  <footer>Nyitott Herceghalom · nem hivatalos lakossági tájékoztató oldal</footer>
+</main>
+<script>
+(function(){
+  var ADDR='gesztenyestisza@proton.me';
+  var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+  var safeUrl=function(u){u=String(u||'').trim();if(!u)return '';if(!/^https?:\/\//i.test(u))u='https://'+u;return /^https?:\/\/[^\s"<>]+$/i.test(u)?u:''};
+  function mailto(subj,body){return 'mailto:'+ADDR+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body)}
+  document.getElementById('jelentkezes').href=mailto('Jelentkezés a herceghalmi vállalkozó- és szakembertárba',
+    'Kérem, vegyék fel a vállalkozásomat a Nyitott Herceghalom vállalkozó- és szakembertárába az alábbi adatokkal:\n\n'+
+    'Vállalkozás vagy szakember neve: \nKategória (Egészségügy / Építőipar, mesteremberek / Gasztronómia / Szolgáltatások / Kereskedelem / Mezőgazdaság, kert / Egyéb): \nTevékenység röviden (1–2 mondat): \nCím vagy működési terület: \nNyitvatartás vagy elérhetőség: \nTelefonszám: \nE-mail: \nWeboldal vagy közösségi oldal: \nHelyben elérhető? (igen/nem): \nHázhoz jön? (igen/nem): \n\nHozzájárulok, hogy a fenti adatokat a Nyitott Herceghalom honlapon nyilvánosan közzétegyék. Kérésemre bármikor törlik őket.\n\nNév: ');
+  document.getElementById('hirdetesbtn').href=mailto('Hirdetés a herceghalmi faliújságra',
+    'Kérem, tegyék közzé az alábbi hirdetést a Nyitott Herceghalom faliújságján:\n\nHirdető (vállalkozás neve): \nTípus (ajánlat / szabad kapacitás / állás / beszerzési igény): \nCím (rövid): \nLeírás (legfeljebb 3–4 mondat): \nÉrvényes eddig (dátum, legfeljebb 60 nap): \nKapcsolat (telefon, e-mail vagy weboldal): \n\nHozzájárulok a hirdetés nyilvános közzétételéhez.\n\nNév: ');
+  var D={vallalkozok:[],hirdetesek:[],kategoriak:[]};
+  function card(v){var tags=(v.helyben?'<span class="tag">Helyben elérhető</span>':'')+(v.hazhoz?'<span class="tag haz">Házhoz jön</span>':'');var w=safeUrl(v.web);
+    return '<div class="vcard"><div class="kat">'+esc(v.kategoria)+'</div><h3>'+esc(v.nev)+'</h3>'+(v.tevekenyseg?'<p>'+esc(v.tevekenyseg)+'</p>':'')+(v.cim?'<p class="muted">'+esc(v.cim)+'</p>':'')+(v.nyitvatartas?'<p class="muted">'+esc(v.nyitvatartas)+'</p>':'')+
+      '<p>'+(v.telefon?'<a href="tel:'+esc(String(v.telefon).replace(/[^+\d]/g,''))+'">'+esc(v.telefon)+'</a> ':'')+(v.email?'<a href="mailto:'+esc(v.email)+'">'+esc(v.email)+'</a> ':'')+(w?'<a href="'+esc(w)+'" rel="nofollow noopener" target="_blank">weboldal</a>':'')+'</p>'+tags+'</div>'}
+  function render(){var q=document.getElementById('q').value.trim().toLowerCase(),k=document.getElementById('kat').value,h=document.getElementById('helyben').checked,z=document.getElementById('hazhoz').checked;
+    var L=D.vallalkozok.filter(function(v){return (!k||v.kategoria===k)&&(!h||v.helyben)&&(!z||v.hazhoz)&&(!q||[v.nev,v.tevekenyseg,v.kategoria,v.cim].join(' ').toLowerCase().indexOf(q)>=0)}).sort(function(a,b){return String(a.nev).localeCompare(String(b.nev),'hu')});
+    var el=document.getElementById('lista');
+    if(!D.vallalkozok.length)el.innerHTML='<div class="empty"><b>Még senki nem jelentkezett.</b><p class="muted">Legyél te az első! A jelentkezés ingyenes, és pár perc az egész.</p><a class="btn2" href="'+document.getElementById('jelentkezes').href+'">Jelentkezem</a></div>';
+    else el.innerHTML=L.length?L.map(card).join(''):'<p class="muted">Nincs a szűrésnek megfelelő találat.</p>'}
+  function renderH(){var ma=new Date().toISOString().slice(0,10);var L=(D.hirdetesek||[]).filter(function(x){return !x.ervenyes||x.ervenyes>=ma}).sort(function(a,b){return String(b.datum).localeCompare(String(a.datum))});var el=document.getElementById('hird');
+    el.innerHTML=L.length?L.map(function(x){var w=safeUrl(x.web);return '<div class="vcard"><div class="kat">'+esc(x.tipus)+'</div><h3>'+esc(x.cim)+'</h3><p class="muted">'+esc(x.hirdeto)+(x.ervenyes?' · érvényes: '+esc(x.ervenyes):'')+'</p><p>'+esc(x.leiras)+'</p><p>'+(x.kapcsolat?esc(x.kapcsolat)+' ':'')+(w?'<a href="'+esc(w)+'" rel="nofollow noopener" target="_blank">részletek</a>':'')+'</p></div>'}).join(''):'<p class="muted">Jelenleg nincs aktív hirdetés.</p>'}
+  fetch('../data/vallalkozok.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(d){D=d;var s=document.getElementById('kat');(d.kategoriak||[]).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=k;s.appendChild(o)});render();renderH()}).catch(function(){document.getElementById('lista').innerHTML='<p class="muted">Az adatok most nem tölthetők be.</p>'});
+  ['q','kat','helyben','hazhoz'].forEach(function(id){document.getElementById(id).addEventListener('input',render);document.getElementById(id).addEventListener('change',render)});
+})();
+</script>
+</body>
+</html>
