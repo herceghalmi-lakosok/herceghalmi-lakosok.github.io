@@ -78,23 +78,23 @@ class Portal:
             [cuid, parameterek or {}],
         )
         lap = self.ctx.new_page()
-        latott = {}
+        latott = {"utolso": time.time()}
 
-        def figyel(req):
-            m = re.search(r"/biprws/raylight/v1/documents/(\d+)/occurrences/(\d+)", req.url)
-            if m:
+        def valasz(resp):
+            m = re.search(r"/biprws/raylight/v1/documents/(\d+)/occurrences/(\d+)/reports", resp.url)
+            if m and resp.status == 200:
                 latott["d"] = (m.group(1), m.group(2))
-            if re.search(r"/reports/\d+/pages/", req.url):
-                latott["kesz"] = True
+            if "/biprws/raylight/" in resp.url:
+                latott["utolso"] = time.time()
 
-        lap.on("request", figyel)
+        lap.on("response", valasz)
         lap.goto(url, timeout=180000)
         hatarido = time.time() + 300
-        while not latott.get("kesz") and time.time() < hatarido:
+        # Kész, ha már láttunk sikeres riport-lekérést, és 4 másodperce nincs újabb raylight-forgalom.
+        while time.time() < hatarido and not ("d" in latott and time.time() - latott["utolso"] > 4):
             lap.wait_for_timeout(1000)
         if "d" not in latott:
             raise RuntimeError("A riport nem nyílt meg: %s" % cuid)
-        lap.wait_for_timeout(1500)
         self.lap = lap
         return "/biprws/raylight/v1/documents/%s/occurrences/%s" % latott["d"]
 
@@ -304,10 +304,27 @@ def main():
                 naplo("  támogatás %s: %d" % (inz["nev"], len(tam[inz["pir"]])))
 
         evek = sorted(p.evek(CUID_BESZAMOLO), reverse=True)[:UTOLSO_EVEK]
-        osszesito = {}
+        osszesito, hibak = {}, []
         for ev in evek:
             naplo("Beszámolók:", ev)
-            adat = beszamolo(p, ev, intezmenyek)
+            adat = None
+            for probalkozas in range(2):
+                try:
+                    adat = beszamolo(p, ev, intezmenyek)
+                    break
+                except Exception as e:
+                    naplo("  hiba (%d. próbálkozás): %s" % (probalkozas + 1, e))
+                    p.bezar()
+            if adat is None:
+                hibak.append(ev)
+                # a korábban letöltött évet megtartjuk az összesítőben
+                try:
+                    regi = json.load(open(os.path.join(KI, "kpp-beszamolo-%s.json" % ev), encoding="utf-8"))
+                    for pir, u in regi.get("intezmenyek", {}).items():
+                        osszesito.setdefault(pir, {})[ev] = u.get("osszesito")
+                except (OSError, ValueError):
+                    pass
+                continue
             if not adat:
                 continue
             for pir, u in adat.items():
@@ -328,7 +345,9 @@ def main():
         "osszesito": osszesito,
         "tamogatasok": tam,
     })
-    naplo("Kész.")
+    naplo("Kész." + (" Sikertelen évek: " + ", ".join(hibak) if hibak else ""))
+    if hibak and len(hibak) == len(evek):
+        sys.exit(1)
 
 
 if __name__ == "__main__":

@@ -31,7 +31,9 @@ jobs:
           pip install playwright==1.49.1
           python -m playwright install --with-deps chromium
       - name: Letöltés a Közpénzügyi Portálról
-        run: python3 nyitott/tools/kpp_frissites.py 2>&1 | tee kpp-naplo.txt
+        run: |
+          set -o pipefail
+          python3 nyitott/tools/kpp_frissites.py 2>&1 | tee kpp-naplo.txt
       - name: Változások mentése
         if: always()
         run: |
