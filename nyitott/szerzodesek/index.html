@@ -18,7 +18,7 @@
   .tbl td small{display:block;color:var(--muted);font-size:.8rem}
   .tbl th button{all:unset;cursor:pointer}
   .big{font-weight:700}
-  .kif{margin:26px 0 8px}.kif h2{font-size:1.2rem;margin:0 0 6px}.kif h3{font-size:1.05rem;margin:16px 0 6px}
+  .kif{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:var(--radius);padding:14px 16px;margin:24px 0 8px}.kif h2{font-size:1.2rem;margin:0 0 6px}
   .miss{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:var(--radius);padding:14px 16px;margin:24px 0 18px}
   .miss h2{font-size:1.2rem;margin:0 0 6px}
   textarea.mt{width:100%;min-height:170px;font:inherit;font-size:.88rem;padding:10px;border:1.5px solid var(--line);border-radius:var(--radius);background:var(--paper);color:var(--ink)}
@@ -55,19 +55,10 @@
     <tbody id="rows"><tr><td colspan="5" class="empty">Betöltés…</td></tr></tbody>
   </table></div>
 
-  <section class="kif" id="kif" hidden>
-    <h2>Adatok a Központi Információs Közadat-nyilvántartásból</h2>
-    <p class="lede2">A <a href="https://kif.gov.hu/adatszolgaltatasok/adat?pageSize=50&amp;contractingPartyName=Herceghalom+K%C3%B6zs%C3%A9g+%C3%96nkorm%C3%A1nyzata">kif.gov.hu</a> az ötmillió forintot elérő szerződések és támogatások országos nyilvántartása. Az alábbi adatokat hetente automatikusan töltjük le onnan. <span id="kifdate"></span></p>
-    <h3>Herceghalom mint szerződő fél <span id="kifn1" class="count" style="display:inline;font-size:.9rem"></span></h3>
-    <p class="lede2" style="font-size:.95rem">Más szervek (minisztérium, szomszéd település, fejlesztési központ) által közzétett szerződések és támogatások, amelyekben a szerződő fél Herceghalom Község Önkormányzata.</p>
-    <div class="tblwrap" style="max-height:none"><table class="tbl"><thead><tr><th>Közzétéve</th><th>Közzétevő és tárgy</th><th class="r">Nettó érték</th><th class="hide-s">Időszak</th></tr></thead><tbody id="kif1"></tbody></table></div>
-    <h3>Herceghalom a szerződés vagy támogatás tárgyában <span id="kifn3" class="count" style="display:inline;font-size:.9rem"></span></h3>
-    <p class="lede2" style="font-size:.95rem">Tételek, amelyek „Szerződés/támogatás tárgya” mezőjében szerepel Herceghalom: például a településen végzett munkák, közös feladatellátás, ingatlanok – akárki tette közzé őket.</p>
-    <div class="tblwrap" style="max-height:none"><table class="tbl"><thead><tr><th>Közzétéve</th><th>Közzétevő, partner és tárgy</th><th class="r">Nettó érték</th><th class="hide-s">Időszak</th></tr></thead><tbody id="kif3"></tbody></table></div>
-    <h3>Az önkormányzat saját adatszolgáltatásai <span id="kifn2" class="count" style="display:inline;font-size:.9rem"></span></h3>
-    <p class="lede2" style="font-size:.95rem">Amit Herceghalom Község Önkormányzata maga jelentett be a nyilvántartásba (adószám: 15734745213). Ezekben a szerződő fél a vállalkozó vagy a támogatott szervezet.</p>
-    <div class="actions" style="margin-top:6px"><input id="kq" type="search" placeholder="Keresés: partner, tárgy" autocomplete="off" style="font:inherit;padding:7px 10px;border:1.5px solid var(--line);border-radius:var(--radius);min-width:220px"><span class="count" id="kifc" style="margin:0;align-self:center"></span></div>
-    <div class="tblwrap"><table class="tbl"><thead><tr><th>Közzétéve</th><th>Partner és tárgy</th><th class="r">Nettó érték</th><th class="hide-s">Időszak</th></tr></thead><tbody id="kif2"></tbody></table></div>
+  <section class="kif" id="kif">
+    <h2>Országos nyilvántartás: KIF</h2>
+    <p class="lede2">A <a href="https://kif.gov.hu/">Központi Információs Közadat-nyilvántartásba</a> bejelentett, Herceghalomra vonatkozó szerződéseket és támogatásokat – amelyekben az önkormányzat a szerződő fél, amelyeket maga jelentett be, vagy amelyek tárgya vagy teljesítési helye Herceghalom – külön oldalon gyűjtjük, hetente automatikusan frissítve. <span id="kifsum"></span></p>
+    <p style="margin:8px 0 0"><a class="btn2" href="../kif/">Tovább a KIF-adatokhoz →</a></p>
   </section>
 
   <section class="miss" id="hianyzo">
@@ -148,24 +139,10 @@
   Array.prototype.forEach.call(document.querySelectorAll("th button"),function(b){b.addEventListener("click",function(){var k=b.getAttribute("data-s");if(sortKey===k)sortDir=-sortDir;else{sortKey=k;sortDir=-1;}render();});});
   $("csv").addEventListener("click",csv);
 
-  // KIF (kif.gov.hu) adatok – a .github/workflows/kif-heti.yml frissíti hetente
+  // KIF összefoglaló – részletek: ../kif/
   fetch("../adatok/kif.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(K){
-    function per(c){return c.kezdete||c.vege?hd(c.kezdete)+" – "+hd(c.vege):"–";}
-    function val(c){return c.ertek==null?esc(c.ertek_szoveg||"–"):c.ertek.toLocaleString("hu-HU")+(c.penznem&&c.penznem!=="HUF"?" "+esc(c.penznem):" Ft");}
-    function row(c,who){return '<tr><td style="white-space:nowrap">'+hd(c.bejelentve)+'</td><td><span class="big">'+esc(who)+'</span><small>'+esc(c.targy)+'</small>'+(c.tamogatas_formaja||c.hely?'<small>'+esc([c.tamogatas_formaja,c.hely].filter(Boolean).join(" · "))+'</small>':'')+'</td><td class="r">'+val(c)+'</td><td class="hide-s" style="white-space:nowrap">'+per(c)+'</td></tr>';}
-    var A=K.szerzodo_fel||[],B=K.adatszolgaltato||[];
-    B.forEach(function(c){c.hay=norm([c.szerzodo_fel,c.targy,c.hely].join(" "));});
-    $("kif1").innerHTML=A.length?A.map(function(c){return row(c,c.adatszolgaltato);}).join(""):'<tr><td colspan="4" class="empty">Nincs tétel.</td></tr>';
-    var C=K.targy||[];
-    $("kif3").innerHTML=C.length?C.map(function(c){return row(c,c.adatszolgaltato+" → "+(c.termeszetes_szemely?"magánszemély":c.szerzodo_fel));}).join(""):'<tr><td colspan="4" class="empty">Nincs tétel.</td></tr>';
-    $("kifn3").textContent="("+C.length+" tétel)";
-    $("kifn1").textContent="("+A.length+" tétel)";$("kifn2").textContent="("+B.length+" tétel)";
-    function r2(){var t=norm($("kq").value.trim()).split(/\s+/).filter(Boolean);var L=B.filter(function(c){return t.every(function(x){return c.hay.indexOf(x)>=0;});});
-      $("kifc").textContent=L.length+" tétel";
-      $("kif2").innerHTML=L.length?L.map(function(c){return row(c,c.termeszetes_szemely?"magánszemély":c.szerzodo_fel);}).join(""):'<tr><td colspan="4" class="empty">Nincs találat.</td></tr>';}
-    $("kq").addEventListener("input",r2);r2();
-    $("kifdate").textContent="Utolsó ellenőrzés: "+hd(K.ellenorizve||K.frissitve)+(K.frissitve&&K.ellenorizve&&K.frissitve!==K.ellenorizve?" (utolsó változás: "+hd(K.frissitve)+")":"");
-    $("kif").hidden=false;
+    var T=K.tetelek||[];if(!T.length)return;
+    $("kifsum").textContent="Jelenleg "+T.length+" tétel; utolsó ellenőrzés: "+hd(K.ellenorizve||K.frissitve);
   }).catch(function(){});
   $("copy").addEventListener("click",function(){var t=$("mt");try{navigator.clipboard.writeText(t.value).then(function(){$("cmsg").textContent="A szöveg a vágólapra került.";});}catch(e){t.select();$("cmsg").textContent="Jelöld ki és másold a szöveget.";}});
 })();
