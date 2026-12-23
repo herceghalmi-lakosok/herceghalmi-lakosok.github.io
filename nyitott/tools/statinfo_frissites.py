@@ -1,0 +1,188 @@
+#!/usr/bin/env python3
+"""KSH Statinfo – Éves településstatisztikai adatok (TA2025_W) letöltése Herceghalomra.
+
+A Statinfo szerveroldali állapotot tartó űrlapos alkalmazás. A szkript ugyanazt a
+lépéssort járja végig, amit egy böngészős felhasználó: témakör → adatkör → mutatók
+(mind) → terület (Herceghalom) → mutatók kibontása, levélelemek kijelölése →
+táblázat beolvasása. Kimenet: nyitott/adatok/ksh-statinfo.json
+"""
+import json, re, sys, time, datetime
+from pathlib import Path
+import requests
+from bs4 import BeautifulSoup
+
+BASE = "https://statinfo.ksh.hu/Statinfo/"
+HA = "TA2025_W"
+OUT = Path(__file__).resolve().parents[1] / "adatok" / "ksh-statinfo.json"
+TERULET_UT = ["Közép-Magyarország", "Pest (Pest)", "Pest vármegye", "Budakeszi járás"]
+TELEPULES = "Herceghalom"
+# Ezeket a nagyon részletes (és Herceghalomra többnyire üres) csoportokat kihagyjuk,
+# hogy a táblázat a 40 000 cellás korlát alatt maradjon.
+KIHAGY = re.compile(r"^(Regisztrált|Működő vállalkozások vállalkozási demográfia|Működő vállalkozások és társas vállalkozások|"
+                    r"Kistermelői|Agrárcenzus|Szakgimnáziumok|2015-ig középiskolák|Felsőoktatás|Technikumok|Gazdasági szervezetek adatai)")
+
+S = requests.Session()
+S.headers["User-Agent"] = "Mozilla/5.0 (Nyitott Herceghalom adatfrissítő; gesztenyestisza@proton.me)"
+
+
+def soup(r):
+    r.raise_for_status()
+    return BeautifulSoup(r.text, "html.parser")
+
+
+def serialize(form):
+    data = []
+    for el in form.find_all(["input", "select", "textarea"]):
+        n = el.get("name")
+        if not n or el.has_attr("disabled"):
+            continue
+        t = (el.get("type") or "").lower()
+        if t in ("submit", "image", "button", "reset", "file"):
+            continue
+        if t in ("checkbox", "radio") and not el.has_attr("checked"):
+            continue
+        if el.name == "select":
+            opt = el.find("option", selected=True) or el.find("option")
+            data.append((n, opt.get("value", "") if opt else ""))
+        else:
+            data.append((n, el.get("value", "")))
+    return data
+
+
+def submit(doc, button, extra=None):
+    form = button.find_parent("form")
+    data = serialize(form)
+    t = (button.get("type") or "").lower()
+    if t == "image":
+        data += [(button["name"] + ".x", "5"), (button["name"] + ".y", "5")]
+    else:
+        data.append((button["name"], button.get("value", "")))
+    if extra:
+        data += extra
+    url = BASE + (form.get("action") or "haViewer.jsp")
+    for k in range(4):
+        try:
+            return soup(S.post(url, data=data, timeout=180))
+        except Exception as e:  # noqa: BLE001
+            print("  újrapróbálás:", e, file=sys.stderr)
+            time.sleep(5 * (k + 1))
+    raise SystemExit("A Statinfo nem válaszol.")
+
+
+def button_by_value(doc, value, nth=0):
+    b = [x for x in doc.find_all("input") if (x.get("type") or "").lower() == "submit" and x.get("value", "").strip() == value]
+    if len(b) <= nth:
+        raise SystemExit(f"Nem található gomb: {value}")
+    return b[nth]
+
+
+def leaf_rows(doc, kind):
+    out = []
+    for tr in doc.find_all("tr"):
+        if tr.find("tr"):
+            continue
+        inp = tr.find("input", attrs={"type": kind})
+        if inp:
+            out.append((tr, inp, " ".join(tr.get_text(" ").split())))
+    return out
+
+
+def expand_button(tr):
+    for i in tr.find_all("input", attrs={"type": "image"}):
+        if i.get("name", "").endswith(".expand"):
+            return i
+    return None
+
+
+def main():
+    soup(S.get(BASE + "themeSelector.jsp?lang=hu", timeout=60))
+    S.post(BASE + "ThemeRequestServlet", data={"szstId": "CBBA"}, timeout=60)
+    soup(S.get(BASE + "themeSelector.jsp?lang=hu", timeout=60))
+    doc = soup(S.get(BASE + "QueryServlet?ha=" + HA, timeout=120))
+    if "Mutatók, dimenziók" not in doc.get_text():
+        raise SystemExit("Az adatkör nem nyílt meg.")
+    doc = submit(doc, button_by_value(doc, "Mutatók"))
+    doc = submit(doc, [x for x in doc.find_all("input") if x.get("name") == "all.measure"][0])
+
+    # Terület kiválasztása (lap dimenzió: "Elem kiválasztása")
+    doc = submit(doc, button_by_value(doc, "Elem kiválasztása"))
+    first = next((expand_button(tr) for tr, _, n in leaf_rows(doc, "radio") if expand_button(tr)), None)
+    if first is not None:
+        doc = submit(doc, first)
+    for nev in TERULET_UT:
+        row = next((tr for tr, _, n in leaf_rows(doc, "radio") if n == nev), None)
+        if row is None:
+            raise SystemExit(f"Nem található területi elem: {nev}")
+        b = expand_button(row)
+        if b is not None:
+            doc = submit(doc, b)
+    row = next(((tr, inp) for tr, inp, n in leaf_rows(doc, "radio") if n == TELEPULES), None)
+    if row is None:
+        raise SystemExit("Nem található: Herceghalom")
+    for _, inp, _ in leaf_rows(doc, "radio"):
+        if inp.has_attr("checked"):
+            del inp["checked"]
+    row[1]["checked"] = "checked"
+    ok = next(x for x in doc.find_all("input") if x.get("name", "").endswith("membernav.ok"))
+    doc = submit(doc, ok)
+
+    # Mutatók kibontása és a levélelemek kijelölése
+    doc = submit(doc, button_by_value(doc, "Elemek kiválasztása"))
+    for _ in range(600):
+        b = next((expand_button(tr) for tr, _, _ in leaf_rows(doc, "checkbox") if expand_button(tr)), None)
+        if b is None:
+            break
+        doc = submit(doc, b)
+    csoport, nevek = "", {}
+    for tr, inp, n in leaf_rows(doc, "checkbox"):
+        is_group = any(i.get("name", "").endswith((".collapse", ".expand")) for i in tr.find_all("input", attrs={"type": "image"}))
+        if is_group:
+            csoport = n
+            if inp.has_attr("checked"):
+                del inp["checked"]
+            continue
+        nevek[n] = csoport
+        if KIHAGY.match(csoport):
+            if inp.has_attr("checked"):
+                del inp["checked"]
+        else:
+            inp["checked"] = "checked"
+    ok = next(x for x in doc.find_all("input") if x.get("name", "").endswith("membernav.ok"))
+    doc = submit(doc, ok)
+
+    doc = soup(S.get(BASE + "haViewer.jsp", timeout=180))
+    t = doc.find("table", id="table01")
+    if t is None:
+        raise SystemExit("Nincs adattábla.")
+    rows = [[" ".join(c.get_text(" ").split()) for c in r.find_all(["td", "th"], recursive=False)] for r in t.find_all("tr", recursive=False)]
+    hdr = [re.sub(r"\s*Rendezési mód.*$", "", h) for h in rows[1]]
+    data_rows = [r for r in rows[2:] if re.match(r"^\d{4}\. év", r[0] or "")]
+    years = [r[0][:4] for r in data_rows]
+    mutatok = []
+    for j in range(2, len(hdr)):
+        vals = []
+        for r in data_rows:
+            s = (r[j] if j < len(r) else "").replace(" ", "").replace("\u00a0", "")
+            try:
+                v = float(s.replace(",", "."))
+                vals.append(round(v, 2))
+            except ValueError:
+                vals.append(None)
+        if all(v is None for v in vals):
+            continue
+        mutatok.append({"n": hdr[j], "cs": nevek.get(hdr[j], ""), "v": vals})
+    if len(mutatok) < 100:
+        raise SystemExit(f"Túl kevés mutató ({len(mutatok)}), a régi fájl megmarad.")
+    out = {
+        "frissitve": datetime.date.today().isoformat(),
+        "forras": "KSH Tájékoztatási adatbázis (Statinfo) – Éves településstatisztikai adatok 2025-ös településszerkezetben (TA2025_W), https://statinfo.ksh.hu/Statinfo/themeSelector.jsp?lang=hu",
+        "telepules": TELEPULES,
+        "evek": years,
+        "mutatok": mutatok,
+    }
+    OUT.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print(f"Kész: {len(mutatok)} mutató, {years[0]}–{years[-1]}")
+
+
+if __name__ == "__main__":
+    main()

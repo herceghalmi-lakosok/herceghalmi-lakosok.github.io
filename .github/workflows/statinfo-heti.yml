@@ -1,0 +1,44 @@
+name: KSH Statinfo adatok frissítése
+
+on:
+  schedule:
+    - cron: '47 6 * * 1'   # minden hétfőn 7:47-kor (téli idő szerint)
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/statinfo-heti.yml'
+      - 'nyitott/tools/statinfo_frissites.py'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: statinfo-adatok
+  cancel-in-progress: false
+
+jobs:
+  frissites:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Csomagok
+        run: pip install requests==2.32.3 beautifulsoup4==4.12.3
+      - name: Letöltés a KSH Statinfóból
+        run: python3 nyitott/tools/statinfo_frissites.py
+      - name: Változások mentése
+        run: |
+          if [ -n "$(git status --porcelain nyitott/adatok/ksh-statinfo.json)" ]; then
+            git config user.name "Nyitott Herceghalom frissítő"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add nyitott/adatok/ksh-statinfo.json
+            git commit -m "KSH Statinfo adatok automatikus frissítése"
+            git pull --rebase -q
+            git push
+          else
+            echo "Nincs változás."
+          fi
