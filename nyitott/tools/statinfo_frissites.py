@@ -27,7 +27,7 @@ S.headers["User-Agent"] = "Mozilla/5.0 (Nyitott Herceghalom data updater; geszte
 
 def soup(r):
     r.raise_for_status()
-    return BeautifulSoup(r.text, "html.parser")
+    return BeautifulSoup(r.text, "html5lib")
 
 
 def serialize(form):

@@ -27,7 +27,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Csomagok
-        run: pip install requests==2.32.3 beautifulsoup4==4.12.3
+        run: pip install requests==2.32.3 beautifulsoup4==4.12.3 html5lib==1.1
       - name: Letöltés a KSH Statinfóból
         run: python3 nyitott/tools/statinfo_frissites.py
       - name: Változások mentése
