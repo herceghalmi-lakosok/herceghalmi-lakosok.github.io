@@ -1,0 +1,41 @@
+name: KSH TIMEA adatok frissítése
+
+on:
+  schedule:
+    - cron: '23 6 * * 1'   # minden hétfőn 7:23-kor (téli idő szerint)
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/ksh-heti.yml'
+      - 'nyitott/tools/ksh_frissites.py'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ksh-adatok
+  cancel-in-progress: false
+
+jobs:
+  frissites:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Letöltés a KSH TIMEA-ból
+        run: python3 nyitott/tools/ksh_frissites.py
+      - name: Változások mentése
+        run: |
+          if [ -n "$(git status --porcelain nyitott/adatok/ksh-timea.json)" ]; then
+            git config user.name "Nyitott Herceghalom frissítő"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add nyitott/adatok/ksh-timea.json
+            git commit -m "KSH TIMEA adatok automatikus frissítése"
+            git pull --rebase -q
+            git push
+          else
+            echo "Nincs változás."
+          fi
