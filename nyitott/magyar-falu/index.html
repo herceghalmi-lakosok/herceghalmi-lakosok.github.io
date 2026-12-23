@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magyar Falu Program: mire és mennyi támogatást kapott Herceghalom – Nyitott Herceghalom</title>
+<meta name="description" content="Herceghalom Magyar Falu Program-os pályázatai 2019-től: mire pályázott az önkormányzat, mennyit nyert, és mi a legutóbbi, 2026. decemberi döntés.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="../kepek/favicon-64.png">
+<link rel="apple-touch-icon" href="../kepek/apple-touch-icon.png">
+<link rel="stylesheet" href="../kozos.css">
+<style>
+  .sec{margin:30px 0 10px}
+  .sec>h2{font-size:1.3rem;margin:0 0 8px}
+  .hl{background:var(--accent-soft);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:var(--radius);padding:14px 16px;margin:18px 0}
+  .hl .amt{font-family:"Literata",Georgia,serif;font-size:1.8rem;font-weight:700;font-variant-numeric:tabular-nums;margin:2px 0 4px}
+  .hl p{margin:0 0 6px}.hl p:last-child{margin:0}
+  .years{display:grid;gap:6px;margin:8px 0}
+  .yr{display:grid;grid-template-columns:48px 1fr auto;gap:10px;align-items:center;font-size:.9rem}
+  .yr .t{background:var(--paper);border-radius:4px;height:16px;overflow:hidden;display:flex}
+  .yr .t i{display:block;height:100%}
+  .yr .t i.w{background:var(--accent)} .yr .t i.l{background:#d9cfc0}
+  .yr b{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .legend{display:flex;gap:14px;font-size:.82rem;color:var(--muted);margin-top:4px;flex-wrap:wrap}
+  .legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+  .legend .w::before{background:var(--accent)} .legend .l::before{background:#d9cfc0}
+  .tbl td.n,.tbl th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .tbl td small{display:block;color:var(--muted);font-size:.8rem}
+  .tbl .st{display:inline-block;white-space:normal;line-height:1.25}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 10px;align-items:center}
+  .btn2{display:inline-block;font:inherit;font-size:.9rem;font-weight:600;padding:8px 14px;border-radius:var(--radius);border:1.5px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer;text-decoration:none}
+  .muted{color:var(--muted);font-size:.9rem}
+  @media (max-width:720px){.hide-s{display:none}}
+</style>
+</head>
+<body>
+<div class="notice" role="note"><div class="wrap"><strong>Nem hivatalos oldal.</strong> Ez nem Herceghalom Község Önkormányzatának honlapja. A hivatalos honlap: <a href="https://www.herceghalom.hu/">herceghalom.hu</a>. Üzemelteti és szerkeszti: Herceghalmi Gesztenyés Tisza Sziget.</div></div>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../"><img src="../kepek/gesztenyes-tisza-sziget-logo-96.webp" width="44" height="44" alt=""><span><b>Nyitott Herceghalom</b><small>← vissza a főoldalra</small></span></a>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Magyar Falu Program: mire és mennyi támogatást kapott Herceghalom?</h1>
+    <p class="lede">A Magyar Falu Program az 5000 főnél kisebb települések fejlesztését támogató állami program. Herceghalom 2019 óta minden évben pályázik. Itt összegyűjtöttük, mire nyújtott be igényt az önkormányzat, mennyit nyert, és mi lett a legutóbbi döntés.</p>
+  </section>
+
+  <div class="hl" role="note">
+    <p><b>Legfrissebb döntés – 2026. december 7.</b></p>
+    <div class="amt">7 979 143 Ft</div>
+    <p>Herceghalom Község Önkormányzata a Magyar Falu Program <i>Önkormányzati tulajdonú ingatlanok fejlesztése, önkormányzati feladatellátáshoz kapcsolódó beszerzések</i> kiírásán (MFP/ÖTIFB/2026) az <b>„Óvodai, bölcsődei játszóudvar, közterületi játszóterek fejlesztése”</b> kategóriában nyert támogatást. Az önkormányzat ezt a pályázatot a 13/2026. határozattal hagyta jóvá, 8 millió forintos felső összeggel.</p>
+    <p class="muted">Forrás: <a href="https://kormany.hu/dokumentumtar/magyar-falu-program-dontesi-lista-2">Magyar Falu Program – Döntési lista</a> (Vidék- és Településfejlesztési Minisztérium, 2026. december 7.). Hogy melyik játszóudvar vagy játszótér újul meg, a döntési listából nem derül ki; a Fejlesztéskövetőben követjük.</p>
+  </div>
+
+  <div class="stats" id="stats"></div>
+
+  <section class="sec" id="evek">
+    <h2>Évről évre</h2>
+    <p class="muted">Az igényelt összeg (szürke) és ebből a megítélt támogatás (zöld) évenként, az igénylés éve szerint.</p>
+    <div class="years" id="years"></div>
+    <div class="legend"><span class="w">megítélt támogatás</span><span class="l">nem nyert vagy még nincs döntés</span></div>
+  </section>
+
+  <section class="sec" id="lista">
+    <h2>Az összes Magyar Falu Program-os pályázat</h2>
+    <div class="panel" role="search">
+      <div class="q"><label for="q">Keresés</label><input id="q" type="search" placeholder="pl. játszótér, járda, temető" autocomplete="off"></div>
+      <div><label for="fy">Év</label><select id="fy"><option value="">Mind</option></select></div>
+      <div><label for="fs">Eredmény</label><select id="fs"><option value="">Mind</option><option value="w">Nyert</option><option value="l">Nem nyert</option><option value="p">Benyújtva, döntés nélkül</option></select></div>
+    </div>
+    <div class="actions"><span class="count" id="count" style="margin:0"></span><button class="btn2" id="csv" type="button">Letöltés (CSV)</button></div>
+    <div class="tblwrap" style="max-height:none"><table class="tbl"><thead><tr><th>Igénylés</th><th>Alprogram</th><th class="n">Igényelt</th><th class="n">Megítélt</th><th>Állapot</th></tr></thead><tbody id="rows"><tr><td colspan="5" class="empty">Betöltés…</td></tr></tbody></table></div>
+    <p class="muted">A „Benyújtott” állapot a Kincstár nyilvántartásában azt jelenti, hogy az igényhez nincs rögzített döntés: ez lehet még elbírálás alatt álló, de lehet régebbi, el nem bírált vagy forráshiány miatt nem támogatott igény is. A „Lezárt, nem teljesült” a nem nyert pályázat.</p>
+  </section>
+
+  <div class="box">
+    <p><b>Honnan vannak az adatok?</b> A legfrissebb döntés a kormány honlapján közzétett <a href="https://kormany.hu/dokumentumtar/magyar-falu-program-dontesi-lista-2">döntési listából</a>. A korábbi évek pályázatai a Magyar Államkincstár Közpénzügyi Portáljának <i>Költségvetési támogatások adatai</i> riportjából (Herceghalom Község Önkormányzata törzsszáma szerint), amelyet hetente automatikusan letöltünk – ezért ez a lista magától frissül, ha a Kincstár új döntést rögzít. Az önkormányzat összes állami támogatása (nem csak a Magyar Falu Program) az <a href="../allamkincstar/#tamogatasok">Államkincstári adatok</a> oldalon látható.</p>
+    <p>Hibát vagy hiányt itt jelezhetsz: <a href="mailto:gesztenyestisza@proton.me">gesztenyestisza@proton.me</a>.</p>
+  </div>
+  <footer>Források: Vidék- és Településfejlesztési Minisztérium, Magyar Falu Program döntési lista (2026. 12. 07.); Magyar Államkincstár, <a href="https://kpp.tcs.allamkincstar.gov.hu/">Közpénzügyi Portál</a>.</footer>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var $=function(id){return document.getElementById(id);};
+  function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];});}
+  function norm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");}
+  var HM=["jan.","febr.","márc.","ápr.","máj.","jún.","júl.","aug.","szept.","okt.","nov.","dec."];
+  function hd(s){var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s||"");return m?m[1]+". "+HM[+m[2]-1]+" "+(+m[3])+".":(s||"");}
+  function huf(n){return n==null?"–":Math.round(n).toLocaleString("hu-HU")+" Ft";}
+  function mft(n){if(!n)return "0 Ft";return Math.abs(n)>=1e9?(n/1e9).toLocaleString("hu-HU",{maximumFractionDigits:2})+" Mrd Ft":(n/1e6).toLocaleString("hu-HU",{maximumFractionDigits:1})+" M Ft";}
+  // Alprogram neve a konstrukcióból: „Magyar Falu Program 2021. - "Kommunális eszközök beszerzése" - …” -> Kommunális eszközök beszerzése
+  function alprogram(r){var k=String(r.konstrukcio||"").replace(/\?/g,'"');var m=/["„”]([^"„”]+)["„”]/.exec(k);if(m)return m[1].trim();
+    return k.replace(/^Magyar Falu Program\s*\d{4}\.?\s*[-–]?\s*/i,"").replace(/[-–]\s*(Miniszterelnökségtől|AM-től)[^-–]*$/i,"").trim()||r.cel;}
+  function kind(r){var s=r.statusz||"";if(/nem teljesült|Elutasít|Visszavon/i.test(s))return "l";if((r.megitelt_ft||0)>0||/Szerződött|teljesült/i.test(s))return "w";return "p";}
+  var L=[];
+  function filtered(){var q=norm($("q").value.trim()).split(/\s+/).filter(Boolean),fy=$("fy").value,fs=$("fs").value;
+    return L.filter(function(r){if(fy&&r.ev!==fy)return false;if(fs&&r.k!==fs)return false;return q.every(function(t){return r.hay.indexOf(t)>=0;});});}
+  function render(){
+    var F=filtered(),w=0;F.forEach(function(r){w+=r.megitelt_ft||0;});
+    $("count").textContent=F.length+" pályázat · megítélve összesen "+huf(w);
+    $("rows").innerHTML=F.length?F.map(function(r){var cls=r.k==="w"?"ok":r.k==="l"?"bad":"wip";
+      return '<tr><td style="white-space:nowrap">'+hd(r.igenyles_datuma)+'</td><td>'+esc(r.alp)+'<small>'+esc(r.tamogato)+(r.dontes_datuma?' · döntés: '+hd(r.dontes_datuma):'')+'</small></td><td class="n">'+huf(r.igenyelt_ft)+'</td><td class="n">'+(r.megitelt_ft?'<b>'+huf(r.megitelt_ft)+'</b>':'–')+'</td><td><span class="st '+cls+'">'+esc(r.statusz||"–")+'</span></td></tr>';}).join(""):'<tr><td colspan="5" class="empty">Nincs találat.</td></tr>';
+  }
+  function csv(){var cols=[["igenyles_datuma","Igénylés dátuma"],["alp","Alprogram"],["konstrukcio","Konstrukció"],["tamogato","Támogató"],["dontes_datuma","Döntés dátuma"],["igenyelt_ft","Igényelt (Ft)"],["megitelt_ft","Megítélt (Ft)"],["statusz","Állapot"],["azonosito","Azonosító"]];
+    var lines=[cols.map(function(c){return c[1];}).join(";")].concat(filtered().map(function(r){return cols.map(function(c){var v=r[c[0]];v=v==null?"":String(v);return /[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}).join(";");}));
+    var a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+lines.join("\r\n")],{type:"text/csv;charset=utf-8"}));a.download="herceghalom-magyar-falu-program.csv";document.body.appendChild(a);a.click();a.remove();}
+
+  fetch("../adatok/kpp.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(K){
+    var T=[];Object.keys(K.tamogatasok||{}).forEach(function(p){(K.tamogatasok[p]||[]).forEach(function(r){if(/Magyar\s+Falu/i.test(r.konstrukcio||"")||/^MFP\b/.test(r.cel||""))T.push(r);});});
+    T.forEach(function(r){r.alp=alprogram(r);r.k=kind(r);r.ev=(r.igenyles_datuma||"").slice(0,4);r.hay=norm([r.alp,r.cel,r.konstrukcio,r.tamogato,r.statusz].join(" "));});
+    T.sort(function(a,b){return (b.igenyles_datuma||"").localeCompare(a.igenyles_datuma||"");});L=T;
+    var won=T.filter(function(r){return r.k==="w";}),sum=0;won.forEach(function(r){sum+=r.megitelt_ft||0;});
+    var decided=T.filter(function(r){return r.k!=="p";}).length;
+    $("stats").innerHTML='<div class="stat"><b>'+mft(sum)+'</b><span>megítélt támogatás 2019 óta</span></div>'+
+      '<div class="stat"><b>'+T.length+'</b><span>benyújtott pályázat</span></div>'+
+      '<div class="stat"><b>'+won.length+'</b><span>nyertes pályázat</span></div>'+
+      '<div class="stat"><b>'+(decided?Math.round(won.length/decided*100):0)+'%</b><span>sikerarány az elbírált pályázatoknál</span></div>';
+    var Y={};T.forEach(function(r){var y=Y[r.ev]||(Y[r.ev]={i:0,w:0,n:0,nw:0});y.i+=r.igenyelt_ft||0;y.w+=r.megitelt_ft||0;y.n++;if(r.k==="w")y.nw++;});
+    var ys=Object.keys(Y).sort(),max=0;ys.forEach(function(y){max=Math.max(max,Y[y].i,Y[y].w);});
+    $("years").innerHTML=ys.map(function(y){var o=Y[y];var wp=max?o.w/max*100:0,lp=max?Math.max(0,o.i-o.w)/max*100:0;
+      return '<div class="yr"><span>'+y+'</span><span class="t" title="igényelt: '+huf(o.i)+', megítélt: '+huf(o.w)+'"><i class="w" style="width:'+wp+'%"></i><i class="l" style="width:'+lp+'%"></i></span><b>'+mft(o.w)+' <span class="muted">/ '+o.nw+' a '+o.n+'-ből</span></b></div>';}).join("");
+    ys.slice().reverse().forEach(function(y){$("fy").insertAdjacentHTML("beforeend","<option>"+y+"</option>");});
+    ["q","fy","fs"].forEach(function(id){$(id).addEventListener(id==="q"?"input":"change",render);});$("csv").addEventListener("click",csv);
+    render();
+  }).catch(function(){$("rows").innerHTML='<tr><td colspan="5" class="empty">Az adatok nem töltődtek be.</td></tr>';});
+})();
+</script>
+</body>
+</html>

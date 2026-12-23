@@ -1,5 +1,5 @@
 {
-  "frissitve": "2026-12-22",
+  "frissitve": "2026-12-23",
   "megjegyzes": "Fejlesztéskövető: az önkormányzat beruházásai és felújításai. Költség: bruttó forint, ha a forrás bruttóként adja meg; különben a 'koltseg_megjegyzes' mondja meg. Állapot: tervezes, palyazat, dontes, szerzodes, kivitelezes, kesz, elakadt. A 'lat'/'lng' üres, ha a pontos helyet még nem rögzítettük. Útmutató: SZERKESZTOKNEK.md. A koordináták az OpenStreetMap kereséséből származnak; 'kozelito': true, ha a pont csak az utcát vagy a telket jelöli.",
   "allapotok": {
     "tervezes": "Tervezés, előkészítés",
@@ -387,17 +387,17 @@
       "helyszin": "",
       "lat": null,
       "lng": null,
-      "allapot": "palyazat",
-      "koltseg": 8000000,
-      "koltseg_megjegyzes": "A megpályázott támogatás (maximális összeg).",
-      "forras": "Pályázat (Magyar Falu Program, MFP/ÖTIFB/2026/OBJKJF)",
+      "allapot": "dontes",
+      "koltseg": 7979143,
+      "koltseg_megjegyzes": "Megítélt támogatás (a megpályázott felső összeg 8 M Ft volt).",
+      "forras": "Pályázat (Magyar Falu Program, MFP/ÖTIFB/2026, 05. kategória)",
       "hatarozatok": [
         "13/2026"
       ],
       "szerzodesek": [],
       "hatarido": "",
-      "leiras": "A pályázat eredményéről nincs nyilvános adat a feldolgozott dokumentumokban.",
-      "utolso_adat": "2026-02-03"
+      "leiras": "A Magyar Falu Program 2026. december 7-i döntési listája szerint Herceghalom 7 979 143 Ft támogatást nyert az „Óvodai, bölcsődei játszóudvar, közterületi játszóterek fejlesztése” kategóriában; a Kincstár nyilvántartásában az igény „Szerződött” állapotú. Hogy melyik udvar vagy játszótér újul meg, még nem nyilvános. Korábban 2021-ben (4,99 M Ft) és 2022-ben (6,0 M Ft) is nyert az önkormányzat ebben az alprogramban. Részletek: Magyar Falu Program oldal.",
+      "utolso_adat": "2026-12-07"
     },
     {
       "id": "boroka-teraszok",
