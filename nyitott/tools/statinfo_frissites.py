@@ -109,6 +109,7 @@ def main():
     first = next((expand_button(tr) for tr, _, n in leaf_rows(doc, "radio") if expand_button(tr)), None)
     if first is not None:
         doc = submit(doc, first)
+    print("radio sorok:", [n for _, _, n in leaf_rows(doc, "radio")][:12])
     for nev in TERULET_UT:
         row = next((tr for tr, _, n in leaf_rows(doc, "radio") if n == nev), None)
         if row is None:
@@ -123,8 +124,12 @@ def main():
         if inp.has_attr("checked"):
             del inp["checked"]
     row[1]["checked"] = "checked"
+    print("Herceghalom rádió:", row[1].get("name"), row[1].get("value"), "sorok:", len(leaf_rows(doc, "radio")))
     ok = next(x for x in doc.find_all("input") if x.get("name", "").endswith("membernav.ok"))
+    print("OK gomb:", ok.get("name"), "űrlap:", serialize(ok.find_parent("form"))[:8])
     doc = submit(doc, ok)
+    m = re.search(r"Terület:\s*([^\n]{0,40})", doc.get_text("\n"))
+    print("Terület a megjelenítésben:", m.group(1) if m else None, "|", " ".join(doc.get_text(" ").split())[:300])
 
     # Mutatók kibontása és a levélelemek kijelölése
     doc = submit(doc, button_by_value(doc, "Elemek kiválasztása"))
