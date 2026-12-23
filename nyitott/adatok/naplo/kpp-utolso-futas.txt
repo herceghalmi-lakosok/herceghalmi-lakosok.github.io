@@ -1,22 +1,36 @@
-09:07:22 Portál elérhető; utolsó frissítés: 2026. 11. 06
-09:07:56 Intézmények: HERCEGHALOM KÖZSÉG ÖNKORMÁNYZATA, HERCEGHALMI CSICSERGŐ ÓVODA, HERCEGHALOMI POLGÁRMESTERI HIVATAL, HERCEGHALOMI SÁNDOR MÓRIC KÖZSÉGI KÖNYVTÁR, EGYHÁZI ÉS KÖZÖSSÉGI HÁZ
-09:08:08   támogatás HERCEGHALOM KÖZSÉG ÖNKORMÁNYZATA: 59
-09:08:19   támogatás HERCEGHALMI CSICSERGŐ ÓVODA: 2
-09:08:30   támogatás HERCEGHALOMI POLGÁRMESTERI HIVATAL: 2
-09:08:40   támogatás HERCEGHALOMI SÁNDOR MÓRIC KÖZSÉGI KÖNYVTÁR, EGYHÁZI ÉS KÖZÖSSÉGI HÁZ: 10
-09:08:41 Beszámolók: 2025
-09:13:42   hiba (1. próbálkozás): A riport nem nyílt meg: Fl8mLAN.SgwAhcIBAABHl8P.AFBWlurt
-09:18:44   hiba (2. próbálkozás): A riport nem nyílt meg: Fl8mLAN.SgwAhcIBAABHl8P.AFBWlurt
-09:18:44 Beszámolók: 2024
-09:23:45   hiba (1. próbálkozás): A riport nem nyílt meg: Fl8mLAN.SgwAhcIBAABHl8P.AFBWlurt
-09:28:47   hiba (2. próbálkozás): A riport nem nyílt meg: Fl8mLAN.SgwAhcIBAABHl8P.AFBWlurt
-09:28:47 Beszámolók: 2023
-09:33:49   hiba (1. próbálkozás): A riport nem nyílt meg: Fl8mLAN.SgwAhcIBAABHl8P.AFBWlurt
-09:38:50   hiba (2. próbálkozás): A riport nem nyílt meg: Fl8mLAN.SgwAhcIBAABHl8P.AFBWlurt
-09:38:50 Beszámolók: 2022
-09:43:52   hiba (1. próbálkozás): A riport nem nyílt meg: Fl8mLAN.SgwAhcIBAABHl8P.AFBWlurt
-09:48:53   hiba (2. próbálkozás): A riport nem nyílt meg: Fl8mLAN.SgwAhcIBAABHl8P.AFBWlurt
-09:48:53 Beszámolók: 2021
-09:53:55   hiba (1. próbálkozás): A riport nem nyílt meg: Fl8mLAN.SgwAhcIBAABHl8P.AFBWlurt
-09:58:56   hiba (2. próbálkozás): A riport nem nyílt meg: Fl8mLAN.SgwAhcIBAABHl8P.AFBWlurt
-09:58:56 Kész. Sikertelen évek: 2025, 2024, 2023, 2022, 2021
+10:02:25 Portál elérhető; utolsó frissítés: 2026. 11. 06
+10:03:05 Intézmények: HERCEGHALOM KÖZSÉG ÖNKORMÁNYZATA, HERCEGHALMI CSICSERGŐ ÓVODA, HERCEGHALOMI POLGÁRMESTERI HIVATAL, HERCEGHALOMI SÁNDOR MÓRIC KÖZSÉGI KÖNYVTÁR, EGYHÁZI ÉS KÖZÖSSÉGI HÁZ
+10:03:17   támogatás HERCEGHALOM KÖZSÉG ÖNKORMÁNYZATA: 59
+10:03:28   támogatás HERCEGHALMI CSICSERGŐ ÓVODA: 2
+10:03:39   támogatás HERCEGHALOMI POLGÁRMESTERI HIVATAL: 2
+10:03:50   támogatás HERCEGHALOMI SÁNDOR MÓRIC KÖZSÉGI KÖNYVTÁR, EGYHÁZI ÉS KÖZÖSSÉGI HÁZ: 10
+10:03:54 Beszámolók: 2025
+10:05:26   2025 HERCEGHALOM KÖZSÉG ÖNKORMÁNYZATA: 10 űrlap
+10:05:28   2025 HERCEGHALMI CSICSERGŐ ÓVODA: 10 űrlap
+10:05:30   2025 HERCEGHALOMI POLGÁRMESTERI HIVATAL: 10 űrlap
+10:05:33   2025 HERCEGHALOMI SÁNDOR MÓRIC KÖZSÉGI KÖNYVTÁR, EGYHÁZI ÉS KÖZÖSSÉGI HÁZ: 10 űrlap
+10:05:33 Beszámolók: 2024
+10:21:13   hiba (1. próbálkozás): A 2024. év adatai nem töltődtek be
+10:22:50   2024 HERCEGHALOM KÖZSÉG ÖNKORMÁNYZATA: 10 űrlap
+10:22:53   2024 HERCEGHALMI CSICSERGŐ ÓVODA: 10 űrlap
+10:22:55   2024 HERCEGHALOMI POLGÁRMESTERI HIVATAL: 10 űrlap
+10:22:57   2024 HERCEGHALOMI SÁNDOR MÓRIC KÖZSÉGI KÖNYVTÁR, EGYHÁZI ÉS KÖZÖSSÉGI HÁZ: 10 űrlap
+10:22:57 Beszámolók: 2023
+10:24:52   hiba (1. próbálkozás): Page.evaluate: Error: 502 /biprws/raylight/v1/documents/64706/reports/460 BO backend unavailable
+    at eval (eval at evaluate (:234:30), <anonymous>:5:34)
+    at async <anonymous>:260:30
+10:27:09   hiba (2. próbálkozás): Page.evaluate: Error: 502 /biprws/raylight/v1/documents/64706/reports/460 BO backend unavailable
+    at eval (eval at evaluate (:234:30), <anonymous>:5:34)
+    at async <anonymous>:260:30
+10:27:09 Beszámolók: 2022
+10:29:05   2022 HERCEGHALOM KÖZSÉG ÖNKORMÁNYZATA: 10 űrlap
+10:29:07   2022 HERCEGHALMI CSICSERGŐ ÓVODA: 10 űrlap
+10:29:10   2022 HERCEGHALOMI POLGÁRMESTERI HIVATAL: 10 űrlap
+10:29:13   2022 HERCEGHALOMI SÁNDOR MÓRIC KÖZSÉGI KÖNYVTÁR, EGYHÁZI ÉS KÖZÖSSÉGI HÁZ: 10 űrlap
+10:29:13 Beszámolók: 2021
+10:44:49   hiba (1. próbálkozás): A 2021. év adatai nem töltődtek be
+10:46:05   2021 HERCEGHALOM KÖZSÉG ÖNKORMÁNYZATA: 10 űrlap
+10:46:07   2021 HERCEGHALMI CSICSERGŐ ÓVODA: 10 űrlap
+10:46:10   2021 HERCEGHALOMI POLGÁRMESTERI HIVATAL: 10 űrlap
+10:46:12   2021 HERCEGHALOMI SÁNDOR MÓRIC KÖZSÉGI KÖNYVTÁR, EGYHÁZI ÉS KÖZÖSSÉGI HÁZ: 10 űrlap
+10:46:12 Kész. Sikertelen évek: 2023
