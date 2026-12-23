@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adattérkép: Herceghalom a vármegyei elemzésekben és a KSH adataiban – Nyitott Herceghalom</title>
+<meta name="description" content="Mit ír Herceghalomról Pest vármegye Esélyteremtő Paktuma és Szolgáltatási Út Térképe, és mit mutatnak ugyanezekről a KSH legfrissebb idősorai? Interaktív adattérkép a Budakeszi járás településeiről.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="../kepek/favicon-64.png">
+<link rel="apple-touch-icon" href="../kepek/apple-touch-icon.png">
+<link rel="stylesheet" href="../kozos.css">
+<style>
+  .sec{margin:30px 0 10px}
+  .sec>h2{font-size:1.3rem;margin:0 0 8px}
+  .muted{color:var(--muted);font-size:.9rem}
+  .src{color:var(--muted);font-size:.85rem;margin:6px 0 0}
+  .tbl td.n,.tbl th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .tbl td small{display:block;color:var(--muted);font-size:.82rem}
+  .tag{display:inline-block;font-size:.75rem;font-weight:700;padding:1px 7px;border-radius:99px;white-space:nowrap}
+  .tag.egyezik{background:var(--good-soft);color:var(--good)}
+  .tag.elter{background:var(--warn-soft);color:var(--warn)}
+  .tag.nincs{background:var(--paper);color:var(--muted);border:1px solid var(--line)}
+  .ctrl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:8px 0 10px}
+  .ctrl label{font-size:.9rem;font-weight:600}
+  .ctrl select{font:inherit;font-size:.9rem;padding:6px 8px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);color:var(--ink);max-width:100%}
+  .ctrl input[type=range]{width:180px;accent-color:var(--accent)}
+  .mapgrid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:14px;align-items:start}
+  .mapbox{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:8px;position:relative}
+  #map{width:100%;height:auto;display:block}
+  #map path{stroke:var(--surface);stroke-width:1.2;cursor:pointer;transition:opacity .15s}
+  #map path:hover{opacity:.8}
+  #map path.hh{stroke:#d1495b;stroke-width:3}
+  #map text{font-size:11px;fill:var(--ink);pointer-events:none;paint-order:stroke;stroke:var(--surface);stroke-width:3px}
+  #map text.hh{font-weight:700}
+  .legend{display:flex;align-items:center;gap:6px;font-size:.78rem;color:var(--muted);margin:6px 4px 0;flex-wrap:wrap}
+  .legend i{display:inline-block;width:22px;height:10px;border-radius:2px}
+  .rank{font-size:.9rem}
+  .rank ol{margin:4px 0 0 20px;padding:0}
+  .rank li{margin:0 0 2px}
+  .rank li.hh{font-weight:700;color:#b23a48}
+  .chartbox{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:10px;margin-top:14px}
+  #chart{width:100%;height:auto;display:block}
+  #chart .ax{stroke:var(--line)} #chart text{font-size:11px;fill:var(--muted)}
+  .lg{display:flex;gap:14px;flex-wrap:wrap;font-size:.82rem;margin:4px 0 0}
+  .lg span::before{content:"";display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:5px;vertical-align:middle;background:var(--c)}
+  .spark{width:90px;height:22px;vertical-align:middle}
+  @media (max-width:820px){.mapgrid{grid-template-columns:1fr}.hide-s{display:none}}
+</style>
+</head>
+<body>
+<div class="notice" role="note"><div class="wrap"><strong>Nem hivatalos oldal.</strong> Ez nem Herceghalom Község Önkormányzatának honlapja. A hivatalos honlap: <a href="https://www.herceghalom.hu/">herceghalom.hu</a>. Üzemelteti és szerkeszti: Herceghalmi Gesztenyés Tisza Sziget.</div></div>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../"><img src="../kepek/gesztenyes-tisza-sziget-logo-96.webp" width="44" height="44" alt=""><span><b>Nyitott Herceghalom</b><small>← vissza a főoldalra</small></span></a>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Adattérkép: Herceghalom a vármegyei elemzésekben és a KSH adataiban</h1>
+    <p class="lede">Pest vármegye 2024-ben két elemzést készített a szolgáltatások hiányairól: a <b>Vármegyei Esélyteremtő Paktumot (VEP)</b> és a <b>Szolgáltatási Út Térképet (SZÚT)</b>. Kigyűjtöttük, milyen adatokat közölnek Herceghalomról, és összevetettük őket a KSH legfrissebb, több évre visszamenő adataival. Lent egy interaktív térképen a Budakeszi járás településeit is összehasonlíthatod.</p>
+  </section>
+
+  <div class="stats" id="kpi"></div>
+
+  <section class="sec" id="osszevetes">
+    <h2>Mit írnak a vármegyei dokumentumok, és mit mutat a KSH?</h2>
+    <p class="muted">A VEP és a SZÚT adatai többnyire 2022-esek. A KSH-oszlopban a legfrissebb elérhető érték áll, az idősor a sor végén látható. „Egyezik”: a két forrás ugyanazt mutatja. „Eltér”: más módszerrel készült vagy azóta változott. „Nincs KSH-idősor”: ehhez nincs települési KSH-adat.</p>
+    <div class="tblwrap"><table class="tbl" id="cmp">
+      <thead><tr><th>Téma</th><th>VEP / SZÚT (2024)</th><th>KSH – legfrissebb</th><th class="hide-s">Idősor</th><th>Összevetés</th></tr></thead>
+      <tbody><tr><td colspan="5" class="muted">Betöltés…</td></tr></tbody>
+    </table></div>
+    <p class="src">Források: <a href="https://pestmegye.hu/storage/blocks/documents/VEP%20Pest%20v%C3%A1rmegye_20240930_v%C3%A9gleges.pdf">Pest Vármegyei Esélyteremtő Paktum (2024. szeptember 30.)</a>; <a href="https://pestmegye.hu/storage/blocks/documents/SZuT_atdolgozott_20240930_v%C3%A9gleges.pdf">Pest Vármegye Szolgáltatási Út Térképe (2024. szeptember 30.)</a>, 16., 17., 61., 99., 120., 154., 176., 244., 262. és 284. táblázat, 115. ábra; <a href="https://map.ksh.hu/timea/">KSH TIMEA</a>; <a href="https://www.ksh.hu/apps/hntr.telepules?p_lang=HU&amp;p_id=33552">KSH Helységnévtár</a>.</p>
+  </section>
+
+  <section class="sec" id="terkep">
+    <h2>Interaktív adattérkép – Budakeszi járás</h2>
+    <p>Válassz mutatót és évet. A színek a járás 12 településének értékeit mutatják, Herceghalom pirossal van keretezve. Egy településre kattintva az idősora is megjelenik a grafikonon.</p>
+    <div class="ctrl">
+      <label for="mut">Mutató</label><select id="mut"></select>
+      <label for="ev">Év: <b id="evtxt"></b></label><input type="range" id="ev" min="0" max="0" step="1">
+    </div>
+    <div class="mapgrid">
+      <div class="mapbox"><svg id="map" viewBox="0 0 600 420" role="img" aria-label="A Budakeszi járás településeinek térképe a kiválasztott mutató szerint"></svg><div class="legend" id="leg"></div></div>
+      <div class="rank" id="rank"></div>
+    </div>
+    <div class="chartbox">
+      <b id="ctitle"></b>
+      <svg id="chart" viewBox="0 0 640 230" role="img" aria-label="Idősor"></svg>
+      <div class="lg" id="clg"></div>
+    </div>
+    <p class="src">Forrás: <a href="https://map.ksh.hu/timea/">KSH TIMEA – Területi Idősoros Megjelenítő Alkalmazás</a>. A településhatárok is innen valók. Az adatokat hetente automatikusan frissítjük: <a href="../adatok/ksh-timea.json">nyers adatok (JSON)</a>. Az évszám a KSH vonatkozási ideje.</p>
+  </section>
+
+  <section class="sec" id="minden">
+    <h2>Minden mutató egy táblázatban</h2>
+    <div class="tblwrap"><table class="tbl" id="all"><thead><tr><th>Mutató</th><th class="n">Herceghalom</th><th class="n hide-s">Budakeszi járás</th><th class="n hide-s">Pest vármegye</th><th class="hide-s">Herceghalom idősora</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <div class="box">
+    <p><b>Az adatokról:</b> a VEP és a SZÚT a KSH, a Szociális és Gyermekvédelmi Főigazgatóság és egy önkormányzati kérdőív adataiból dolgozik. A KSH TIMEA a KSH hivatalos települési idősorait közli. Egy-egy kis településen néhány eset is nagy kilengést okozhat, ezért érdemes az idősort nézni, nem egyetlen évet. A KSH-adatok a forrás megjelölésével szabadon átvehetők.</p>
+    <p>Utolsó frissítés: <span id="upd">2026. december 23.</span> Ha hibát találsz, írj: <a href="mailto:gesztenyestisza@proton.me">gesztenyestisza@proton.me</a>.</p>
+  </div>
+  <footer>Nyitott Herceghalom · nem hivatalos lakossági tájékoztató oldal</footer>
+</main>
+<script>
+(function(){
+  var HH='Herceghalom';
+  var PAL=['#eef5f0','#c7e2d1','#94c7a9','#5ea67f','#2f7d57','#165a3c'];
+  var nf=function(v,d){if(v==null||isNaN(v))return '–';var a=Math.abs(v);d=d!=null?d:(a>=1000?0:a>=100?0:a>=10?1:2);return v.toLocaleString('hu-HU',{minimumFractionDigits:0,maximumFractionDigits:d}).replace(/\u00a0/g,' ')};
+  var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+  function last(o){if(!o)return [null,null];var y=Object.keys(o).filter(function(k){return o[k]!=null}).sort();return y.length?[y[y.length-1],o[y[y.length-1]]]:[null,null]}
+  function spark(o,w,h){w=w||90;h=h||22;if(!o)return '';var ys=Object.keys(o).sort().filter(function(k){return o[k]!=null});if(ys.length<2)return '';var v=ys.map(function(k){return o[k]}),mn=Math.min.apply(0,v),mx=Math.max.apply(0,v);if(mx==mn)mx=mn+1;var all=Object.keys(o).sort(),x0=+all[0],x1=+all[all.length-1]||x0+1;var p=ys.map(function(k){return ((+k-x0)/(x1-x0||1)*(w-4)+2).toFixed(1)+','+(h-2-(o[k]-mn)/(mx-mn)*(h-4)).toFixed(1)}).join(' ');return '<svg class="spark" viewBox="0 0 '+w+' '+h+'" aria-hidden="true"><polyline points="'+p+'" fill="none" stroke="#2f6b4f" stroke-width="1.6"/></svg>'}
+
+  // A VEP/SZÚT állításai és a hozzájuk tartozó KSH-mutató
+  var CMP=[
+    {t:'Lakásállomány növekedése',d:'A lakások száma 2001 és 2022 között több mint kétszeresére nőtt; Herceghalom a vármegye leggyorsabban bővülő települései között van (SZÚT, 115. ábra).',k:'hnt_lak',st:'egyezik',x:'KSH Helységnévtár: 2001: 435 → 2022: 976 lakás (2,2-szeres); 2026. jan. 1.: 999.'},
+    {t:'Közüzemi ivóvízbekötés',d:'Herceghalom azon települések között van, ahol az ivóvízhálózatba kötött lakások aránya 70–80% között maradt (VEP és SZÚT).',k:'TYWH002',st:'egyezik',x:'A 2022-es népszámlálásban viszont mind a 938 lakott lakás vízvezetékes (SZÚT, 244. táblázat). A különbség valószínűleg módszertani: a KSH bekötési aránya a teljes lakásállományra vetít, a népszámlálás a lakott lakásokra, és a saját kutat is vezetékes vízként számolja.'},
+    {t:'Szennyvízelvezetés',d:'938 lakott lakásból 938-ban van szennyvízelvezetés (népszámlálás, 2022; SZÚT, 244. táblázat).',k:'TYWH003',st:'elter',x:'A közüzemi csatornára kötött lakások aránya a KSH szerint jóval alacsonyabb. A népszámlálás az egyedi szennyvízelvezetést (pl. zárt tároló) is beszámítja.'},
+    {t:'Háziorvosi betegforgalom',d:'1 háziorvosi praxis, 12 257 eset 2022-ben (SZÚT, 17. táblázat). Ez magasabb a járási praxisátlagnál (11 495).',k:'TYWJ001',st:'egyezik',x:'A KSH idősora 2022-re ugyanezt a számot adja. Azóta tovább nőtt.'},
+    {t:'Házi gyermekorvos',d:'Herceghalomban nincs házi gyermekorvosi szolgálat (SZÚT, 16–17. táblázat).',k:'TYWJ002',st:'egyezik',x:'A KSH sem közöl helyi gyermekorvosi betegforgalmat.'},
+    {t:'Bölcsőde',d:'19 beírt gyermek, 21 férőhely 2022-ben (SZÚT, 99. táblázat), azaz 90% körüli kihasználtság.',k:'TYWJ101',st:'egyezik',x:'KSH: 2022-ben 90,5 gyermek 100 férőhelyre. 2024-től nincs közölt adat.'},
+    {t:'Óvoda',d:'1 óvoda, 180 férőhely, 6 csoport, 154 beírt gyermek, 25,7 gyermek csoportonként 2022-ben (SZÚT, 154. táblázat). A járásban a legzsúfoltabb csoportok közé tartozik.',k:'TYWK001',st:'egyezik',x:'KSH 2022: 85,6 gyermek 100 férőhelyre (154/180). Az arány azóta 80 körülire csökkent.'},
+    {t:'Általános iskola',d:'13 osztály, 300 tanuló, 23,1 tanuló osztályonként; a tanulók 12,3%-a más településről jár be (SZÚT, 176. táblázat, 2022).',k:'TYWK101',st:'egyezik',x:'A KSH a tanuló/pedagógus arányt közli. Ez 2020–2024 között a járási átlag felett volt.'},
+    {t:'Könyvtárhasználat',d:'„Negatív példa”: a kedvező társadalmi összetétel és jövedelmi helyzet ellenére alacsony a települési könyvtár látogatottsága (VEP és SZÚT).',k:'TYWL006',st:'egyezik',x:'A KSH szerint 2019-ig (2014 kivételével) ezer lakosra 230–280 beiratkozott olvasó jutott, a járási átlag kétszerese. 2020-ban ez 10-re esett vissza, 2023-ban 56,5 volt, 2024-től nincs adat. A vármegyei megállapítás tehát a 2020 utáni állapotra igaz.'},
+    {t:'Jövedelmi helyzet',d:'„Kedvező társadalmi összetétel, jövedelmi helyzet és iskolázottság” (VEP és SZÚT).',k:'TYWQ002',st:'egyezik',x:'Az egy lakosra jutó SZJA-alap a járási átlag felett és a vármegyei átlag 1,4-szerese.'},
+    {t:'Gyermekvédelem',d:'Önkormányzati kérdőív, 2022: rendszeres gyermekvédelmi kedvezmény 0, hátrányos és halmozottan hátrányos helyzetű gyermek 0, veszélyeztetett kiskorú 6 (1%), védelembe vett 0 (SZÚT, 120. táblázat).',k:'TYWJ104',st:'egyezik',x:'KSH: védelembe vett kiskorú utoljára 2019-ben volt (1,5 ezrelék), azóta nincs közölt eset.'},
+    {t:'Szociális alapszolgáltatások',d:'A 61. táblázat (2022) értékei alapján: házi segítségnyújtás 12 fő, jelzőrendszeres házi segítségnyújtás 17 fő (az idősek 3, ill. 5%-a), szociális étkeztetés nincs. A SZÚT szerint Herceghalom azon járási települések egyike, ahol az idősek leginkább rászorulnak a házi segítségnyújtásra.',k:null,st:'nincs',x:'Erről nincs települési KSH-idősor. Forrás: Szociális és Gyermekvédelmi Főigazgatóság.'},
+    {t:'Utak és járdák',d:'15,5 km kiépített és 4,3 km kiépítetlen önkormányzati út (78% kiépített); 5,8 km járda, mind kiépített (SZÚT, 262. táblázat).',k:null,st:'nincs',x:'Erről nincs települési KSH-idősor.'},
+    {t:'Kulturális intézmények',d:'A 284. táblázat (2022) két intézményt jelez: egy települési könyvtárat és egy közművelődési intézményt.',k:null,st:'nincs',x:'A hivatalos honlap szerint ez a Sándor Móric Községi Könyvtár, Egyházi és Közösségi Ház.'}
+  ];
+  var HNT_LAK={2001:435,2011:859,2016:907,2022:976,2026:999};
+
+  fetch('../adatok/ksh-timea.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(D){
+    var M=D.mutatok,T=D.telepulesek,H=T[HH].e,J=D.jaras,P=D.megye;
+    if(D.frissitve){var d=new Date(D.frissitve);document.getElementById('upd').textContent=d.getFullYear()+'. '+['január','február','március','április','május','június','július','augusztus','szeptember','október','november','december'][d.getMonth()]+' '+d.getDate()+'.'}
+    // KPI
+    var k=function(c){return last(H[c])};
+    var q2=k('TYWQ002'),w=k('TYWH002'),o=k('TYWK001'),h=k('TYWJ001');
+    document.getElementById('kpi').innerHTML=
+      '<div class="stat"><b>'+nf(w[1],1)+'%</b><span>lakás bekötve a közüzemi ivóvízhálózatba ('+w[0]+')</span></div>'+
+      '<div class="stat"><b>'+nf(h[1])+'</b><span>eset jut az egy háziorvosra évente ('+h[0]+')</span></div>'+
+      '<div class="stat"><b>'+nf(o[1],1)+'</b><span>óvodás 100 férőhelyre ('+o[0]+')</span></div>'+
+      '<div class="stat"><b>'+nf(q2[1]/1000,2)+' M Ft</b><span>SZJA-alap egy lakosra ('+q2[0]+')</span></div>';
+    // Összevető táblázat
+    var tb=document.querySelector('#cmp tbody');tb.innerHTML='';
+    var LBL={egyezik:'egyezik',elter:'eltér',nincs:'nincs KSH-idősor'};
+    CMP.forEach(function(c){
+      var kv='',sp='';
+      if(c.k==='hnt_lak'){kv='<b>999</b> lakás<small>2026. jan. 1., KSH Helységnévtár</small>';sp=spark(HNT_LAK)}
+      else if(c.k&&H[c.k]){var l=last(H[c.k]);var u=M[c.k].u;kv=l[1]==null?'<b>nincs adat</b>':'<b>'+nf(l[1])+'</b> '+esc(u==='%'?'%':u)+'<small>'+esc(M[c.k].n)+', '+l[0]+'</small>';sp=spark(H[c.k])}
+      else kv='<span class="muted">–</span>';
+      var tr=document.createElement('tr');
+      tr.innerHTML='<td><b>'+esc(c.t)+'</b></td><td>'+esc(c.d)+'</td><td>'+kv+'<small>'+esc(c.x)+'</small></td><td class="hide-s">'+sp+'</td><td><span class="tag '+c.st+'">'+LBL[c.st]+'</span></td>';
+      tb.appendChild(tr)});
+
+    // Térkép
+    var codes=Object.keys(M).filter(function(c){return Object.keys(T).some(function(n){return T[n].e[c]&&Object.values(T[n].e[c]).some(function(v){return v!=null})})});
+    var cats={};codes.forEach(function(c){(cats[M[c].c]=cats[M[c].c]||[]).push(c)});
+    var sel=document.getElementById('mut');
+    Object.keys(cats).sort().forEach(function(cat){var g=document.createElement('optgroup');g.label=cat;cats[cat].sort(function(a,b){return M[a].n.localeCompare(M[b].n,'hu')}).forEach(function(c){var op=document.createElement('option');op.value=c;op.textContent=M[c].n+' ('+M[c].u+')';g.appendChild(op)});sel.appendChild(g)});
+    sel.value='TYWH002';
+    // vetítés
+    var all=[];Object.keys(T).forEach(function(n){(T[n].g||[]).forEach(function(r){r.forEach(function(p){all.push(p)})})});
+    var lx=all.map(function(p){return p[0]}),ly=all.map(function(p){return p[1]});
+    var x0=Math.min.apply(0,lx),x1=Math.max.apply(0,lx),y0=Math.min.apply(0,ly),y1=Math.max.apply(0,ly);
+    var kx=Math.cos((y0+y1)/2*Math.PI/180),W=600,Hh=420,pad=12;
+    var s=Math.min((W-2*pad)/((x1-x0)*kx),(Hh-2*pad)/(y1-y0));
+    var ox=(W-(x1-x0)*kx*s)/2,oy=(Hh-(y1-y0)*s)/2;
+    var pr=function(p){return [ox+(p[0]-x0)*kx*s,oy+(y1-p[1])*s]};
+    var svg=document.getElementById('map'),NS='http://www.w3.org/2000/svg',paths={},labels=[];
+    Object.keys(T).forEach(function(n){if(!T[n].g)return;var dstr='',cx=0,cy=0,cnt=0,area=0;
+      T[n].g.forEach(function(r){r.forEach(function(p,i){var q=pr(p);dstr+=(i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1);cx+=q[0];cy+=q[1];cnt++});dstr+='Z'});
+      var pa=document.createElementNS(NS,'path');pa.setAttribute('d',dstr);pa.setAttribute('fill-rule','evenodd');if(n===HH)pa.setAttribute('class','hh');
+      var tt=document.createElementNS(NS,'title');pa.appendChild(tt);pa.addEventListener('click',function(){focus=n;drawChart()});
+      paths[n]={p:pa,t:tt};labels.push([n,cx/cnt,cy/cnt]);svg.appendChild(pa)});
+    var hp=paths[HH]&&paths[HH].p;if(hp)svg.appendChild(hp);
+    labels.forEach(function(l){var t=document.createElementNS(NS,'text');t.setAttribute('x',l[1].toFixed(0));t.setAttribute('y',l[2].toFixed(0));t.setAttribute('text-anchor','middle');if(l[0]===HH)t.setAttribute('class','hh');t.textContent=l[0];svg.appendChild(t)});
+
+    var rng=document.getElementById('ev'),evtxt=document.getElementById('evtxt'),years=[],focus=HH;
+    function yearsOf(c){var ys={};Object.keys(T).forEach(function(n){Object.keys(T[n].e[c]||{}).forEach(function(y){if(T[n].e[c][y]!=null)ys[y]=1})});return Object.keys(ys).sort()}
+    function setMut(){var c=sel.value;years=yearsOf(c);rng.max=years.length-1;rng.value=years.length-1;draw();drawChart()}
+    function draw(){var c=sel.value,y=years[+rng.value];evtxt.textContent=y||'–';
+      var vals=Object.keys(T).map(function(n){return [n,(T[n].e[c]||{})[y]]});
+      var nums=vals.map(function(v){return v[1]}).filter(function(v){return v!=null}).sort(function(a,b){return a-b});
+      var br=[];for(var i=1;i<PAL.length;i++)br.push(nums.length?nums[Math.min(nums.length-1,Math.floor(i*nums.length/PAL.length))]:0);
+      var col=function(v){if(v==null)return 'url(#nodata)';var i=0;while(i<br.length&&v>=br[i])i++;return PAL[Math.min(i,PAL.length-1)]};
+      if(!svg.querySelector('#nodata')){var df=document.createElementNS(NS,'defs');df.innerHTML='<pattern id="nodata" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#e6e6e6"/><line x1="0" y1="0" x2="0" y2="6" stroke="#bbb" stroke-width="2"/></pattern>';svg.insertBefore(df,svg.firstChild)}
+      vals.forEach(function(v){var P_=paths[v[0]];if(!P_)return;P_.p.setAttribute('fill',col(v[1]));P_.t.textContent=v[0]+': '+(v[1]==null?'nincs adat':nf(v[1])+' '+M[c].u)});
+      var mn=nums[0],mx=nums[nums.length-1];
+      document.getElementById('leg').innerHTML=(nums.length?'<span>'+nf(mn)+'</span>'+PAL.map(function(p){return '<i style="background:'+p+'"></i>'}).join('')+'<span>'+nf(mx)+' '+esc(M[c].u)+'</span>':'')+'<span style="margin-left:10px"><i style="background:repeating-linear-gradient(45deg,#e6e6e6 0 3px,#bbb 3px 5px)"></i> nincs adat</span>';
+      var srt=vals.filter(function(v){return v[1]!=null}).sort(function(a,b){return b[1]-a[1]});
+      var rk=srt.findIndex(function(v){return v[0]===HH});
+      var jv=(J[c]||{})[y],pv=(P[c]||{})[y];
+      document.getElementById('rank').innerHTML='<b>'+esc(M[c].n)+', '+y+'</b><p class="muted" style="margin:4px 0">Herceghalom: <b>'+nf((T[HH].e[c]||{})[y])+' '+esc(M[c].u)+'</b>'+(rk>=0?' – '+(rk+1)+'. a '+srt.length+' település közül (csökkenő sorrendben)':' – nincs adat')+'. Járási érték: '+nf(jv)+', vármegyei: '+nf(pv)+'.</p><ol>'+srt.map(function(v){return '<li'+(v[0]===HH?' class="hh"':'')+'>'+esc(v[0])+': '+nf(v[1])+'</li>'}).join('')+'</ol>';
+    }
+    function drawChart(){var c=sel.value;var ser=[[HH,T[HH].e[c],'#d1495b'],['Budakeszi járás',J[c],'#2f6b4f'],['Pest vármegye',P[c],'#7a8a82']];
+      if(focus!==HH&&T[focus])ser.push([focus,T[focus].e[c],'#e0a100']);
+      var ys=years.length?years:yearsOf(c);var pts=[];ser.forEach(function(s){ys.forEach(function(y){var v=(s[1]||{})[y];if(v!=null)pts.push(v)})});
+      var W2=640,H2=230,L=56,R=12,Tp=10,B=26;var mn=Math.min.apply(0,pts.concat([0>Math.min.apply(0,pts)?Math.min.apply(0,pts):0])),mx=Math.max.apply(0,pts);if(!pts.length){mn=0;mx=1}if(mx==mn)mx=mn+1;
+      var X=function(i){return L+(ys.length<2?0:i/(ys.length-1))*(W2-L-R)},Y=function(v){return Tp+(1-(v-mn)/(mx-mn))*(H2-Tp-B)};
+      var g='';for(var t=0;t<=4;t++){var v=mn+(mx-mn)*t/4;g+='<line class="ax" x1="'+L+'" x2="'+(W2-R)+'" y1="'+Y(v).toFixed(1)+'" y2="'+Y(v).toFixed(1)+'"/><text x="'+(L-6)+'" y="'+(Y(v)+4).toFixed(1)+'" text-anchor="end">'+nf(v)+'</text>'}
+      var step=Math.ceil(ys.length/8);ys.forEach(function(y,i){if(i%step==0||i==ys.length-1)g+='<text x="'+X(i).toFixed(1)+'" y="'+(H2-8)+'" text-anchor="middle">'+y+'</text>'});
+      ser.forEach(function(s){var seg='',on=false;ys.forEach(function(y,i){var v=(s[1]||{})[y];if(v==null){on=false;return}seg+=(on?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1);on=true});
+        g+='<path d="'+seg+'" fill="none" stroke="'+s[2]+'" stroke-width="'+(s[0]===HH?2.6:1.8)+'" stroke-linejoin="round"/>';
+        ys.forEach(function(y,i){var v=(s[1]||{})[y];if(v!=null&&s[0]===HH)g+='<circle cx="'+X(i).toFixed(1)+'" cy="'+Y(v).toFixed(1)+'" r="2.6" fill="'+s[2]+'"><title>'+y+': '+nf(v)+'</title></circle>'})});
+      document.getElementById('chart').innerHTML=g;
+      document.getElementById('ctitle').textContent=M[c].n+' ('+M[c].u+')';
+      document.getElementById('clg').innerHTML=ser.map(function(s){return '<span style="--c:'+s[2]+'">'+esc(s[0])+'</span>'}).join('');
+    }
+    sel.addEventListener('change',function(){focus=HH;setMut()});rng.addEventListener('input',draw);
+    setMut();
+
+    // Minden mutató
+    var ab=document.querySelector('#all tbody');
+    Object.keys(cats).sort().forEach(function(cat){
+      var tr=document.createElement('tr');tr.innerHTML='<td colspan="5"><b>'+esc(cat)+'</b></td>';ab.appendChild(tr);
+      cats[cat].forEach(function(c){var l=last(H[c]),y=l[0];var jv=y?(J[c]||{})[y]:null,pv=y?(P[c]||{})[y]:null;
+        var tr=document.createElement('tr');tr.innerHTML='<td>'+esc(M[c].n)+'<small>'+esc(M[c].u)+(y?', '+y:'')+'</small></td><td class="n"><b>'+nf(l[1])+'</b></td><td class="n hide-s">'+nf(jv)+'</td><td class="n hide-s">'+nf(pv)+'</td><td class="hide-s">'+spark(H[c])+'</td>';ab.appendChild(tr)})});
+  }).catch(function(e){document.querySelector('#cmp tbody').innerHTML='<tr><td colspan="5" class="muted">Az adatok most nem tölthetők be.</td></tr>';console.error(e)});
+})();
+</script>
+</body>
+</html>
