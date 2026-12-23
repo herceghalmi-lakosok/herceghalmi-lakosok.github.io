@@ -118,8 +118,16 @@ def main():
     doc = soup(get(BASE + "QueryServlet?ha=" + HA, timeout=120))
     if "Mutatók, dimenziók" not in doc.get_text():
         raise SystemExit("Az adatkör nem nyílt meg.")
+    # Előbb a mutatók közül csak az első csoportot jelöljük ki, hogy a táblázat kicsi maradjon,
+    # különben a Statinfo a területválasztást a méretkorlát miatt nem fogadja el.
     doc = submit(doc, button_by_value(doc, "Mutatók"))
-    doc = submit(doc, [x for x in doc.find_all("input") if x.get("name") == "all.measure"][0])
+    cbs = [x for x in doc.find_all("input", attrs={"type": "checkbox"})]
+    for i, c in enumerate(cbs):
+        if i == 0:
+            c["checked"] = "checked"
+        elif c.has_attr("checked"):
+            del c["checked"]
+    doc = submit(doc, button_by_value(doc, "Mutatók"))
 
     # Terület kiválasztása (lap dimenzió: "Elem kiválasztása")
     doc = submit(doc, button_by_value(doc, "Elem kiválasztása"))
