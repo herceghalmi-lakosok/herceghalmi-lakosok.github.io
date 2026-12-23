@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Herceghalom számokban – Nyitott Herceghalom</title>
+<meta name="description" content="Herceghalom népessége, korösszetétele, lakásai, foglalkoztatottjai a KSH legfrissebb adatai szerint, és mit mondanak Herceghalomról Pest vármegye területfejlesztési dokumentumai.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="../kepek/favicon-64.png">
+<link rel="apple-touch-icon" href="../kepek/apple-touch-icon.png">
+<link rel="stylesheet" href="../kozos.css">
+<style>
+  .sec{margin:30px 0 10px}
+  .sec>h2{font-size:1.3rem;margin:0 0 8px}
+  .lead-box{background:var(--accent-soft);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:var(--radius);padding:14px 16px;margin:18px 0}
+  .lead-box p{margin:0 0 6px}.lead-box p:last-child{margin:0}
+  .src{color:var(--muted);font-size:.85rem;margin:6px 0 0}
+  .bars{display:flex;align-items:flex-end;gap:6px;height:190px;padding:8px 0 0;border-bottom:1px solid var(--line)}
+  .bars .b{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-width:0;height:100%}
+  .bars .b i{display:block;width:100%;background:var(--accent);border-radius:3px 3px 0 0}
+  .bars .b.cen i{background:#1f3f8f}
+  .bars .b span{font-size:.72rem;font-variant-numeric:tabular-nums;margin-bottom:3px;white-space:nowrap}
+  .yrs{display:flex;gap:6px}.yrs span{flex:1;text-align:center;font-size:.72rem;color:var(--muted);min-width:0}
+  .leg{font-size:.82rem;color:var(--muted);margin:6px 0 0}
+  .leg i{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--accent);margin:0 4px 0 0;vertical-align:middle}
+  .leg i.c{background:#1f3f8f;margin-left:12px}
+  .tbl td.n,.tbl th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .tbl tr.hl td{font-weight:600}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px}
+  .card h3{font-size:1.02rem;margin:0 0 6px}
+  .card p{margin:0 0 6px;font-size:.95rem}.card p:last-child{margin:0}
+  .muted{color:var(--muted);font-size:.9rem}
+  @media (max-width:720px){.bars .b span{display:none}.bars .b.lab span{display:block;font-size:.66rem}.hide-s{display:none}}
+</style>
+</head>
+<body>
+<div class="notice" role="note"><div class="wrap"><strong>Nem hivatalos oldal.</strong> Ez nem Herceghalom Község Önkormányzatának honlapja. A hivatalos honlap: <a href="https://www.herceghalom.hu/">herceghalom.hu</a>. Üzemelteti és szerkeszti: Herceghalmi Gesztenyés Tisza Sziget.</div></div>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../"><img src="../kepek/gesztenyes-tisza-sziget-logo-96.webp" width="44" height="44" alt=""><span><b>Nyitott Herceghalom</b><small>← vissza a főoldalra</small></span></a>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Herceghalom számokban</h1>
+    <p class="lede">Hányan élünk Herceghalmon, milyen korúak vagyunk, hol dolgozunk, milyen lakásokban lakunk? A számok a Központi Statisztikai Hivataltól (KSH) származnak. Az oldal alján azt is összefoglaljuk, mit írnak Herceghalomról Pest vármegye területfejlesztési dokumentumai, és mennyi területfejlesztési támogatást kapott eddig a község.</p>
+  </section>
+
+  <div class="stats">
+    <div class="stat"><b>2 818</b><span>lakos, 2026. január 1.</span></div>
+    <div class="stat"><b>999</b><span>lakás, 2026. január 1.</span></div>
+    <div class="stat"><b>7,34 km²</b><span>terület, kb. 384 lakos/km²</span></div>
+    <div class="stat"><b>2,4×</b><span>ennyien élünk itt, mint 1990-ben</span></div>
+  </div>
+  <p class="src">Forrás: <a href="https://www.ksh.hu/apps/hntr.telepules?p_lang=HU&amp;p_id=33552">KSH, Magyarország helységnévtára – Herceghalom</a> (2026. január 1-jei állapot). KSH-kód: 33552; járás: Budakeszi.</p>
+
+  <section class="sec" id="nepesseg">
+    <h2>Népesség és lakások, 1990–2026</h2>
+    <p>Herceghalom 1985-ben vált ki Biatorbágyból önálló községként. A lakónépesség 1990 óta több mint a duplájára nőtt. A leggyorsabb növekedés 2005 és 2017 között volt, az utóbbi években 2 800 fő körül állandósult.</p>
+    <div class="bars" id="bars" aria-hidden="true"></div>
+    <div class="yrs" id="yrs" aria-hidden="true"></div>
+    <p class="leg"><i></i>január 1-jei lakónépesség<i class="c"></i>népszámlálás</p>
+    <div class="tblwrap" style="margin-top:12px"><table class="tbl" id="nep-tbl">
+      <thead><tr><th>Időpont</th><th class="n">Lakónépesség</th><th class="n">Lakások</th></tr></thead><tbody></tbody>
+    </table></div>
+    <p class="src">Forrás: <a href="https://www.ksh.hu/apps/hntr.telepules?p_lang=HU&amp;p_id=33552">KSH Helységnévtár</a>. A táblázatban a népszámlálások és néhány közbülső év szerepel; a teljes idősor a KSH oldalán látható.</p>
+  </section>
+
+  <section class="sec" id="kor">
+    <h2>Fiatal település</h2>
+    <p>A 2022-es népszámlálás szerint Herceghalom lakóinak 22,5%-a 15 évesnél fiatalabb, és csak 12%-a 65 éves vagy idősebb. Mindkét arány jóval fiatalabb népességet mutat, mint a Budakeszi járás vagy Pest vármegye átlaga. Ez az óvodai, iskolai és egészségügyi ellátás tervezésében is fontos szempont.</p>
+    <div class="tblwrap"><table class="tbl">
+      <thead><tr><th>2022. október 1.</th><th class="n">Herceghalom</th><th class="n">Budakeszi járás</th><th class="n">Pest vármegye</th></tr></thead>
+      <tbody>
+        <tr class="hl"><td>Népszámlálási népesség</td><td class="n">2 774</td><td class="n">97 202</td><td class="n">1 333 533</td></tr>
+        <tr><td>15 évesnél fiatalabb</td><td class="n">22,5%</td><td class="n">18,7%</td><td class="n">16,9%</td></tr>
+        <tr><td>65 éves és idősebb</td><td class="n">12,0%</td><td class="n">17,8%</td><td class="n">17,9%</td></tr>
+        <tr><td>Egyetemi, főiskolai oklevéllel (a 7 évesnél idősebbek közül)</td><td class="n">36,1%</td><td class="n">36,0%</td><td class="n">22,0%</td></tr>
+        <tr><td>Külföldi állampolgár</td><td class="n">22 fő</td><td class="n">2 024 fő</td><td class="n">16 292 fő</td></tr>
+      </tbody>
+    </table></div>
+    <div class="tblwrap" style="margin-top:12px"><table class="tbl">
+      <thead><tr><th>Korcsoport (Herceghalom, 2022)</th><th class="n">Fő</th></tr></thead>
+      <tbody>
+        <tr><td>10 évesnél fiatalabb</td><td class="n">452</td></tr>
+        <tr><td>10–19 éves</td><td class="n">345</td></tr>
+        <tr><td>20–29 éves</td><td class="n">196</td></tr>
+        <tr><td>30–39 éves</td><td class="n">436</td></tr>
+        <tr><td>40–49 éves</td><td class="n">568</td></tr>
+        <tr><td>50–59 éves</td><td class="n">355</td></tr>
+        <tr><td>60–69 éves</td><td class="n">197</td></tr>
+        <tr><td>70–79 éves</td><td class="n">173</td></tr>
+        <tr><td>80 éves és idősebb</td><td class="n">52</td></tr>
+      </tbody>
+    </table></div>
+    <p class="src">Forrás: <a href="https://nepszamlalas2022.ksh.hu/adatbazis/#/table/WBS003">KSH Népszámlálási adatbázis, WBS003 – A népesség adatai településenként</a> (2022. október 1.).</p>
+  </section>
+
+  <section class="sec" id="munka">
+    <h2>Munka és ingázás</h2>
+    <p>2022-ben 1 469 herceghalmi lakos dolgozott, közülük 1 029 (70%) más településre járt dolgozni. Közben Herceghalmon 1 809 munkahely volt betöltve, többségüket naponta bejárók töltötték be. A községbe tehát többen járnak be dolgozni, mint ahányan innen eljárnak.</p>
+    <div class="tblwrap"><table class="tbl">
+      <thead><tr><th>Népszámlálás</th><th class="n">2011</th><th class="n">2022</th></tr></thead>
+      <tbody>
+        <tr><td>Herceghalmi foglalkoztatottak</td><td class="n">971</td><td class="n">1 469</td></tr>
+        <tr><td>… közülük helyben dolgozik</td><td class="n">348</td><td class="n">440</td></tr>
+        <tr><td>… közülük más településre jár dolgozni</td><td class="n">623</td><td class="n">1 029</td></tr>
+        <tr class="hl"><td>Herceghalmon dolgozók (helyben foglalkoztatottak)</td><td class="n">1 744</td><td class="n">1 809</td></tr>
+        <tr><td>… közülük naponta bejár más településről</td><td class="n">1 396</td><td class="n">1 369</td></tr>
+        <tr><td>Munkanélküli herceghalmi lakos</td><td class="n">–</td><td class="n">43</td></tr>
+      </tbody>
+    </table></div>
+    <p class="src">Forrás: <a href="https://nepszamlalas2022.ksh.hu/adatbazis/#/table/WBS026">KSH Népszámlálási adatbázis, WBS026 – A foglalkoztatott népesség településenként</a> és <a href="https://nepszamlalas2022.ksh.hu/adatbazis/#/table/WBS003">WBS003</a>.</p>
+  </section>
+
+  <section class="sec" id="lakasok">
+    <h2>Lakások és háztartások</h2>
+    <p>A lakott lakások több mint fele 2001 után épült, ez kétszer annyi, mint a vármegyei átlag. A napelemes lakások aránya is jóval magasabb itt, mint a járásban vagy a vármegyében.</p>
+    <div class="tblwrap"><table class="tbl">
+      <thead><tr><th>Lakott lakások, 2022</th><th class="n">Herceghalom</th><th class="n">Budakeszi járás</th><th class="n">Pest vármegye</th></tr></thead>
+      <tbody>
+        <tr class="hl"><td>Lakott lakások</td><td class="n">938</td><td class="n">34 523</td><td class="n">491 227</td></tr>
+        <tr><td>2001 után épült</td><td class="n">55,2%</td><td class="n">34,4%</td><td class="n">26,7%</td></tr>
+        <tr><td>Napelemmel ellátott</td><td class="n">15,5%</td><td class="n">9,3%</td><td class="n">6,0%</td></tr>
+        <tr><td>Hőszivattyús fűtéssel</td><td class="n">6,4%</td><td class="n">5,4%</td><td class="n">2,7%</td></tr>
+        <tr><td>Tulajdonosi lakáshasználat</td><td class="n">92,3%</td><td class="n">93,7%</td><td class="n">94,4%</td></tr>
+      </tbody>
+    </table></div>
+    <div class="cards" style="margin-top:12px">
+      <div class="card"><h3>938 háztartás</h3><p>Átlagosan kb. 3 fő egy háztartásban. 376 háztartásban él 15 évesnél fiatalabb gyerek, 246-ban 65 éves vagy idősebb személy, 164 háztartás egyszemélyes.</p></div>
+      <div class="card"><h3>Fűtés és közművek</h3><p>A lakott lakások 84%-ában (792) vezetékes gázzal is fűtenek, 88%-ában van vezetékes internet, 40%-ában légkondicionáló.</p></div>
+    </div>
+    <p class="src">Forrás: <a href="https://nepszamlalas2022.ksh.hu/adatbazis/#/table/WBL003">KSH Népszámlálási adatbázis, WBL003 – A lakott lakások legfontosabb jellemzői településenként</a> és <a href="https://nepszamlalas2022.ksh.hu/adatbazis/#/table/WBH002">WBH002 – A háztartások adatai településenként</a> (2022. október 1.).</p>
+  </section>
+
+  <section class="sec" id="pest-varmegye">
+    <h2>Herceghalom Pest vármegye területfejlesztési terveiben</h2>
+    <p>A vármegyei önkormányzat a <a href="https://pestmegye.hu/teruletfejlesztes">honlapján</a> teszi közzé a területfejlesztési koncepciót, a programot és az Integrált Területi Programot (ITP). Az ITP határozza meg, hogy a vármegyére jutó uniós és hazai fejlesztési pénz (TOP Plusz) milyen célokra és melyik térségben használható fel. Herceghalom négy helyen szerepel név szerint a hatályos, 6.0-s változatban:</p>
+    <div class="cards">
+      <div class="card"><h3>Nyugati-Agglomeráció</h3><p>Herceghalom a Nyugati-Agglomeráció fejlesztési célterülethez tartozik a Szentendrei, Pilisvörösvári, Budakeszi és Érdi járás többi településével együtt. A térség teljes TOP Plusz kerete kb. 18,5 milliárd Ft.</p></div>
+      <div class="card"><h3>Csapadékvíz-elvezetés</h3><p>A község a vízkárral érintett települések listáján szerepel (Pilis-Budai hegyvidék vízrendszere). Ezek a települések az „Élhető települések” felhívásban pályázhattak csapadékvíz-elvezetésre.</p></div>
+      <div class="card"><h3>Ipari park</h3><p>Herceghalom az ipari park fejlesztésére javasolt települések listáján is szerepel (Nyugati-Agglomeráció). A lista azt jelöli, hol támogatható ilyen fejlesztés. Konkrét projektről nem dönt.</p></div>
+      <div class="card"><h3>Turizmus</h3><p>A község a Pilis-Budai aktív turisztikai térség része, így a helyi és térségi turizmusfejlesztési felhívás célterületéhez tartozik.</p></div>
+    </div>
+    <div class="tblwrap" style="margin-top:12px"><table class="tbl">
+      <thead><tr><th>A Nyugati-Agglomeráció kerete felhívásonként (ITP 6.0)</th><th class="n">Ft</th></tr></thead>
+      <tbody>
+        <tr><td>1.2.1 Élhető települések</td><td class="n">4 712 378 574</td></tr>
+        <tr><td>3.3.1 Gyermeknevelést támogató humán infrastruktúra</td><td class="n">3 607 120 000</td></tr>
+        <tr><td>1.2.3 Belterületi utak fejlesztése</td><td class="n">2 840 015 866</td></tr>
+        <tr><td>3.3.2 Helyi egészségügyi és szociális infrastruktúra</td><td class="n">2 147 000 000</td></tr>
+        <tr><td>6.1.3 Helyi és térségi turizmusfejlesztés</td><td class="n">1 663 472 420</td></tr>
+        <tr><td>2.1.1 Önkormányzati épületek energetikai korszerűsítése</td><td class="n">1 311 000 000</td></tr>
+        <tr><td>3.1.3 Helyi humán fejlesztések</td><td class="n">1 099 313 979</td></tr>
+        <tr><td>6.1.1 Helyi gazdaságfejlesztés</td><td class="n">944 869 466</td></tr>
+        <tr><td>3.3.3 Köznevelési infrastruktúra</td><td class="n">203 389 958</td></tr>
+      </tbody>
+    </table></div>
+    <p class="muted">A vármegye teljes TOP Plusz kerete 166,775 milliárd Ft. Az ITP 6.0-t a vármegyei közgyűlés a 7/2026. (II. 13.) határozatával fogadta el. A 2026. július 31-i félidei értékelés (2026. január 8-i adatok) szerint a Budakeszi járás a vármegye második legtöbb megítélt támogatását kapta, közel 10,8 milliárd Ft-ot.</p>
+    <p class="src">Források: <a href="https://pestmegye.hu/storage/blocks/documents/ITP_%206.0.%20Pest%20v%C3%A1rmegye_fin.pdf">Pest Vármegye Integrált Területi Programja 6.0 (2021–2027)</a>; <a href="https://pestmegye.hu/storage/blocks/documents/ITP%20f%C3%A9lidei%20%C3%A9rt%C3%A9kel%C3%A9s_Pest_20260731_fin.pdf">az ITP félidei értékelése (2026. július 31.)</a>. A <a href="https://pestmegye.hu/storage/blocks/documents/Pest%20Megyei_Ter%C3%BCletfejleszt%C3%A9si%20Program_2021-2027.pdf">Pest Megyei Területfejlesztési Program 2021–2027</a> és a <a href="https://pestmegye.hu/storage/blocks/documents/Pest_Megyei_Teruletfejlesztesi_Koncepcio_Felulvizsgalat_-_II._kotet_javaslattetel.pdf">felülvizsgált Területfejlesztési Koncepció</a> általános, térségi szintű dokumentum; Herceghalmot az általunk átnézett részekben név szerint nem említik.</p>
+  </section>
+
+  <section class="sec" id="top-plusz">
+    <h2>Mit nyert Herceghalom ezekből a keretekből?</h2>
+    <p>Az önkormányzat TOP Plusz pályázatai az Államkincstár Közpénzügyi Portálja szerint. A lista minden héten automatikusan frissül.</p>
+    <div class="stats" id="top-stats"></div>
+    <div class="tblwrap"><table class="tbl" id="top-tbl">
+      <thead><tr><th>Projekt</th><th class="hide-s">Felhívás</th><th class="n">Igényelt</th><th class="n">Megítélt</th><th>Állapot</th></tr></thead><tbody><tr><td colspan="5" class="muted">Betöltés…</td></tr></tbody>
+    </table></div>
+    <p class="src">Forrás: <a href="https://kpp.tcs.allamkincstar.gov.hu/">Közpénzügyi Portál, Magyar Államkincstár</a>. Részletek: <a href="../allamkincstar/">Államkincstári adatok</a>.</p>
+  </section>
+
+  <div class="box">
+    <p><b>Az adatokról:</b> a népesség- és lakásszámot a KSH a Helységnévtárban évente frissíti, a korösszetétel, a foglalkoztatás és a lakások jellemzői a 2022-es népszámlálásból valók. A százalékokat mi számoltuk a KSH darabszámaiból. A KSH-adatok átvehetők a forrás megjelölésével.</p>
+    <p>Utolsó frissítés: 2026. december 23. Ha hibát találsz vagy új információd van, írj: <a href="mailto:gesztenyestisza@proton.me">gesztenyestisza@proton.me</a>.</p>
+  </div>
+  <footer>Nyitott Herceghalom · nem hivatalos lakossági tájékoztató oldal</footer>
+</main>
+<script>
+(function(){
+  var NEP=[[1990,1167,349,1],[1995,1242,375],[2001,1355,435,1],[2005,1597,521],[2008,1796,589],[2010,1977,788],[2011,2105,859,1],[2013,2163,891],[2015,2303,903],[2017,2549,911],[2019,2695,930],[2021,2776,960],[2022,2726,976,1],[2023,2790,977],[2024,2814,984],[2025,2807,991],[2026,2818,999]];
+  var CEN={1990:'1990. jan. 1. (népszámlálás)',2001:'2001. febr. 1. (népszámlálás)',2011:'2011. okt. 1. (népszámlálás)',2022:'2022. okt. 1. (népszámlálás)'};
+  var f=function(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0')};
+  var max=3000,b=document.getElementById('bars'),y=document.getElementById('yrs');
+  NEP.forEach(function(r){
+    var d=document.createElement('div');d.className='b'+(r[3]?' cen':'')+(r[0]==1990||r[0]==2026?' lab':'');
+    d.innerHTML='<span>'+f(r[1])+'</span><i style="height:'+(r[1]/max*100).toFixed(1)+'%"></i>';b.appendChild(d);
+    var s=document.createElement('span');s.textContent="'"+String(r[0]).slice(2);y.appendChild(s);
+  });
+  var tb=document.querySelector('#nep-tbl tbody');
+  NEP.slice().reverse().filter(function(r){return r[3]||[2026,2024,2021,2017,2013,2008,2005,1995].indexOf(r[0])>=0}).forEach(function(r){
+    var tr=document.createElement('tr');tr.innerHTML='<td>'+(CEN[r[0]]||r[0]+'. jan. 1.')+'</td><td class="n">'+f(r[1])+'</td><td class="n">'+f(r[2])+'</td>';tb.appendChild(tr);
+  });
+
+  var FELH=[['Élhető települések','1.2.1'],['Belterületi utak fejlesztése','1.2.3'],['Önkormányzati épületek energetikai korszerűsítése','2.1.1'],['Helyi humán fejlesztések','3.1.3'],['Gyermeknevelést támogató humán infrastruktúra','3.3.1'],['Helyi egészségügyi és szociális infrastruktúra','3.3.2'],['Köznevelési infrastruktúra','3.3.3'],['Helyi gazdaságfejlesztés','6.1.1'],['turizmusfejlesztés','6.1.3']];
+  function kod(k){for(var i=0;i<FELH.length;i++)if(k.indexOf(FELH[i][0])>=0)return FELH[i][1];return null}
+  var mft=function(n){return (n/1e6).toFixed(1).replace('.',',')+'\u00a0M\u00a0Ft'};
+  fetch('../adatok/kpp.json').then(function(r){return r.json()}).then(function(d){
+    var rows=[];Object.keys(d.tamogatasok||{}).forEach(function(k){(d.tamogatasok[k]||[]).forEach(function(x){
+      var c=kod(x.konstrukcio||'');var top=/TOP/.test((x.tamogato||'')+(x.konstrukcio||''));
+      if(c&&(top||/^1[3-9]\d{3}\//.test(x.azonosito||'')))rows.push([c,x]);
+    })});
+    rows.sort(function(a,b){return (b[1].megitelt_ft-a[1].megitelt_ft)||(b[1].igenyelt_ft-a[1].igenyelt_ft)});
+    var tb=document.querySelector('#top-tbl tbody');tb.innerHTML='';
+    var nyert=0,ossz=0;
+    rows.forEach(function(p){var x=p[1];var ok=x.megitelt_ft>0;if(ok){nyert++;ossz+=x.megitelt_ft}
+      var cls=/nem teljesült|meghi/i.test(x.statusz+x.lezaras_oka)?'bad':(ok?'ok':'wip');
+      var tr=document.createElement('tr');
+      tr.innerHTML='<td>'+x.cel+'<small class="muted" style="display:block">'+x.azonosito+'</small></td><td class="hide-s">'+p[0]+' '+x.konstrukcio.replace(/ TOP_Plusz$/,'')+'</td><td class="n">'+mft(x.igenyelt_ft)+'</td><td class="n">'+(ok?mft(x.megitelt_ft):'–')+'</td><td><span class="st '+cls+'">'+x.statusz+(x.lezaras_oka?' – '+x.lezaras_oka.toLowerCase():'')+'</span></td>';
+      tb.appendChild(tr)});
+    if(!rows.length)tb.innerHTML='<tr><td colspan="5" class="muted">Nincs adat.</td></tr>';
+    document.getElementById('top-stats').innerHTML='<div class="stat"><b>'+rows.length+'</b><span>TOP Plusz pályázat</span></div><div class="stat"><b>'+nyert+'</b><span>nyertes</span></div><div class="stat"><b>'+(ossz/1e6).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0')+' M Ft</b><span>megítélt támogatás</span></div>';
+  }).catch(function(){document.querySelector('#top-tbl tbody').innerHTML='<tr><td colspan="5" class="muted">Az adatok most nem tölthetők be.</td></tr>'});
+})();
+</script>
+</body>
+</html>
