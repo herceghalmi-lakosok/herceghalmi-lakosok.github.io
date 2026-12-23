@@ -111,7 +111,7 @@
     return '<article class="meeting" id="u-'+u.d+'"><div class="mh"><h3>'+huDate(u.d)+'</h3><span class="kind">'+esc(u.kind)+' ülés · '+m.p.length+' előterjesztés · '+(u.h||0)+' határozat</span></div>'+
       '<div class="mlinks">'+links.join("")+'</div>'+
       (e.elozetes?'<div class="sec"><h4>Röviden</h4><p class="lede2">'+esc(e.elozetes)+'</p></div>':'')+
-      '<div class="grid2"><div class="sec"><h4>Mit döntöttek</h4>'+dec+'</div><div class="sec"><h4>Napirend és előterjesztések</h4>'+props+'</div></div>'+
+      '<div class="grid2"><div class="sec"><h4>Miről döntöttek</h4>'+dec+'</div><div class="sec"><h4>Napirend és előterjesztések</h4>'+props+'</div></div>'+
       (vids?'<div class="sec"><h4>Visszanézhető</h4><ul class="ts">'+vids+'</ul>'+(!/pontok/.test(JSON.stringify(e.videok||{}))?'<p style="font-size:.82rem;color:var(--muted);margin:4px 0 0">A napirendi pontonkénti időbélyegek feltöltése folyamatban.</p>':'')+'</div>':'')+
       '</article>';
   }
