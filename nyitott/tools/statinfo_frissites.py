@@ -160,6 +160,28 @@ def main():
     m = None
     print("Terület a megjelenítésben:", m.group(1) if m else None, "|", " ".join(doc.get_text(" ").split())[:300])
 
+    # Ha a mutató a lapra került (egy elem miatt), tegyük vissza az oszlopba
+    def dim_button(doc, dim, value):
+        best = None
+        for b in doc.find_all("input", attrs={"type": "submit"}):
+            if b.get("value", "").strip() != value:
+                continue
+            p = b
+            for _ in range(8):
+                p = p.parent
+                if p is None:
+                    break
+                tx = " ".join(p.get_text(" ").split())
+                if tx.startswith(dim) and len(tx) < 120:
+                    if best is None or len(tx) < best[0]:
+                        best = (len(tx), b)
+                    break
+        return best[1] if best else None
+    b = dim_button(doc, "Mutatók", "oszlopba")
+    print("Mutatók oszlopba gomb:", b.get("name") if b else None)
+    if b is not None:
+        doc = submit(doc, b)
+
     # Mutatók kibontása és a levélelemek kijelölése
     doc = submit(doc, button_by_value(doc, "Elemek kiválasztása"))
     for _ in range(600):
