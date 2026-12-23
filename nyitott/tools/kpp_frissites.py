@@ -130,29 +130,38 @@ class Portal:
 
     def frissit(self, d, ev, jelzo_riport):
         """Évválasztás a prompt megválaszolásával. A frissítés percekig tarthat, és az átjáró
-        közben 502-vel válaszolhat, ezért utána addig kérdezzük az áttekintőt, amíg az új év meg nem jelenik."""
-        try:
-            self.lap.evaluate(
-                """async ([u, ev]) => {
-                    const pr = await (await fetch(u + '/parameters', {headers: {Accept: 'application/json'}})).json();
-                    const p = pr.parameters.parameter; const lista = Array.isArray(p) ? p : [p];
-                    const valasz = {parameters: {parameter: lista.map(x => ({id: x.id, answer: {values: {value: [ev]}}}))}};
-                    await fetch(u + '/parameters', {method: 'PUT', headers: {Accept: 'application/json', 'Content-Type': 'application/json'}, body: JSON.stringify(valasz)});
-                }""",
-                [d, ev],
-            )
-        except Exception as e:
-            naplo("  (évválasztás válasza: %s)" % str(e)[:120])
-        hatarido = time.time() + 900
-        while time.time() < hatarido:
+        közben 502-vel válaszolhat, ezért utána addig kérdezzük az áttekintőt, amíg az új év meg nem jelenik;
+        ha 4 percig nem jelenik meg, újra elküldjük az évválasztást."""
+        def kuld():
             try:
-                for s in self.csv(d, jelzo_riport):
+                self.lap.evaluate(
+                    """async ([u, ev]) => {
+                        const pr = await (await fetch(u + '/parameters', {headers: {Accept: 'application/json'}})).json();
+                        const p = pr.parameters.parameter; const lista = Array.isArray(p) ? p : [p];
+                        const valasz = {parameters: {parameter: lista.map(x => ({id: x.id, answer: {values: {value: [ev]}}}))}};
+                        await fetch(u + '/parameters', {method: 'PUT', headers: {Accept: 'application/json', 'Content-Type': 'application/json'}, body: JSON.stringify(valasz)});
+                    }""",
+                    [d, ev],
+                )
+            except Exception as e:
+                naplo("  (évválasztás válasza: %s)" % str(e)[:120])
+        kuld()
+        kezdet = utolso_kuldes = time.time()
+        while time.time() - kezdet < 1200:
+            try:
+                for s in self._kerdez_csv(d, jelzo_riport):
                     if s and s[0] == "Év:" and ev in s:
                         return True
             except Exception:
                 pass
+            if time.time() - utolso_kuldes > 240:
+                kuld()
+                utolso_kuldes = time.time()
             self.lap.wait_for_timeout(10000)
         raise RuntimeError("A %s. év adatai nem töltődtek be" % ev)
+
+    def _kerdez_csv(self, d, riport):
+        return csv_sorok(self._kerdez(d + "/reports/%s" % riport, accept="text/csv"))
 
     def bezar(self):
         try:
@@ -161,6 +170,15 @@ class Portal:
             pass
 
     def kerdez(self, utvonal, accept="application/json", modszer="GET", test=None):
+        for probalkozas in range(4):
+            try:
+                return self._kerdez(utvonal, accept, modszer, test)
+            except Exception as e:
+                if probalkozas == 3 or not re.search(r"\b(502|503|504)\b", str(e)):
+                    raise
+                self.lap.wait_for_timeout(15000 * (probalkozas + 1))
+
+    def _kerdez(self, utvonal, accept="application/json", modszer="GET", test=None):
         return self.lap.evaluate(
             """async ([u, a, m, t]) => {
                 const o = {method: m, headers: {Accept: a}};
@@ -260,20 +278,36 @@ def beszamolo(p, d, ev, intezmenyek):
         if not ertek:
             naplo("  %s: nincs %s. évi beszámoló" % (inz["nev"], ev))
             continue
-        p.beallit(pir_szuro, [ertek])
         urlapok = {}
-        for rid, nev in riportok:
-            m = re.match(r"(\d\d)\.\s*(.+)", nev)
-            sorok = p.csv(d, rid)
-            if m:
-                urlapok[m.group(1)] = {"cim": m.group(2).strip(), "sorok": sorok}
-            elif rid == attekinto:
-                osz = next((s for s in reversed(sorok) if s and inz["pir"] in s and re.search(r"\d", s[-1])), None)
-                if osz:
-                    urlapok["osszesito"] = {"bevetelek_ft": szam(osz[-2]), "kiadasok_ft": szam(osz[-1])}
+        for probalkozas in range(5):
+            p.beallit(pir_szuro, [ertek])
+            urlapok, ures = {}, []
+            for rid, nev in riportok:
+                m = re.match(r"(\d\d)\.\s*(.+)", nev)
+                sorok = p.csv(d, rid)
+                if m:
+                    urlapok[m.group(1)] = {"cim": m.group(2).strip(), "sorok": sorok}
+                    if not van_adat(sorok):
+                        ures.append(m.group(1))
+                elif rid == attekinto:
+                    osz = next((s for s in reversed(sorok) if s and inz["pir"] in s and re.search(r"\d", s[-1])), None)
+                    if osz:
+                        urlapok["osszesito"] = {"bevetelek_ft": szam(osz[-2]), "kiadasok_ft": szam(osz[-1])}
+            # Az első négy űrlapnak és a mérlegnek mindig van adata; ha üres, a szűrés még nem érvényesült.
+            if not [u for u in ures if u in ("01", "02", "07", "12", "13")] and "osszesito" in urlapok:
+                break
+            naplo("  %s %s: üres űrlapok (%s), újra…" % (ev, inz["nev"], ", ".join(ures)))
+            p.lap.wait_for_timeout(20000)
+        else:
+            raise RuntimeError("%s %s: az űrlapok üresek maradtak" % (ev, inz["nev"]))
         ki[inz["pir"]] = urlapok
         naplo("  %s %s: %d űrlap" % (ev, inz["nev"], len(urlapok)))
     return ki
+
+
+def van_adat(sorok):
+    """Van-e a táblában legalább egy számot tartalmazó adatsor (a fejlécen túl)."""
+    return any(len(s) > 2 and any(re.fullmatch(r"-?[\d\u00a0 ]+,\d+", c) for c in s[1:]) for s in sorok)
 
 
 def szam(s):
@@ -396,7 +430,7 @@ def main():
         "forras": KPP,
         "portal_frissites": p.frissites,
         "telepules": TELEPULES,
-        "evek": sorted(e for e in evek),
+        "evek": sorted({e for x in osszesito.values() for e, v in x.items() if v}),
         "intezmenyek": intezmenyek,
         "osszesito": osszesito,
         "tamogatasok": tam,
