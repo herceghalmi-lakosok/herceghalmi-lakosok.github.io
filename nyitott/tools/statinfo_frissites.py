@@ -22,7 +22,7 @@ KIHAGY = re.compile(r"^(Regisztrált|Működő vállalkozások vállalkozási de
                     r"Kistermelői|Agrárcenzus|Szakgimnáziumok|2015-ig középiskolák|Felsőoktatás|Technikumok|Gazdasági szervezetek adatai)")
 
 S = requests.Session()
-S.headers["User-Agent"] = "Mozilla/5.0 (Nyitott Herceghalom adatfrissítő; gesztenyestisza@proton.me)"
+S.headers["User-Agent"] = "Mozilla/5.0 (Nyitott Herceghalom data updater; gesztenyestisza@proton.me)"
 
 
 def soup(r):
