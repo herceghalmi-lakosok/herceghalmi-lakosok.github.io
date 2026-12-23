@@ -1,0 +1,15 @@
+08:54:23 Portál elérhető; utolsó frissítés: 2026. 11. 06
+08:55:01 Intézmények: HERCEGHALOM KÖZSÉG ÖNKORMÁNYZATA, HERCEGHALMI CSICSERGŐ ÓVODA, HERCEGHALOMI POLGÁRMESTERI HIVATAL, HERCEGHALOMI SÁNDOR MÓRIC KÖZSÉGI KÖNYVTÁR, EGYHÁZI ÉS KÖZÖSSÉGI HÁZ
+08:55:10   támogatás HERCEGHALOM KÖZSÉG ÖNKORMÁNYZATA: 59
+08:55:17   támogatás HERCEGHALMI CSICSERGŐ ÓVODA: 2
+08:55:25   támogatás HERCEGHALOMI POLGÁRMESTERI HIVATAL: 2
+08:55:33   támogatás HERCEGHALOMI SÁNDOR MÓRIC KÖZSÉGI KÖNYVTÁR, EGYHÁZI ÉS KÖZÖSSÉGI HÁZ: 10
+08:55:33 Beszámolók: 2025
+09:00:52   2025 HERCEGHALOM KÖZSÉG ÖNKORMÁNYZATA: 10 űrlap
+09:00:55   2025 HERCEGHALMI CSICSERGŐ ÓVODA: 10 űrlap
+09:00:58   2025 HERCEGHALOMI POLGÁRMESTERI HIVATAL: 10 űrlap
+09:01:01   2025 HERCEGHALOMI SÁNDOR MÓRIC KÖZSÉGI KÖNYVTÁR, EGYHÁZI ÉS KÖZÖSSÉGI HÁZ: 10 űrlap
+09:01:01 Beszámolók: 2024
+09:06:04 HIBA: Page.evaluate: Error: 404 /biprws/raylight/v1/documents/64706/occurrences/3/reports {"error_code":"WSR 00400","message":"Nem létezik Előfordulás típusú, 3 azonosítójú erőforrás."}
+    at eval (eval at evaluate (:234:30), <anonymous>:5:34)
+    at async <anonymous>:260:30
