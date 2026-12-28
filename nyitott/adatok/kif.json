@@ -1,6 +1,6 @@
 {
  "frissitve": "2026-12-23",
- "ellenorizve": "2026-12-23",
+ "ellenorizve": "2026-12-28",
  "forras": "https://kif.gov.hu/adatszolgaltatasok/adat",
  "megjegyzes": "Automatikusan letöltve a Központi Információs Közadat-nyilvántartásból (KIF), hetente. A 'talalat' mező mondja meg, melyik szűrő hozta a tételt; 'ertek': a KIF-ben megadott nettó érték; 'kozzetevo': az adatszolgáltató adószám szerint egységesített neve. Magánszemély szerződő félnél a név és a pontos cím nem szerepel.",
  "szurok": [
